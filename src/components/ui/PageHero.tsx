@@ -3,6 +3,8 @@ import {
   HERO_CONTENT_CLASSES,
   HERO_CONTENT_HOME_CLASSES,
   HERO_SECTION_CLASSES,
+  HERO_SECTION_HOME_CLASSES,
+  HERO_SECTION_INNER_CLASSES,
   HERO_TITLE_CLASSES,
   HERO_TITLE_HOME_CLASSES,
 } from "@/components/ui/heroStyles";
@@ -40,7 +42,7 @@ export default function PageHero({
   return (
     <section
       className={`${HERO_SECTION_CLASSES} flex items-start ${
-        isHome ? "hero-home" : "hero-inner"
+        isHome ? HERO_SECTION_HOME_CLASSES : HERO_SECTION_INNER_CLASSES
       }`}
     >
       {/* Replace /public/images/<image> to change this hero photo (keep the same path in code). */}
@@ -53,8 +55,8 @@ export default function PageHero({
         sizes="100vw"
         className="object-cover object-center"
       />
-      <div className="pointer-events-none absolute inset-0 bg-green-main/25" />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-green-dark/75 via-green-main/30 to-green-main/20" />
+      <div className="pointer-events-none absolute inset-0 bg-green-main/35" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-green-dark/45 via-green-main/25 to-green-main/5" />
 
       <Container
         className={isHome ? HERO_CONTENT_HOME_CLASSES : HERO_CONTENT_CLASSES}

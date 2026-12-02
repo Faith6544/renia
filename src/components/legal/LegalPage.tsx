@@ -1,7 +1,7 @@
 import Container from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
 import {
-  HERO_CONTENT_CLASSES,
+  HERO_CONTENT_LEGAL_CLASSES,
   HERO_SECTION_CLASSES,
 } from "@/components/ui/heroStyles";
 import Link from "next/link";
@@ -31,7 +31,7 @@ export default function LegalPage({
       <section className={HERO_SECTION_CLASSES}>
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-green-main via-green-main/70 to-green-main/95" />
 
-        <Container className={HERO_CONTENT_CLASSES}>
+        <Container className={HERO_CONTENT_LEGAL_CLASSES}>
           <p className="text-xs font-bold uppercase tracking-[0.3em] text-gold sm:text-sm">
             {eyebrow}
           </p>
