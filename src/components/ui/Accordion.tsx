@@ -21,10 +21,8 @@ export default function Accordion({ items }: { items: AccordionItem[] }) {
         return (
           <div
             key={item.question}
-            className={`overflow-hidden rounded-2xl transition-colors duration-200 ${
-              isOpen
-                ? "bg-cream/80 shadow-[0_8px_30px_rgb(0,0,0,0.05)]"
-                : "bg-cream/35 hover:bg-cream/60"
+            className={`overflow-hidden rounded-lg transition-colors duration-200 ${
+              isOpen ? "bg-cream/80" : "bg-cream/35 hover:bg-cream/60"
             }`}
           >
             <h3>
@@ -47,7 +45,7 @@ export default function Accordion({ items }: { items: AccordionItem[] }) {
 
                 <span
                   aria-hidden="true"
-                  className={`mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/70 text-green-main shadow-[0_4px_14px_rgb(0,0,0,0.06)] transition-colors duration-200 ${
+                  className={`mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/70 text-green-main transition-colors duration-200 ${
                     isOpen ? "bg-gold text-green-main" : "group-hover:bg-white"
                   }`}
                 >

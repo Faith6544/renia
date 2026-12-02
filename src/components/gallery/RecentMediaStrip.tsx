@@ -25,7 +25,7 @@ export default function RecentMediaStrip({
           key={item.path}
           href="/gallery"
           aria-label={item.name}
-          className="group relative z-10 aspect-[4/3] overflow-hidden rounded-2xl bg-green-light ring-1 ring-cream/10 transition-shadow duration-200 hover:ring-gold"
+          className="group relative z-10 aspect-[4/3] cursor-pointer overflow-hidden rounded-lg bg-green-light transition-colors duration-200"
         >
           {/* Replace the files in /public/images/ to change these photos. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -33,13 +33,13 @@ export default function RecentMediaStrip({
             src={item.url}
             alt={item.name}
             loading="lazy"
-            className="h-full w-full object-cover"
+            className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
           />
           <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-green-light via-transparent to-transparent" />
 
           {item.kind === "video" ? (
             <span className="pointer-events-none absolute inset-0 flex items-center justify-center">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-green-main text-cream shadow-lg backdrop-blur-sm">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-green-main text-cream">
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 24 24"

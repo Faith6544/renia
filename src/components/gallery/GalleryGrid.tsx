@@ -63,7 +63,7 @@ export default function GalleryGrid() {
             type="button"
             onClick={() => setActiveIndex(index)}
             aria-label={`${item.kind === "video" ? t.gallery.videoLabel : t.gallery.imageLabel} — ${item.name}`}
-            className="group overflow-hidden rounded-2xl bg-white text-left shadow-[0_8px_30px_rgb(0,0,0,0.04)] ring-1 ring-line/60 transition-shadow duration-200 hover:shadow-lg"
+            className="group cursor-pointer overflow-hidden rounded-lg bg-white text-left transition-colors duration-200"
           >
             <span className="relative block aspect-[4/3] overflow-hidden bg-green-light">
               {item.kind === "video" ? (
@@ -72,7 +72,7 @@ export default function GalleryGrid() {
                   muted
                   playsInline
                   preload="metadata"
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
                 />
               ) : (
                 /* Replace the files in /public/images/ to change these photos. */
@@ -81,7 +81,7 @@ export default function GalleryGrid() {
                   src={item.url}
                   alt={item.name}
                   loading="lazy"
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
                 />
               )}
 
@@ -89,7 +89,7 @@ export default function GalleryGrid() {
 
               {item.kind === "video" ? (
                 <span className="pointer-events-none absolute inset-0 flex items-center justify-center">
-                  <span className="flex h-14 w-14 items-center justify-center rounded-full bg-green-main text-cream shadow-lg backdrop-blur-sm">
+                  <span className="flex h-14 w-14 items-center justify-center rounded-full bg-green-main text-cream">
                     <svg
                       aria-hidden="true"
                       viewBox="0 0 24 24"
@@ -120,7 +120,7 @@ export default function GalleryGrid() {
       </div>
 
       {error ? (
-        <p className="mt-8 rounded-xl bg-gold/10 px-4 py-3 text-base leading-relaxed font-semibold text-ink">
+        <p className="mt-8 rounded-lg bg-gold/10 px-4 py-3 text-base leading-relaxed font-semibold text-ink">
           {t.gallery.setup}
         </p>
       ) : null}
@@ -180,7 +180,7 @@ export default function GalleryGrid() {
 
           <div
             onClick={(event) => event.stopPropagation()}
-            className="relative z-10 w-full max-w-5xl overflow-hidden rounded-2xl bg-black shadow-[0_30px_90px_rgba(0,0,0,0.5)]"
+            className="relative z-10 w-full max-w-5xl overflow-hidden rounded-lg bg-black"
           >
             {activeItem.kind === "video" ? (
               <video

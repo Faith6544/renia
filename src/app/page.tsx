@@ -26,6 +26,7 @@ export default function HomePage() {
         title={t.HeroTitle}
         intro={t.HeroText}
         primary={{ label: t.HeroButtonPrimary, href: "/contact#quote" }}
+        variant="home"
       />
 
       {/* You are */}
@@ -78,7 +79,7 @@ export default function HomePage() {
       </Section>
 
       {/* Two services, one standard */}
-      <Section id="showcase" tone="green" className="scroll-mt-24">
+      <Section id="showcase" tone="green" className="scroll-mt-28">
         <SectionHeading
           eyebrow={showcase.eyebrow}
           title={showcase.title}
@@ -87,82 +88,94 @@ export default function HomePage() {
 
         <div className="mt-12 grid gap-7 lg:grid-cols-2">
           <article className="card-soft card-lift overflow-hidden">
-            <div className="photo-frame aspect-[4/3]">
-              {/* Replace /public/images/home-card.png to change this photo. */}
-              <Image
-                src="/images/home-card.png"
-                alt={showcase.homeImageAlt}
-                fill
-                unoptimized
-                sizes="(min-width: 1024px) 45vw, 100vw"
-                className="object-cover"
-              />
-            </div>
-            <div className="p-8 sm:p-10">
-              <p className="eyebrow">{showcase.homeSubtitle}</p>
-              <h3 className="mt-3 text-3xl font-extrabold">{showcase.homeTitle}</h3>
-              <p className="mt-4 text-base font-semibold leading-relaxed text-ink">
-                {t.HomeText}
-              </p>
-              <p className="mt-7 text-xs font-extrabold uppercase tracking-[0.18em] text-green-main">
-                {showcase.homeServicesTitle}
-              </p>
-              <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-                {showcase.homeServices.map((service) => (
-                  <li key={service} className="flex items-start gap-3 text-base font-semibold text-ink">
-                    <span aria-hidden="true" className="mt-1 h-2 w-2 shrink-0 rounded-full bg-gold" />
-                    {service}
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Link href="/renia-home" className="btn btn-dark">
-                  {showcase.homeCta}
-                </Link>
-                <Link href="/contact#quote" className="btn btn-primary">
-                  {t.QuoteCard}
-                </Link>
+            <Link
+              href="/renia-home"
+              aria-label={`${showcase.homeCta} — ${showcase.homeTitle}`}
+              className="group block cursor-pointer"
+            >
+              <div className="photo-frame aspect-[4/3]">
+                {/* Replace /public/images/home-card.png to change this photo. */}
+                <Image
+                  src="/images/home-card.png"
+                  alt={`${showcase.homeTitle} — ${showcase.homeImageAlt}`}
+                  fill
+                  unoptimized
+                  sizes="(min-width: 1024px) 45vw, 100vw"
+                  className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                />
               </div>
+              <div className="p-8 pb-0 sm:p-10 sm:pb-0">
+                <p className="eyebrow">{showcase.homeSubtitle}</p>
+                <h3 className="mt-3 text-3xl font-extrabold">{showcase.homeTitle}</h3>
+                <p className="mt-4 text-base font-semibold leading-relaxed text-ink">
+                  {t.HomeText}
+                </p>
+                <p className="mt-7 text-xs font-extrabold uppercase tracking-[0.18em] text-green-main">
+                  {showcase.homeServicesTitle}
+                </p>
+                <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+                  {showcase.homeServices.map((service) => (
+                    <li key={service} className="flex items-start gap-3 text-base font-semibold text-ink">
+                      <span aria-hidden="true" className="mt-1 h-2 w-2 shrink-0 rounded-full bg-gold" />
+                      {service}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Link>
+            <div className="mt-8 flex flex-wrap gap-3 px-8 pb-8 sm:px-10 sm:pb-10">
+              <Link href="/renia-home" className="btn btn-dark">
+                {showcase.homeCta}
+              </Link>
+              <Link href="/contact#quote" className="btn btn-primary">
+                {t.QuoteCard}
+              </Link>
             </div>
           </article>
 
           <article className="card-soft card-lift overflow-hidden">
-            <div className="photo-frame aspect-[4/3]">
-              {/* Replace /public/images/pro-card.png to change this photo. */}
-              <Image
-                src="/images/pro-card.png"
-                alt={showcase.proImageAlt}
-                fill
-                unoptimized
-                sizes="(min-width: 1024px) 45vw, 100vw"
-                className="object-cover"
-              />
-            </div>
-            <div className="p-8 sm:p-10">
-              <p className="eyebrow">{showcase.proSubtitle}</p>
-              <h3 className="mt-3 text-3xl font-extrabold">{showcase.proTitle}</h3>
-              <p className="mt-4 text-base font-semibold leading-relaxed text-ink">
-                {t.ProText}
-              </p>
-              <p className="mt-7 text-xs font-extrabold uppercase tracking-[0.18em] text-green-main">
-                {showcase.proSectorsTitle}
-              </p>
-              <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-                {showcase.proSectors.map((sector) => (
-                  <li key={sector} className="flex items-start gap-3 text-base font-semibold text-ink">
-                    <span aria-hidden="true" className="mt-1 h-2 w-2 shrink-0 rounded-full bg-green-main" />
-                    {sector}
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Link href="/renia-pro" className="btn btn-dark">
-                  {showcase.proCta}
-                </Link>
-                <Link href="/contact#quote" className="btn btn-primary">
-                  {t.QuoteCard}
-                </Link>
+            <Link
+              href="/renia-pro"
+              aria-label={`${showcase.proCta} — ${showcase.proTitle}`}
+              className="group block cursor-pointer"
+            >
+              <div className="photo-frame aspect-[4/3]">
+                {/* Replace /public/images/pro-card.png to change this photo. */}
+                <Image
+                  src="/images/pro-card.png"
+                  alt={`${showcase.proTitle} — ${showcase.proImageAlt}`}
+                  fill
+                  unoptimized
+                  sizes="(min-width: 1024px) 45vw, 100vw"
+                  className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                />
               </div>
+              <div className="p-8 pb-0 sm:p-10 sm:pb-0">
+                <p className="eyebrow">{showcase.proSubtitle}</p>
+                <h3 className="mt-3 text-3xl font-extrabold">{showcase.proTitle}</h3>
+                <p className="mt-4 text-base font-semibold leading-relaxed text-ink">
+                  {t.ProText}
+                </p>
+                <p className="mt-7 text-xs font-extrabold uppercase tracking-[0.18em] text-green-main">
+                  {showcase.proSectorsTitle}
+                </p>
+                <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+                  {showcase.proSectors.map((sector) => (
+                    <li key={sector} className="flex items-start gap-3 text-base font-semibold text-ink">
+                      <span aria-hidden="true" className="mt-1 h-2 w-2 shrink-0 rounded-full bg-green-main" />
+                      {sector}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Link>
+            <div className="mt-8 flex flex-wrap gap-3 px-8 pb-8 sm:px-10 sm:pb-10">
+              <Link href="/renia-pro" className="btn btn-dark">
+                {showcase.proCta}
+              </Link>
+              <Link href="/contact#quote" className="btn btn-primary">
+                {t.QuoteCard}
+              </Link>
             </div>
           </article>
         </div>
@@ -200,7 +213,7 @@ export default function HomePage() {
         <ol className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {t.homeHow.steps.map((step, index) => (
             <li key={step.title} className="card-soft card-lift p-8">
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-green-main text-lg font-extrabold text-white">
+              <span className="flex h-12 w-12 items-center justify-center rounded-lg bg-green-main text-lg font-extrabold text-white">
                 {String(index + 1).padStart(2, "0")}
               </span>
               <h3 className="mt-6 text-xl font-extrabold">{step.title}</h3>
@@ -279,8 +292,8 @@ export default function HomePage() {
       </Section>
 
       {/* Final CTA */}
-      <Section id="quote" tone="white" className="scroll-mt-24">
-        <div className="flex flex-col gap-10 rounded-[32px] bg-green-main p-8 text-white shadow-[0_24px_70px_rgba(15,58,32,0.28)] sm:p-12 lg:flex-row lg:items-end lg:justify-between lg:p-16">
+      <Section tone="white">
+        <div className="flex flex-col gap-10 rounded-lg bg-green-main p-8 text-white sm:p-12 lg:flex-row lg:items-end lg:justify-between lg:p-16">
           <div className="max-w-3xl">
             <p className="text-sm font-extrabold uppercase tracking-[0.28em] text-gold">
               RENIA SERVICES

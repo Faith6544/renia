@@ -34,7 +34,8 @@ export default function FaqContent() {
 
         <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4">
-            <div className="rounded-3xl bg-green-light p-8 text-ink shadow-[0_16px_45px_rgba(8,35,20,0.18)] sm:p-10">
+            {/* Blends into the green section: no box, only the text and button. */}
+            <div className="bg-green-light p-8 text-ink sm:p-10">
               <p className="text-xs font-semibold uppercase tracking-[0.26em] text-gold">
                 {page.eyebrow}
               </p>
@@ -44,7 +45,7 @@ export default function FaqContent() {
               <p className="mt-5 text-base font-semibold leading-relaxed text-ink">
                 {page.stillText}
               </p>
-              <Link href="/contact" className="btn btn-gold mt-8 w-full">
+              <Link href="/contact#quote" className="btn btn-gold mt-8 w-full">
                 {page.stillCta}
               </Link>
             </div>

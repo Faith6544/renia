@@ -34,13 +34,16 @@ function NavLink({
 
 export default function Navbar() {
   const pathname = usePathname();
+
+  // Remount the inner navbar when the route changes. That resets the menu
+  // state without a setState-in-effect, and keeps the menu from surviving
+  // navigation (including back/forward).
+  return <NavbarContent key={pathname} pathname={pathname} />;
+}
+
+function NavbarContent({ pathname }: { pathname: string }) {
   const { language, setLanguage, t } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
-
-  // Close the mobile menu on navigation or Escape so it never stays open.
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [pathname]);
 
   useEffect(() => {
     if (!menuOpen) return;

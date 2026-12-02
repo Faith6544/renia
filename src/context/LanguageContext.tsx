@@ -6,7 +6,7 @@ import {
   useContext,
   useEffect,
   useMemo,
-  useState,
+  useSyncExternalStore,
 } from "react";
 
 import {
@@ -27,6 +27,39 @@ type LanguageContextValue = {
 
 const STORAGE_KEY = "renia-lang-v2";
 const DEFAULT_LANGUAGE: Language = "fr";
+const LANGUAGE_CHANGE_EVENT = "renia-language-change";
+
+// Used only when localStorage is unavailable, so the switch still works.
+let fallbackLanguage: Language = DEFAULT_LANGUAGE;
+
+function readStoredLanguage(): Language {
+  if (typeof window === "undefined") return DEFAULT_LANGUAGE;
+
+  try {
+    const stored = window.localStorage.getItem(STORAGE_KEY);
+    if (stored === "en" || stored === "fr") return stored;
+  } catch {
+    // Storage can be blocked (private mode / restricted permissions).
+  }
+
+  return fallbackLanguage;
+}
+
+function subscribeToLanguage(onChange: () => void) {
+  window.addEventListener("storage", onChange);
+  window.addEventListener(LANGUAGE_CHANGE_EVENT, onChange);
+
+  return () => {
+    window.removeEventListener("storage", onChange);
+    window.removeEventListener(LANGUAGE_CHANGE_EVENT, onChange);
+  };
+}
+
+// The server always renders French; the stored choice is applied after
+// hydration when useSyncExternalStore reads the client snapshot.
+function getServerLanguage(): Language {
+  return DEFAULT_LANGUAGE;
+}
 
 function applyLanguageToDocument(next: Language) {
   if (typeof document !== "undefined") {
@@ -41,24 +74,26 @@ export function LanguageProvider({
 }: {
   children: React.ReactNode;
 }) {
-  const [language, setLanguage] = useState<Language>(DEFAULT_LANGUAGE);
-
-  useEffect(() => {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
-    if (stored === "en" || stored === "fr") {
-      setLanguage(stored);
-    }
-  }, []);
+  const language = useSyncExternalStore(
+    subscribeToLanguage,
+    readStoredLanguage,
+    getServerLanguage,
+  );
 
   useEffect(() => {
     applyLanguageToDocument(language);
   }, [language]);
 
   const setLanguageAndPersist = useCallback((next: Language) => {
-    setLanguage(next);
-    if (typeof window !== "undefined") {
+    fallbackLanguage = next;
+
+    try {
       window.localStorage.setItem(STORAGE_KEY, next);
+    } catch {
+      // Keep the in-memory fallback when storage is unavailable.
     }
+
+    window.dispatchEvent(new Event(LANGUAGE_CHANGE_EVENT));
   }, []);
 
   const toggleLanguage = useCallback(() => {

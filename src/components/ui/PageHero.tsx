@@ -1,5 +1,11 @@
 import Container from "@/components/ui/Container";
-import { HERO_CONTENT_CLASSES, HERO_SECTION_CLASSES } from "@/components/ui/heroStyles";
+import {
+  HERO_CONTENT_CLASSES,
+  HERO_CONTENT_HOME_CLASSES,
+  HERO_SECTION_CLASSES,
+  HERO_TITLE_CLASSES,
+  HERO_TITLE_HOME_CLASSES,
+} from "@/components/ui/heroStyles";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -16,6 +22,7 @@ type PageHeroProps = {
   intro: string;
   primary?: HeroLink;
   secondary?: HeroLink;
+  variant?: "inner" | "home";
 };
 
 export default function PageHero({
@@ -26,9 +33,16 @@ export default function PageHero({
   intro,
   primary,
   secondary,
+  variant = "inner",
 }: PageHeroProps) {
+  const isHome = variant === "home";
+
   return (
-    <section className={`${HERO_SECTION_CLASSES} flex min-h-svh items-start`}>
+    <section
+      className={`${HERO_SECTION_CLASSES} flex items-start ${
+        isHome ? "hero-home" : "hero-inner"
+      }`}
+    >
       {/* Replace /public/images/<image> to change this hero photo (keep the same path in code). */}
       <Image
         src={image}
@@ -39,32 +53,40 @@ export default function PageHero({
         sizes="100vw"
         className="object-cover object-center"
       />
-      <div className="pointer-events-none absolute inset-0 bg-green-main/75" />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-green-dark via-green-main/50 to-green-main/10" />
+      <div className="pointer-events-none absolute inset-0 bg-green-main/25" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-green-dark/75 via-green-main/30 to-green-main/20" />
 
-      <Container className={HERO_CONTENT_CLASSES}>
+      <Container
+        className={isHome ? HERO_CONTENT_HOME_CLASSES : HERO_CONTENT_CLASSES}
+      >
         <p className="text-xs font-bold uppercase tracking-[0.28em] text-gold sm:text-sm">
           {eyebrow}
         </p>
 
-        <h1 className="mt-5 max-w-3xl text-balance font-serif text-[clamp(2.25rem,4.6vw,4rem)] font-bold leading-[1.04] tracking-[-0.02em]">
+        <h1 className={isHome ? HERO_TITLE_HOME_CLASSES : HERO_TITLE_CLASSES}>
           {title}
         </h1>
 
-        <p className="mt-6 max-w-3xl text-base font-bold leading-relaxed text-white sm:text-lg">
+        <p className="mt-4 max-w-3xl text-base font-bold leading-relaxed text-white sm:mt-5 sm:text-lg">
           {intro}
         </p>
 
         {primary || secondary ? (
-          <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-5">
+          <div className="mt-5 flex flex-col gap-3 sm:mt-6 sm:flex-row sm:items-center sm:gap-5">
             {primary ? (
-              <Link href={primary.href} className="btn btn-gold">
+              <Link
+                href={primary.href}
+                className="btn btn-gold max-sm:min-h-11 max-sm:px-5 max-sm:py-2.5 max-sm:text-[11px]"
+              >
                 {primary.label}
               </Link>
             ) : null}
 
             {secondary ? (
-              <Link href={secondary.href} className="btn btn-outline">
+              <Link
+                href={secondary.href}
+                className="btn btn-outline max-sm:min-h-11 max-sm:px-5 max-sm:py-2.5 max-sm:text-[11px]"
+              >
                 {secondary.label}
               </Link>
             ) : null}

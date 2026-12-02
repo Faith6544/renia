@@ -22,7 +22,7 @@ export default function AboutContent() {
         eyebrow={about.eyebrow}
         title={about.title}
         intro={about.intro}
-        primary={{ label: about.cta, href: "/contact" }}
+        primary={{ label: about.cta, href: "/contact#quote" }}
         secondary={{
           label: t.nav.whyRenia,
           href: "/#why",
@@ -45,7 +45,7 @@ export default function AboutContent() {
 
       {/* Vision — dark green background with bold, full-opacity white text. */}
       <Section tone="cream" spacing="compact">
-        <div className="relative overflow-hidden rounded-3xl bg-green-main p-8 text-white shadow-[0_20px_60px_rgba(8,35,20,0.18)] sm:p-12 lg:p-16">
+        <div className="relative overflow-hidden rounded-lg bg-green-main p-8 text-white sm:p-12 lg:p-16">
           <div className="relative grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-16">
             <div className="lg:col-span-5">
               <p className="text-xs font-bold uppercase tracking-[0.3em] text-gold sm:text-sm">
@@ -74,7 +74,7 @@ export default function AboutContent() {
           {about.values.map((value, index) => (
             <article
               key={value.title}
-              className="flex flex-col rounded-2xl bg-cream p-7 shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-shadow duration-200 hover:shadow-lg sm:p-8"
+              className="flex flex-col rounded-lg bg-cream p-7 sm:p-8"
             >
               <span className="font-serif text-2xl font-bold leading-none text-green-main">
                 {String(index + 1).padStart(2, "0")}
@@ -99,7 +99,7 @@ export default function AboutContent() {
               {about.storyTitle}
             </h2>
 
-            <div className="relative mt-10 aspect-[4/3] overflow-hidden rounded-3xl bg-green-light shadow-[0_16px_45px_rgba(15,58,32,0.16)]">
+            <div className="relative mt-10 aspect-[4/3] overflow-hidden rounded-lg bg-green-light">
               {/* Replace /public/images/about.png to change this photo. */}
               <Image
                 src="/images/about.png"
@@ -113,7 +113,7 @@ export default function AboutContent() {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="flex h-full w-full flex-col justify-between rounded-3xl bg-bone p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] sm:p-12">
+            <div className="flex h-full w-full flex-col justify-between rounded-lg bg-bone p-8 sm:p-12">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.24em] text-green-main">
                   {about.storyNote}
@@ -123,7 +123,7 @@ export default function AboutContent() {
                 </p>
               </div>
 
-              <Link href="/contact" className="pill-link mt-12 self-start">
+              <Link href="/contact#quote" className="pill-link mt-12 self-start">
                 {about.cta} →
               </Link>
             </div>
@@ -136,7 +136,7 @@ export default function AboutContent() {
         title={about.ctaTitle}
         text={about.ctaText}
         primaryLabel={about.cta}
-        primaryHref="/contact"
+        primaryHref="/contact#quote"
         secondaryLabel={t.nav.whyRenia}
         secondaryHref="/#why"
       />

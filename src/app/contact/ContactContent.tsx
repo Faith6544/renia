@@ -14,7 +14,6 @@ import {
   CONTACT_EMAIL,
   CONTACT_PHONE,
   CONTACT_PHONE_DISPLAY,
-  SOCIAL_LINKS,
   WEBSITE_DISPLAY,
   WEBSITE_URL,
 } from "@/lib/site";
@@ -28,69 +27,6 @@ function WhatsAppIcon({ className = "h-4 w-4" }: { className?: string }) {
       className={className}
     >
       <path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.9 5-1.3A10 10 0 1 0 12 2Z" />
-    </svg>
-  );
-}
-
-function SocialIcon({ name }: { name: string }) {
-  if (name === "Instagram") {
-    return (
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={1.5}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-        className="h-4 w-4"
-      >
-        <rect x="3" y="3" width="18" height="18" rx="5" />
-        <circle cx="12" cy="12" r="4" />
-        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-      </svg>
-    );
-  }
-
-  if (name === "LinkedIn") {
-    return (
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        aria-hidden="true"
-        className="h-4 w-4"
-      >
-        <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.1c.5-.9 1.8-1.9 3.6-1.9 3.9 0 4.6 2.4 4.6 5.5V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9V21H9V9Z" />
-      </svg>
-    );
-  }
-
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      aria-hidden="true"
-      className="h-4 w-4"
-    >
-      <path d="M13.5 21v-7.5H16l.4-2.9h-2.9V8.7c0-.8.2-1.4 1.5-1.4h1.6V4.7c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.1H8v2.9h2.5V21h3Z" />
-    </svg>
-  );
-}
-
-function MapPinIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.4}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className="h-7 w-7"
-    >
-      <path d="M20 10c0 4.99-5.54 9.19-7.4 10.4a1 1 0 0 1-1.2 0C9.54 19.19 4 14.99 4 10a8 8 0 1 1 16 0Z" />
-      <circle cx="12" cy="10" r="2.5" />
     </svg>
   );
 }
@@ -109,7 +45,7 @@ function QrPlaceholder({ label, note }: { label: string; note: string }) {
   ];
 
   return (
-    <div className="inline-flex flex-col items-center rounded-2xl bg-cream p-4 text-center shadow-[0_16px_45px_rgba(0,0,0,0.22)]">
+    <div className="inline-flex flex-col items-center rounded-lg bg-cream p-4 text-center">
       <svg
         viewBox="0 0 100 100"
         role="img"
@@ -178,7 +114,7 @@ export default function ContactContent() {
 
         <div className="mt-12 grid gap-6 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-5">
-            <div className="h-full rounded-3xl bg-white p-7 shadow-[0_8px_30px_rgb(0,0,0,0.04)] sm:p-9">
+            <div className="h-full rounded-lg bg-white p-7 sm:p-9">
               <p className="text-xs font-semibold uppercase tracking-[0.24em] text-ink">
                 {page.whatsappTitle}
               </p>
@@ -189,7 +125,7 @@ export default function ContactContent() {
                 href={whatsappHref}
                 target="_blank"
                 rel="noreferrer"
-                className="btn btn-dark relative z-10 mt-6 inline-flex items-center gap-2 pointer-events-auto"
+                className="btn btn-dark mt-6 inline-flex items-center gap-2"
               >
                 <WhatsAppIcon />
                 {page.whatsappButton}
@@ -199,7 +135,7 @@ export default function ContactContent() {
 
           <div className="lg:col-span-7">
             <div className="grid gap-4 sm:grid-cols-2">
-              <div className="rounded-2xl bg-white p-7 shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-shadow duration-300 hover:shadow-xl sm:p-8">
+              <div className="rounded-lg bg-white p-7 sm:p-8">
                 <p className="text-xs font-semibold uppercase tracking-[0.22em] text-ink">
                   {page.areaLabel}
                 </p>
@@ -208,7 +144,7 @@ export default function ContactContent() {
                 </p>
               </div>
 
-              <div className="rounded-2xl bg-white p-7 shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-shadow duration-300 hover:shadow-xl sm:p-8">
+              <div className="rounded-lg bg-white p-7 sm:p-8">
                 <p className="text-xs font-semibold uppercase tracking-[0.22em] text-ink">
                   {page.phoneLabel}
                 </p>
@@ -220,7 +156,7 @@ export default function ContactContent() {
                 </a>
               </div>
 
-              <div className="rounded-2xl bg-white p-7 shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-shadow duration-300 hover:shadow-xl sm:p-8">
+              <div className="rounded-lg bg-white p-7 sm:p-8">
                 <p className="text-xs font-semibold uppercase tracking-[0.22em] text-ink">
                   {page.emailLabel}
                 </p>
@@ -232,7 +168,7 @@ export default function ContactContent() {
                 </a>
               </div>
 
-              <div className="rounded-2xl bg-white p-7 shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-shadow duration-300 hover:shadow-xl sm:p-8">
+              <div className="rounded-lg bg-white p-7 sm:p-8">
                 <p className="text-xs font-semibold uppercase tracking-[0.22em] text-ink">
                   {page.hoursLabel}
                 </p>
@@ -242,7 +178,7 @@ export default function ContactContent() {
               </div>
             </div>
 
-            <div className="mt-6 flex flex-col gap-3 rounded-2xl bg-white px-6 py-5 text-base font-semibold text-ink shadow-[0_4px_20px_rgb(0,0,0,0.03)] sm:flex-row sm:items-center sm:justify-between">
+            <div className="mt-6 flex flex-col gap-3 rounded-lg bg-white px-6 py-5 text-base font-semibold text-ink sm:flex-row sm:items-center sm:justify-between">
               <p>{t.footer.areaLabel} — {t.footer.area}</p>
               <Link href="/contact#quote" className="pill-link">
                 {page.formEyebrow} →
@@ -254,12 +190,7 @@ export default function ContactContent() {
 
       {/* Flyer 2 — Let's stay in touch */}
       <Section tone="cream" spacing="compact">
-        <div className="relative overflow-hidden rounded-3xl bg-green-dark p-8 text-white shadow-[0_24px_70px_rgba(8,35,20,0.28)] sm:p-12 lg:p-16">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_15%_15%,rgba(197,160,89,0.16),transparent_55%)]"
-          />
-
+        <div className="relative overflow-hidden rounded-md bg-green-dark p-8 text-white sm:p-12 lg:p-14">
           <div className="relative grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
             <div className="lg:col-span-7">
               <p className="text-xs uppercase tracking-[0.3em] text-gold sm:text-sm">
@@ -331,92 +262,30 @@ export default function ContactContent() {
         </div>
       </Section>
 
-      {/* Map & social */}
-      <Section tone="cream" spacing="compact">
-        <div className="grid gap-6 lg:grid-cols-12">
-          <div className="lg:col-span-8">
-            <div className="relative flex min-h-[360px] flex-col items-center justify-center overflow-hidden rounded-3xl bg-bone p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] sm:min-h-[420px] sm:p-12">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 opacity-60 [background-image:linear-gradient(rgba(15,58,32,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(15,58,32,0.06)_1px,transparent_1px)] [background-size:44px_44px]"
-              />
-              <div className="relative flex flex-col items-center text-center">
-                <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white text-green-main shadow-[0_10px_30px_rgba(15,58,32,0.12)]">
-                  <MapPinIcon />
-                </span>
-                <p className="mt-6 font-serif text-2xl leading-tight sm:text-3xl">
-                  {page.mapPlaceholder}
-                </p>
-                <p className="mt-3 max-w-md text-base leading-relaxed font-semibold text-ink">
-                  {page.mapText}
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-6 lg:col-span-4">
-            <div className="rounded-3xl bg-white p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
-              <p className="eyebrow">{page.mapEyebrow}</p>
-              <h2 className="mt-4 font-serif text-2xl leading-tight">
-                {page.mapTitle}
-              </h2>
-              <p className="mt-4 text-base leading-relaxed font-semibold text-ink">
-                {page.mapText}
-              </p>
-              <a
-                href={`tel:${CONTACT_PHONE}`}
-                className="btn btn-dark mt-6 inline-flex items-center gap-2 relative z-10 pointer-events-auto"
-              >
-                {page.phoneValue}
-              </a>
-            </div>
-
-            <div className="rounded-3xl bg-white p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
-              <p className="eyebrow">{page.socialTitle}</p>
-              <p className="mt-4 text-base leading-relaxed font-semibold text-ink">
-                {page.socialText}
-              </p>
-              <div className="mt-6 flex flex-wrap items-center gap-3">
-                {SOCIAL_LINKS.map((social) => (
-                  <a
-                    key={social.label}
-                    href={social.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={social.label}
-                    className="flex h-11 w-11 items-center justify-center rounded-full bg-cream text-green-main shadow-[0_6px_20px_rgb(0,0,0,0.05)] transition-colors duration-200 hover:bg-green-main hover:text-gold"
-                  >
-                    <SocialIcon name={social.label} />
-                  </a>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </Section>
-
       {/* Contact form */}
-      <Section id="quote" tone="white" className="relative z-50 scroll-mt-20">
+      <Section id="quote" tone="white" className="scroll-mt-28">
+        {/* Legacy #contact-form links land on the same quote form. */}
+        <span id="contact-form" className="block scroll-mt-28" aria-hidden="true" />
         <SectionHeading
           eyebrow={page.formEyebrow}
           title={t.forms.formTitle}
           intro={t.forms.formIntro}
         />
 
-        <div className="relative z-50 mx-auto mt-12 max-w-4xl pointer-events-auto">
-            <div className="relative z-50 rounded-3xl bg-bone p-7 shadow-[0_8px_30px_rgb(0,0,0,0.04)] pointer-events-auto sm:p-10">
-              <div className="mb-10 relative z-50 pointer-events-auto">
+        <div className="mx-auto mt-12 max-w-4xl">
+            <div className="rounded-lg bg-bone p-7 sm:p-10">
+              <div className="mb-10">
                 <p className="field-label">{t.forms.youAre}</p>
                 <div
                   role="group"
                   aria-label={t.forms.youAre}
-                  className="grid gap-3 relative z-50 pointer-events-auto sm:grid-cols-2"
+                  className="grid gap-3 sm:grid-cols-2"
                 >
                   <button
                     type="button"
                     onClick={() => setAudience("home")}
                     aria-pressed={audience === "home"}
-                    className={`min-h-[3.5rem] w-full rounded-2xl border px-5 py-3.5 text-sm font-extrabold transition-colors duration-200 relative z-50 pointer-events-auto sm:text-base ${audience === "home" ? "border-green-main bg-green-main text-white shadow-[0_12px_28px_rgba(15,58,32,0.28)]" : "border-green-main bg-white text-green-main hover:-translate-y-0.5 hover:border-green-main hover:bg-green-light"}`}
+                    className={`min-h-[3.5rem] w-full rounded-lg border px-5 py-3.5 text-sm font-extrabold transition-colors duration-200 sm:text-base ${audience === "home" ? "border-green-main bg-green-main text-white" : "border-green-main bg-white text-green-main hover:border-green-main hover:bg-green-light"}`}
                   >
                     {t.forms.individual}
                   </button>
@@ -424,7 +293,7 @@ export default function ContactContent() {
                     type="button"
                     onClick={() => setAudience("pro")}
                     aria-pressed={audience === "pro"}
-                    className={`min-h-[3.5rem] w-full rounded-2xl border px-5 py-3.5 text-sm font-extrabold transition-colors duration-200 relative z-50 pointer-events-auto sm:text-base ${audience === "pro" ? "border-green-main bg-green-main text-white shadow-[0_12px_28px_rgba(15,58,32,0.28)]" : "border-green-main bg-white text-green-main hover:-translate-y-0.5 hover:border-green-main hover:bg-green-light"}`}
+                    className={`min-h-[3.5rem] w-full rounded-lg border px-5 py-3.5 text-sm font-extrabold transition-colors duration-200 sm:text-base ${audience === "pro" ? "border-green-main bg-green-main text-white" : "border-green-main bg-white text-green-main hover:border-green-main hover:bg-green-light"}`}
                   >
                     {t.forms.professional}
                   </button>

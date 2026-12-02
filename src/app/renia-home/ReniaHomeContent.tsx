@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import HomeForm from "@/components/forms/HomeForm";
 import Accordion from "@/components/ui/Accordion";
 import CtaBand from "@/components/ui/CtaBand";
 import PageHero from "@/components/ui/PageHero";
@@ -24,12 +23,12 @@ export default function ReniaHomeContent() {
         eyebrow={page.eyebrow}
         title={page.title}
         intro={page.intro}
-        primary={{ label: page.heroPrimary, href: "#request-form" }}
+        primary={{ label: page.heroPrimary, href: "/contact#quote" }}
         secondary={{ label: page.heroSecondary, href: "#included" }}
       />
 
       {/* Room by room — image-led cards */}
-      <Section id="included" tone="white" className="scroll-mt-24">
+      <Section id="included" tone="white" className="scroll-mt-28">
         <SectionHeading
           eyebrow={page.includedEyebrow}
           title={page.includedTitle}
@@ -49,7 +48,7 @@ export default function ReniaHomeContent() {
                   sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 100vw"
                   className="object-cover"
                 />
-                <span className="absolute left-4 top-4 rounded-full bg-white/95 px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-green-main shadow-sm">
+                <span className="absolute left-4 top-4 rounded-full bg-white/95 px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-green-main">
                   {String(index + 1).padStart(2, "0")}
                 </span>
               </div>
@@ -89,7 +88,7 @@ export default function ReniaHomeContent() {
               <p className="mt-4 text-base font-semibold leading-relaxed text-ink">
                 {page.deepBody}
               </p>
-              <Link href="#request-form" className="btn btn-dark mt-7">
+              <Link href="/contact#quote" className="btn btn-dark mt-7">
                 {page.heroPrimary}
               </Link>
             </div>
@@ -132,22 +131,9 @@ export default function ReniaHomeContent() {
         </div>
 
         <div className="mt-8 flex justify-center">
-          <Link href="#request-form" className="btn btn-dark">
+          <Link href="/contact#quote" className="btn btn-dark">
             {page.heroPrimary}
           </Link>
-        </div>
-      </Section>
-
-      {/* Request form */}
-      <Section id="request-form" tone="green" className="relative z-50 scroll-mt-24">
-        <SectionHeading
-          eyebrow={t.mainQuote}
-          title={page.ctaTitle}
-          intro={page.ctaText}
-        />
-
-        <div className="card-soft pointer-events-auto relative z-50 mx-auto mt-12 max-w-4xl p-7 sm:p-10">
-          <HomeForm />
         </div>
       </Section>
 
@@ -156,7 +142,7 @@ export default function ReniaHomeContent() {
         title={page.ctaTitle}
         text={page.ctaText}
         primaryLabel={page.cta}
-        primaryHref="#request-form"
+        primaryHref="/contact#quote"
         secondaryLabel={t.footer.contact}
         secondaryHref="/contact"
       />

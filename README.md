@@ -27,8 +27,8 @@ The app lives under `src/`: pages and global styles in `src/app`, components in 
 | Route | Page |
 | --- | --- |
 | `/` | Homepage (hero, service areas, why RENIA, reviews, FAQ and quote CTA) |
-| `/renia-home` | RENIA HOME: room-by-room cleaning, deep clean, ironing, FAQ and quote form |
-| `/renia-pro` | RENIA PRO: professional services, tailor-made solutions, Airbnb and quote form |
+| `/renia-home` | RENIA HOME: room-by-room cleaning, deep clean, ironing, FAQ and a quote CTA |
+| `/renia-pro` | RENIA PRO: professional services, tailor-made solutions, Airbnb and a quote CTA |
 | `/about` | About RENIA SERVICES, mission and values |
 | `/gallery` | Recent work and uploaded media |
 | `/faq` | Frequently asked questions |

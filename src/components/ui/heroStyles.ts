@@ -3,11 +3,21 @@
  * headline sits just below the sticky navbar instead of being vertically
  * centred in a tall hero.
  *
- * Mobile: pt-24 (96px) gives a clear gap under the ~72px fixed header.
- * Desktop: pt-28 / lg:pt-32 keeps the same generous but compact rhythm.
+ * The header is sticky (in flow), so no viewport-height sizing is needed:
+ * the height is content-driven. Mobile padding keeps the eyebrow just under
+ * the ~72px navbar; desktop keeps the same compact rhythm.
  */
 export const HERO_SECTION_CLASSES =
-  "relative overflow-hidden rounded-b-[2.5rem] bg-green-main text-white shadow-[0_24px_70px_rgba(8,35,20,0.18)]";
+  "relative overflow-hidden rounded-b-xl bg-green-main text-white";
 
 export const HERO_CONTENT_CLASSES =
-  "relative z-10 w-full pb-8 pt-24 sm:pb-10 sm:pt-28 lg:pb-12 lg:pt-32";
+  "relative z-10 w-full pt-7 pb-7 sm:pt-9 sm:pb-9 lg:pt-11 lg:pb-10";
+
+export const HERO_CONTENT_HOME_CLASSES =
+  "relative z-10 w-full pt-8 pb-9 sm:pt-10 sm:pb-11 lg:pt-12 lg:pb-12";
+
+export const HERO_TITLE_CLASSES =
+  "mt-4 max-w-3xl text-balance font-serif text-[clamp(1.85rem,3.9vw,3.15rem)] font-bold leading-[1.06] tracking-[-0.02em]";
+
+export const HERO_TITLE_HOME_CLASSES =
+  "mt-4 max-w-3xl text-balance font-serif text-[clamp(2.05rem,4.4vw,3.6rem)] font-bold leading-[1.05] tracking-[-0.02em]";

@@ -5,7 +5,6 @@ import { useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import { buildWhatsAppUrl, CONTACT_EMAIL } from "@/lib/site";
 
-const INTERACTIVE = "relative z-50 pointer-events-auto";
 const PHONE_REGEX = /^(?:\+33|0)[1-9](?:[ .-]?\d{2}){4}$/;
 const POSTAL_CODE_REGEX = /^\d{5}$/;
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -29,7 +28,7 @@ type ProFormState = {
 
 const initialForm: ProFormState = {
   organisationName: "",
-  sectorIndex: 0,
+  sectorIndex: -1,
   contactName: "",
   role: "",
   phone: "",
@@ -38,8 +37,8 @@ const initialForm: ProFormState = {
   postalCode: "",
   city: "",
   surfaceArea: "",
-  serviceIndex: 0,
-  frequencyIndex: 0,
+  serviceIndex: -1,
+  frequencyIndex: -1,
   comments: "",
   consent: false,
 };
@@ -63,7 +62,7 @@ export default function ProForm() {
       "",
       t.forms.contactDetails,
       `${t.forms.organisationName}: ${form.organisationName.trim()}`,
-      `${t.forms.sector}: ${t.forms.sectors[form.sectorIndex]}`,
+      `${t.forms.sector}: ${form.sectorIndex >= 0 ? t.forms.sectors[form.sectorIndex] : "-"}`,
       `${t.forms.fullName}: ${form.contactName.trim()}`,
       `${t.forms.role}: ${form.role.trim()}`,
       `${t.forms.phone}: ${form.phone.trim()}`,
@@ -74,8 +73,8 @@ export default function ProForm() {
       "",
       t.forms.yourNeeds,
       `${t.forms.surfaceArea}: ${form.surfaceArea.trim()} m²`,
-      `${t.forms.serviceType}: ${t.forms.services[form.serviceIndex]}`,
-      `${t.forms.frequency}: ${t.forms.frequencies[form.frequencyIndex]}`,
+      `${t.forms.serviceType}: ${form.serviceIndex >= 0 ? t.forms.services[form.serviceIndex] : "-"}`,
+      `${t.forms.frequency}: ${form.frequencyIndex >= 0 ? t.forms.frequencies[form.frequencyIndex] : "-"}`,
       `${t.forms.comments}: ${form.comments.trim() || "-"}`,
     ].join("\n");
   };
@@ -90,7 +89,10 @@ export default function ProForm() {
       form.address.trim() &&
       form.postalCode.trim() &&
       form.city.trim() &&
-      form.surfaceArea.trim();
+      form.surfaceArea.trim() &&
+      form.sectorIndex >= 0 &&
+      form.serviceIndex >= 0 &&
+      form.frequencyIndex >= 0;
 
     if (!requiredFieldsComplete) {
       alert(t.forms.requiredError);
@@ -141,9 +143,9 @@ export default function ProForm() {
     <form
       noValidate
       onSubmit={(event) => event.preventDefault()}
-      className={`min-w-0 ${INTERACTIVE}`}
+      className={`min-w-0`}
     >
-      <fieldset className={`border-0 p-0 ${INTERACTIVE}`}>
+      <fieldset className={`border-0 p-0`}>
         <legend className="eyebrow mb-5">{t.forms.contactDetails}</legend>
 
         <div className="grid gap-6 sm:grid-cols-2">
@@ -161,8 +163,8 @@ export default function ProForm() {
               onChange={(event) =>
                 updateField("organisationName", event.target.value)
               }
-              className={`field-input ${INTERACTIVE}`}
-              placeholder={t.forms.organisationName}
+              className={`field-input`}
+              placeholder={t.forms.organisationPlaceholder}
             />
           </div>
 
@@ -178,8 +180,11 @@ export default function ProForm() {
               onChange={(event) =>
                 updateField("sectorIndex", Number(event.target.value))
               }
-              className={`field-input cursor-pointer ${INTERACTIVE}`}
+              className={`field-input cursor-pointer ${form.sectorIndex < 0 ? "text-gray-400" : "text-ink"}`}
             >
+              <option value="-1" disabled hidden>
+                {t.forms.sector}
+              </option>
               {t.forms.sectors.map((sector, index) => (
                 <option key={sector} value={index}>
                   {sector}
@@ -200,8 +205,8 @@ export default function ProForm() {
               required
               value={form.contactName}
               onChange={(event) => updateField("contactName", event.target.value)}
-              className={`field-input ${INTERACTIVE}`}
-              placeholder={t.forms.fullName}
+              className={`field-input`}
+              placeholder={t.forms.namePlaceholder}
             />
           </div>
 
@@ -216,14 +221,14 @@ export default function ProForm() {
               required
               value={form.role}
               onChange={(event) => updateField("role", event.target.value)}
-              className={`field-input ${INTERACTIVE}`}
-              placeholder={t.forms.role}
+              className={`field-input`}
+              placeholder={t.forms.rolePlaceholder}
             />
           </div>
         </div>
       </fieldset>
 
-      <fieldset className={`mt-10 border-0 p-0 ${INTERACTIVE}`}>
+      <fieldset className={`mt-10 border-0 p-0`}>
         <legend className="eyebrow mb-5">{t.forms.contactDetails}</legend>
 
         <div className="grid gap-6 sm:grid-cols-2">
@@ -240,8 +245,8 @@ export default function ProForm() {
               required
               value={form.phone}
               onChange={(event) => updateField("phone", event.target.value)}
-              className={`field-input ${INTERACTIVE}`}
-              placeholder="06 14 38 36 56"
+              className={`field-input`}
+              placeholder={t.forms.phonePlaceholder}
             />
           </div>
 
@@ -257,8 +262,8 @@ export default function ProForm() {
               required
               value={form.email}
               onChange={(event) => updateField("email", event.target.value)}
-              className={`field-input ${INTERACTIVE}`}
-              placeholder="vous@entreprise.com"
+              className={`field-input`}
+              placeholder={t.forms.emailPlaceholder}
             />
           </div>
 
@@ -274,8 +279,8 @@ export default function ProForm() {
               required
               value={form.address}
               onChange={(event) => updateField("address", event.target.value)}
-              className={`field-input ${INTERACTIVE}`}
-              placeholder={t.forms.address}
+              className={`field-input`}
+              placeholder={t.forms.addressPlaceholder}
             />
           </div>
 
@@ -295,8 +300,8 @@ export default function ProForm() {
               onChange={(event) =>
                 updateField("postalCode", event.target.value.replace(/\D/g, ""))
               }
-              className={`field-input ${INTERACTIVE}`}
-              placeholder="75001"
+              className={`field-input`}
+              placeholder={t.forms.postalCodePlaceholder}
             />
           </div>
 
@@ -312,14 +317,14 @@ export default function ProForm() {
               required
               value={form.city}
               onChange={(event) => updateField("city", event.target.value)}
-              className={`field-input ${INTERACTIVE}`}
-              placeholder={t.forms.city}
+              className={`field-input`}
+              placeholder={t.forms.cityPlaceholder}
             />
           </div>
         </div>
       </fieldset>
 
-      <fieldset className={`mt-10 border-0 p-0 ${INTERACTIVE}`}>
+      <fieldset className={`mt-10 border-0 p-0`}>
         <legend className="eyebrow mb-5">{t.forms.yourNeeds}</legend>
 
         <div className="grid gap-6 sm:grid-cols-2">
@@ -337,8 +342,8 @@ export default function ProForm() {
               required
               value={form.surfaceArea}
               onChange={(event) => updateField("surfaceArea", event.target.value)}
-              className={`field-input ${INTERACTIVE}`}
-              placeholder="250"
+              className={`field-input`}
+              placeholder={t.forms.surfacePlaceholder}
             />
           </div>
 
@@ -354,8 +359,11 @@ export default function ProForm() {
               onChange={(event) =>
                 updateField("serviceIndex", Number(event.target.value))
               }
-              className={`field-input cursor-pointer ${INTERACTIVE}`}
+              className={`field-input cursor-pointer ${form.serviceIndex < 0 ? "text-gray-400" : "text-ink"}`}
             >
+              <option value="-1" disabled hidden>
+                {t.forms.serviceType}
+              </option>
               {t.forms.services.map((service, index) => (
                 <option key={service} value={index}>
                   {service}
@@ -376,8 +384,11 @@ export default function ProForm() {
               onChange={(event) =>
                 updateField("frequencyIndex", Number(event.target.value))
               }
-              className={`field-input cursor-pointer ${INTERACTIVE}`}
+              className={`field-input cursor-pointer ${form.frequencyIndex < 0 ? "text-gray-400" : "text-ink"}`}
             >
+              <option value="-1" disabled hidden>
+                {t.forms.frequency}
+              </option>
               {t.forms.frequencies.map((frequency, index) => (
                 <option key={frequency} value={index}>
                   {frequency}
@@ -396,22 +407,22 @@ export default function ProForm() {
               rows={5}
               value={form.comments}
               onChange={(event) => updateField("comments", event.target.value)}
-              className={`field-input resize-none ${INTERACTIVE}`}
+              className={`field-input resize-none`}
               placeholder={t.forms.commentsPlaceholder}
             />
           </div>
         </div>
       </fieldset>
 
-      <div className={`mt-10 rounded-2xl bg-green-light p-6 ${INTERACTIVE}`}>
+      <div className={`mt-10 rounded-lg bg-green-light p-6`}>
         <h3 className="text-lg font-extrabold">{t.forms.ackTitle}</h3>
-        <label className={`mt-4 flex cursor-pointer items-start gap-4 ${INTERACTIVE}`}>
+        <label className={`mt-4 flex cursor-pointer items-start gap-4`}>
           <input
             type="checkbox"
             name="consent"
             checked={form.consent}
             onChange={(event) => updateField("consent", event.target.checked)}
-            className={`mt-1 h-5 w-5 shrink-0 accent-brand ${INTERACTIVE}`}
+            className={`mt-1 h-5 w-5 shrink-0 accent-brand`}
           />
           <span className="text-base font-semibold leading-relaxed text-ink">
             {t.forms.ackText}
@@ -422,13 +433,13 @@ export default function ProForm() {
           type="button"
           onClick={handleSend}
           disabled={status === "sending"}
-          className={`btn btn-primary mt-6 w-full cursor-pointer justify-center text-center disabled:opacity-50 sm:w-auto ${INTERACTIVE}`}
+          className={`btn btn-primary mt-6 w-full cursor-pointer justify-center text-center disabled:opacity-50 sm:w-auto`}
         >
           {status === "sending" ? t.forms.sending : t.forms.submitBtn}
         </button>
 
         {status === "sent" ? (
-          <p role="status" className={`mt-5 text-base font-semibold text-green-main ${INTERACTIVE}`}>
+          <p role="status" className={`mt-5 text-base font-semibold text-green-main`}>
             {t.forms.confirmation}
           </p>
         ) : null}
