@@ -14,6 +14,11 @@ import {
   type Dictionary,
   type Language,
 } from "@/data/dictionary";
+import {
+  DEFAULT_LANGUAGE,
+  LANGUAGE_STORAGE_KEY,
+  isLanguage,
+} from "@/lib/language";
 import { translations, type Translation } from "@/lib/translations";
 
 type SiteTranslations = Dictionary & Translation;
@@ -25,8 +30,6 @@ type LanguageContextValue = {
   t: SiteTranslations;
 };
 
-const STORAGE_KEY = "renia-lang-v2";
-const DEFAULT_LANGUAGE: Language = "fr";
 const LANGUAGE_CHANGE_EVENT = "renia-language-change";
 
 // Used only when localStorage is unavailable, so the switch still works.
@@ -36,13 +39,15 @@ function readStoredLanguage(): Language {
   if (typeof window === "undefined") return DEFAULT_LANGUAGE;
 
   try {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
-    if (stored === "en" || stored === "fr") return stored;
+    const stored = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
+    if (isLanguage(stored)) return stored;
+    // Nothing valid is saved under the current key. Never use an old key or
+    // the browser language, so French stays the default.
+    return fallbackLanguage;
   } catch {
     // Storage can be blocked (private mode / restricted permissions).
+    return fallbackLanguage;
   }
-
-  return fallbackLanguage;
 }
 
 function subscribeToLanguage(onChange: () => void) {
@@ -62,8 +67,18 @@ function getServerLanguage(): Language {
 }
 
 function applyLanguageToDocument(next: Language) {
-  if (typeof document !== "undefined") {
-    document.documentElement.lang = next;
+  if (typeof document === "undefined") return;
+
+  const pending = document.documentElement.getAttribute("data-language-pending");
+
+  document.documentElement.lang = next;
+  document.documentElement.setAttribute("data-language", next);
+
+  // Reveal the page only once React renders the same language that the
+  // pre-paint script resolved. This keeps the French SSR text hidden while a
+  // saved English choice is being applied.
+  if (pending === next) {
+    document.documentElement.removeAttribute("data-language-pending");
   }
 }
 
@@ -86,9 +101,10 @@ export function LanguageProvider({
 
   const setLanguageAndPersist = useCallback((next: Language) => {
     fallbackLanguage = next;
+    applyLanguageToDocument(next);
 
     try {
-      window.localStorage.setItem(STORAGE_KEY, next);
+      window.localStorage.setItem(LANGUAGE_STORAGE_KEY, next);
     } catch {
       // Keep the in-memory fallback when storage is unavailable.
     }

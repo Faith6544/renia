@@ -44,6 +44,16 @@
     overflow-x: hidden;
   }
 
+  /* A saved EN choice is applied before paint; hide the French SSR text until
+     the provider has switched to English, so it never flashes in French. */
+  html[data-language-pending] {
+    background-color: var(--color-cream);
+  }
+
+  html[data-language-pending] body {
+    visibility: hidden;
+  }
+
   body {
     background-color: var(--color-cream);
     color: var(--color-ink);

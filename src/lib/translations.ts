@@ -351,6 +351,15 @@ const en = {
     ],
     comments: "Comments or additional information",
     commentsPlaceholder: "Anything useful (size, access, pets, frequency)…",
+    ironing: "Ironing",
+    ironingLabel: "I would also like an ironing service",
+    startDate: "Preferred start date",
+    hours: "Possible hours",
+    hoursPlaceholder: "E.g. after 6pm, before 8am",
+    siteVisit: "Site visit",
+    siteVisitLabel: "I would like a site visit",
+    specialNeeds: "Special needs",
+    specialNeedsPlaceholder: "Anything useful (access, constraints, expectations)…",
     ackTitle: "Acknowledgement",
     ackText: "I have read and agree to the privacy policy.",
     submitBtn: "Submit my request",
@@ -384,6 +393,50 @@ const en = {
     sending: "Sending…",
     error:
       "We could not save your request. Please try again or contact us directly.",
+    whatsapp: {
+      homeTemplate: `Good day ma,
+
+My name is {fullName}. You can also reach me by email at {email} or on {phone}.
+
+I am inquiring about a RENIA HOME service: {serviceType}, for my {propertyType} in {city} ({postalCode}).
+
+My request details:
+- Surface area: {surface} m²
+- Bathrooms / shower rooms: {bathrooms}
+- Frequency: {frequency}
+{ironingLine}
+{commentsLine}
+
+Thank you, and have a good day.`,
+      homeIroningLine: "- Ironing: yes",
+      homeCommentsLine: "- Comments: {comments}",
+      proTemplate: `Good day ma,
+
+My name is {fullName}{role}, from {organisationName} ({sector}). You can also reach me by email at {email} or on {phone}.
+
+I am inquiring about a RENIA PRO service: {serviceType}, for our premises at {address}, {postalCode} {city}.
+
+My request details:
+- Approximate surface area: {surface} m²
+- Frequency: {frequency}
+{startDateLine}
+{hoursLine}
+{siteVisitLine}
+{specialNeedsLine}
+
+Thank you, and have a good day.`,
+      proRole: ", {role}",
+      proStartDateLine: "- Preferred start date: {startDate}",
+      proHoursLine: "- Possible hours: {hours}",
+      proSiteVisitLine: "- Site visit: {siteVisit}",
+      proSpecialNeedsLine: "- Special needs: {specialNeeds}",
+      yes: "yes",
+      no: "no",
+      button: "Open WhatsApp",
+      step: "Last step: tap Send in WhatsApp to deliver your request.",
+      emailFailed:
+        "The email could not be sent, but you can still send your request via WhatsApp.",
+    },
   },
 
   reniaHome: {
@@ -1016,6 +1069,15 @@ const fr: typeof en = {
     ],
     comments: "Commentaires ou informations complémentaires",
     commentsPlaceholder: "Précisions utiles (accès, animaux, fréquence)…",
+    ironing: "Repassage",
+    ironingLabel: "Je souhaite également un service de repassage",
+    startDate: "Date de démarrage souhaitée",
+    hours: "Horaires possibles",
+    hoursPlaceholder: "Ex. après 18h, avant 8h",
+    siteVisit: "Visite sur site",
+    siteVisitLabel: "Je souhaite une visite sur site",
+    specialNeeds: "Besoins particuliers",
+    specialNeedsPlaceholder: "Précisions utiles (accès, contraintes, attentes)…",
     ackTitle: "Prise de connaissance de la politique de confidentialité",
     ackText:
       "J'ai pris connaissance de la politique de confidentialité de RENIA SERVICES relative au traitement de mes données personnelles dans le cadre de ma demande de devis.",
@@ -1051,6 +1113,50 @@ const fr: typeof en = {
     sending: "Envoi…",
     error:
       "Impossible d’enregistrer votre demande. Veuillez réessayer ou nous contacter directement.",
+    whatsapp: {
+      homeTemplate: `Bonjour Madame,
+
+Je m'appelle {fullName}. Vous pouvez aussi me joindre par e-mail à {email} ou au {phone}.
+
+Je vous contacte au sujet d'un service RENIA HOME : {serviceType}, pour mon {propertyType} à {city} ({postalCode}).
+
+Détails de ma demande :
+- Surface : {surface} m²
+- Salles de bain / douche : {bathrooms}
+- Fréquence : {frequency}
+{ironingLine}
+{commentsLine}
+
+Merci d'avance, et bonne journée.`,
+      homeIroningLine: "- Repassage : oui",
+      homeCommentsLine: "- Commentaires : {comments}",
+      proTemplate: `Bonjour Madame,
+
+Je m'appelle {fullName}{role}, de {organisationName} ({sector}). Vous pouvez aussi me joindre par e-mail à {email} ou au {phone}.
+
+Je vous contacte au sujet d'un service RENIA PRO : {serviceType}, pour nos locaux situés {address}, {postalCode} {city}.
+
+Détails de ma demande :
+- Surface approximative : {surface} m²
+- Fréquence : {frequency}
+{startDateLine}
+{hoursLine}
+{siteVisitLine}
+{specialNeedsLine}
+
+Merci d'avance, et bonne journée.`,
+      proRole: ", {role}",
+      proStartDateLine: "- Date de démarrage souhaitée : {startDate}",
+      proHoursLine: "- Horaires possibles : {hours}",
+      proSiteVisitLine: "- Visite sur site : {siteVisit}",
+      proSpecialNeedsLine: "- Besoins particuliers : {specialNeeds}",
+      yes: "oui",
+      no: "non",
+      button: "Ouvrir WhatsApp",
+      step: "Dernière étape : appuyez sur Envoyer dans WhatsApp pour transmettre votre demande.",
+      emailFailed:
+        "L'e-mail n'a pas pu être envoyé, mais vous pouvez tout de même envoyer votre demande via WhatsApp.",
+    },
   },
 
   reniaHome: {

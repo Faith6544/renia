@@ -4,6 +4,10 @@ import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
 import { LanguageProvider } from "@/context/LanguageContext";
+import {
+  DEFAULT_LANGUAGE,
+  LANGUAGE_STORAGE_KEY,
+} from "@/lib/language";
 
 import "./globals.css";
 
@@ -18,6 +22,18 @@ const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
   display: "swap",
 });
+
+// Runs in <head> before the first paint. Only the explicit saved choice under
+// the current key is accepted; old keys and the browser language are ignored.
+const languageBootstrapScript = `(function(){try{var s=window.localStorage.getItem(${JSON.stringify(
+  LANGUAGE_STORAGE_KEY,
+)});var l=s==="fr"||s==="en"?s:${JSON.stringify(
+  DEFAULT_LANGUAGE,
+)};document.documentElement.lang=l;document.documentElement.setAttribute("data-language",l);if(l==="en"){document.documentElement.setAttribute("data-language-pending","en");window.setTimeout(function(){document.documentElement.removeAttribute("data-language-pending")},5000)}}catch(e){document.documentElement.lang=${JSON.stringify(
+  DEFAULT_LANGUAGE,
+)};document.documentElement.setAttribute("data-language",${JSON.stringify(
+  DEFAULT_LANGUAGE,
+)})}})();`;
 
 export const metadata: Metadata = {
   title: "Renia Services — Nettoyage résidentiel et professionnel",
@@ -37,9 +53,13 @@ export default function RootLayout({
   return (
     <html
       lang="fr"
+      data-language="fr"
       suppressHydrationWarning
       className={`${dmSans.variable} ${cormorant.variable}`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: languageBootstrapScript }} />
+      </head>
       <body className="min-h-svh bg-cream font-sans text-ink antialiased">
         <LanguageProvider>
           <Navbar />

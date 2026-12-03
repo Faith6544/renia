@@ -3,28 +3,17 @@
 import { useState } from "react";
 
 import { useLanguage } from "@/context/LanguageContext";
-import { buildWhatsAppUrl, CONTACT_EMAIL } from "@/lib/site";
+import { buildWhatsAppUrl } from "@/lib/site";
+import {
+  buildProWhatsAppMessage,
+  type ProWhatsAppData,
+} from "@/lib/whatsappMessage";
 
-const PHONE_REGEX = /^(?:\+33|0)[1-9](?:[ .-]?\d{2}){4}$/;
+const PHONE_REGEX = /^(?:\+33[ .-]?|0)[1-9](?:[ .-]?\d{2}){4}$/;
 const POSTAL_CODE_REGEX = /^\d{5}$/;
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-type ProFormState = {
-  organisationName: string;
-  sectorIndex: number;
-  contactName: string;
-  role: string;
-  phone: string;
-  email: string;
-  address: string;
-  postalCode: string;
-  city: string;
-  surfaceArea: string;
-  serviceIndex: number;
-  frequencyIndex: number;
-  comments: string;
-  consent: boolean;
-};
+type ProFormState = ProWhatsAppData & { consent: boolean };
 
 const initialForm: ProFormState = {
   organisationName: "",
@@ -39,7 +28,10 @@ const initialForm: ProFormState = {
   surfaceArea: "",
   serviceIndex: -1,
   frequencyIndex: -1,
-  comments: "",
+  startDate: "",
+  hours: "",
+  siteVisit: false,
+  specialNeeds: "",
   consent: false,
 };
 
@@ -47,6 +39,8 @@ export default function ProForm() {
   const { t } = useLanguage();
   const [form, setForm] = useState<ProFormState>(initialForm);
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
+  const [whatsAppUrl, setWhatsAppUrl] = useState("");
+  const [emailFailed, setEmailFailed] = useState(false);
 
   const updateField = <K extends keyof ProFormState>(
     field: K,
@@ -55,35 +49,10 @@ export default function ProForm() {
     setForm((current) => ({ ...current, [field]: value }));
   };
 
-  const buildMessage = () => {
-    return [
-      `${t.forms.formTitle} — RENIA PRO`,
-      `${t.forms.youAre}: ${t.forms.professional}`,
-      "",
-      t.forms.contactDetails,
-      `${t.forms.organisationName}: ${form.organisationName.trim()}`,
-      `${t.forms.sector}: ${form.sectorIndex >= 0 ? t.forms.sectors[form.sectorIndex] : "-"}`,
-      `${t.forms.fullName}: ${form.contactName.trim()}`,
-      `${t.forms.role}: ${form.role.trim()}`,
-      `${t.forms.phone}: ${form.phone.trim()}`,
-      `${t.forms.email}: ${form.email.trim()}`,
-      `${t.forms.address}: ${form.address.trim()}`,
-      `${t.forms.postalCode}: ${form.postalCode.trim()}`,
-      `${t.forms.city}: ${form.city.trim()}`,
-      "",
-      t.forms.yourNeeds,
-      `${t.forms.surfaceArea}: ${form.surfaceArea.trim()} m²`,
-      `${t.forms.serviceType}: ${form.serviceIndex >= 0 ? t.forms.services[form.serviceIndex] : "-"}`,
-      `${t.forms.frequency}: ${form.frequencyIndex >= 0 ? t.forms.frequencies[form.frequencyIndex] : "-"}`,
-      `${t.forms.comments}: ${form.comments.trim() || "-"}`,
-    ].join("\n");
-  };
-
   const handleSend = async () => {
     const requiredFieldsComplete =
       form.organisationName.trim() &&
       form.contactName.trim() &&
-      form.role.trim() &&
       form.phone.trim() &&
       form.email.trim() &&
       form.address.trim() &&
@@ -125,18 +94,38 @@ export default function ProForm() {
     }
 
     setStatus("sending");
+    setEmailFailed(false);
 
-    const message = buildMessage();
-    const mailtoUrl = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-      t.forms.formTitle,
-    )}&body=${encodeURIComponent(message)}`;
+    const submittedForm = form;
+    const message = buildProWhatsAppMessage(submittedForm, t.forms);
+    let emailSent = false;
 
-    window.location.href = mailtoUrl;
-    window.setTimeout(() => {
-      window.location.href = buildWhatsAppUrl(message);
-    }, 120);
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: submittedForm.contactName.trim(),
+          email: submittedForm.email.trim(),
+          phone: submittedForm.phone.trim(),
+          subject: `${t.forms.formTitle} - RENIA PRO`,
+          message,
+        }),
+      });
+      emailSent = response.ok;
+    } catch {
+      emailSent = false;
+    }
 
+    const url = buildWhatsAppUrl(message);
+
+    setEmailFailed(!emailSent);
+    setWhatsAppUrl(url);
     setStatus("sent");
+
+    window.setTimeout(() => {
+      window.location.href = url;
+    }, 80);
   };
 
   return (
@@ -212,13 +201,12 @@ export default function ProForm() {
 
           <div>
             <label htmlFor="pro-role" className="field-label">
-              {t.forms.role} <span className="font-semibold text-ink">*</span>
+              {t.forms.role}
             </label>
             <input
               id="pro-role"
               name="role"
               type="text"
-              required
               value={form.role}
               onChange={(event) => updateField("role", event.target.value)}
               className={`field-input`}
@@ -397,18 +385,66 @@ export default function ProForm() {
             </select>
           </div>
 
+          <div>
+            <label htmlFor="pro-start-date" className="field-label">
+              {t.forms.startDate}
+            </label>
+            <input
+              id="pro-start-date"
+              name="startDate"
+              type="date"
+              value={form.startDate}
+              onChange={(event) => updateField("startDate", event.target.value)}
+              className={`field-input`}
+            />
+          </div>
+
+          <div>
+            <label htmlFor="pro-hours" className="field-label">
+              {t.forms.hours}
+            </label>
+            <input
+              id="pro-hours"
+              name="hours"
+              type="text"
+              value={form.hours}
+              onChange={(event) => updateField("hours", event.target.value)}
+              className={`field-input`}
+              placeholder={t.forms.hoursPlaceholder}
+            />
+          </div>
+
           <div className="sm:col-span-2">
-            <label htmlFor="pro-comments" className="field-label">
-              {t.forms.comments}
+            <label className="flex cursor-pointer items-start gap-4">
+              <input
+                type="checkbox"
+                name="siteVisit"
+                checked={form.siteVisit}
+                onChange={(event) =>
+                  updateField("siteVisit", event.target.checked)
+                }
+                className="mt-1 h-5 w-5 shrink-0 accent-brand"
+              />
+              <span className="text-base font-semibold leading-relaxed text-ink">
+                {t.forms.siteVisitLabel}
+              </span>
+            </label>
+          </div>
+
+          <div className="sm:col-span-2">
+            <label htmlFor="pro-special-needs" className="field-label">
+              {t.forms.specialNeeds}
             </label>
             <textarea
-              id="pro-comments"
-              name="comments"
+              id="pro-special-needs"
+              name="specialNeeds"
               rows={5}
-              value={form.comments}
-              onChange={(event) => updateField("comments", event.target.value)}
+              value={form.specialNeeds}
+              onChange={(event) =>
+                updateField("specialNeeds", event.target.value)
+              }
               className={`field-input resize-none`}
-              placeholder={t.forms.commentsPlaceholder}
+              placeholder={t.forms.specialNeedsPlaceholder}
             />
           </div>
         </div>
@@ -439,9 +475,28 @@ export default function ProForm() {
         </button>
 
         {status === "sent" ? (
-          <p role="status" className={`mt-5 text-base font-semibold text-green-main`}>
-            {t.forms.confirmation}
-          </p>
+          <div
+            role="status"
+            className="mt-5 rounded-lg border border-green-main/25 bg-white p-5"
+          >
+            <p className="text-base font-semibold text-green-main">
+              {t.forms.confirmation}
+            </p>
+            {emailFailed ? (
+              <p className="mt-2 text-sm font-semibold text-red-700">
+                {t.forms.whatsapp.emailFailed}
+              </p>
+            ) : null}
+            <a
+              href={whatsAppUrl}
+              className="btn btn-primary mt-4 flex w-full cursor-pointer justify-center text-center sm:w-auto"
+            >
+              {t.forms.whatsapp.button}
+            </a>
+            <p className="mt-3 text-sm font-semibold leading-relaxed text-ink">
+              {t.forms.whatsapp.step}
+            </p>
+          </div>
         ) : null}
       </div>
     </form>

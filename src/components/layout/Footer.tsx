@@ -27,17 +27,14 @@ export default function Footer() {
         <div className="footer-brand">
           <div className="flex items-center gap-3 lg:block">
             <Link href="/" className="footer-logo" aria-label="Renia Services — Accueil">
-              {/* Replace /public/images/logo.png to change the logo everywhere. */}
+              {/* Footer-only recolour: navbar keeps /images/logo.png. */}
               <Image
-                src="/images/logo.png"
-                alt={getImageAlt("/images/logo.png", language)}
-                height={48}
-                width={48}
+                src="/images/logo-footer.png"
+                alt={getImageAlt("/images/logo-footer.png", language)}
+                height={280}
+                width={280}
+                quality={100}
                 className="h-12 w-auto object-contain lg:h-14"
-                style={{
-                  filter:
-                    "drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 2px rgba(255,255,255,0.6))",
-                }}
               />
             </Link>
             <p className="footer-tagline">{t.footer.tagline}</p>

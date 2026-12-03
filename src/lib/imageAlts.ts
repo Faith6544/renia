@@ -87,6 +87,10 @@ export const IMAGE_ALTS: Record<string, BilingualAlt> = {
     en: "Renia Services",
     fr: "Renia Services",
   },
+  "/images/logo-footer.png": {
+    en: "Renia Services",
+    fr: "Renia Services",
+  },
   "/images/flyer-1.jpg": {
     en: "Renia Services cleaning services flyer",
     fr: "Flyer des prestations de nettoyage Renia Services",
