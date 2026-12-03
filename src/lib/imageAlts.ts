@@ -47,6 +47,10 @@ export const IMAGE_ALTS: Record<string, BilingualAlt> = {
     en: "Clean floors and hallway maintained by Renia Services",
     fr: "Sols et couloir propres entretenus par Renia Services",
   },
+  "/images/bin.jpg": {
+    en: "Emptying the bin",
+    fr: "Vidage de la poubelle",
+  },
   "/images/include-ironing.jpg": {
     en: "Laundry carefully ironed by Renia Services",
     fr: "Linge repassé avec soin par Renia Services",
@@ -78,10 +82,6 @@ export const IMAGE_ALTS: Record<string, BilingualAlt> = {
   "/images/about.png": {
     en: "Home interior maintained by Renia Services",
     fr: "Intérieur de maison entretenu par Renia Services",
-  },
-  "/images/home-card.png": {
-    en: "Clean home interior maintained by Renia Services",
-    fr: "Intérieur de maison propre entretenu par Renia Services",
   },
   "/images/logo.png": {
     en: "Renia Services",

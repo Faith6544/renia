@@ -223,7 +223,7 @@ const en = {
     storyEyebrow: "Our story",
     storyTitle: "Our story",
     storyBody:
-      "[To be written by RENIA: why RENIA was created, in a few sincere, personal sentences.]",
+      "RENIA SERVICES is a cleaning company based in the Yvelines. With RENIA HOME, we look after individuals. With RENIA PRO, we look after businesses.\n\nOur aim is simple: that you find healthy, serene and naturally welcoming places, at home and in your premises. We work with organised, supervised teams, and we adapt each service to your needs.",
     storyNote: "RENIA SERVICES",
     brandsEyebrow: "One brand, two areas of expertise",
     brandsTitle: "One brand, two areas of expertise",
@@ -425,8 +425,7 @@ const en = {
       {
         title: "Bins",
         body: "emptying the bins and putting in a clean bag.",
-        // No new photo was supplied for this card.
-        image: "/images/home-card.png",
+        image: "/images/bin.jpg",
       },
     ],
     extrasEyebrow: "Beyond the routine",
@@ -887,7 +886,7 @@ const fr: typeof en = {
     storyEyebrow: "Notre histoire",
     storyTitle: "Notre histoire",
     storyBody:
-      "[À écrire par RENIA : pourquoi RENIA a été créée, en quelques phrases sincères et personnelles.]",
+      "RENIA SERVICES est une entreprise de nettoyage installée dans les Yvelines. Avec RENIA HOME, nous accompagnons les particuliers. Avec RENIA PRO, nous accompagnons les professionnels.\n\nNotre objectif est simple : que vous retrouviez des lieux sains, sereins et naturellement accueillants, chez vous comme dans vos locaux. Nous travaillons avec des équipes organisées et encadrées, et nous adaptons chaque prestation à votre besoin.",
     storyNote: "RENIA SERVICES",
     brandsEyebrow: "Une marque, deux savoir-faire",
     brandsTitle: "Une marque, deux savoir-faire",
@@ -1093,8 +1092,7 @@ const fr: typeof en = {
       {
         title: "Poubelles",
         body: "vidage des poubelles et remise en place d’un sac propre.",
-        // Aucune nouvelle photo n’a été fournie pour cette carte.
-        image: "/images/home-card.png",
+        image: "/images/bin.jpg",
       },
     ],
     extrasEyebrow: "Au-delà de la routine",

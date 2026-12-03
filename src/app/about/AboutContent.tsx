@@ -118,7 +118,7 @@ export default function AboutContent() {
                 <p className="text-xs font-semibold uppercase tracking-[0.24em] text-green-main">
                   {about.storyNote}
                 </p>
-                <p className="mt-8 max-w-2xl font-serif text-xl leading-tight tracking-[-0.01em] sm:text-2xl">
+                <p className="mt-8 max-w-2xl whitespace-pre-line text-base font-semibold leading-relaxed text-ink sm:text-lg">
                   {about.storyBody}
                 </p>
               </div>
