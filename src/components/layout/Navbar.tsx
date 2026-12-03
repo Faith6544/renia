@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
+import { getImageAlt } from "@/lib/imageAlts";
 
 function NavLink({
   href,
@@ -65,11 +66,11 @@ function NavbarContent({ pathname }: { pathname: string }) {
             {/* Replace /public/images/logo.png to change the logo everywhere. */}
             <Image
               src="/images/logo.png"
-              alt="Renia Services"
+              alt={getImageAlt("/images/logo.png", language)}
               height={40}
               width={40}
               className="h-10 w-auto object-contain"
-              priority
+              preload
             />
           </span>
           <span className="brand-name">

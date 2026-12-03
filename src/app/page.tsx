@@ -18,10 +18,9 @@ export default function HomePage() {
 
   return (
     <main>
-      {/* Hero — replace /public/images/hero-home.png to change this photo. */}
+      {/* Hero — original file restored from Git, unchanged. */}
       <PageHero
-        image="/images/hero-home.png"
-        imageAlt="Espace de vie propre et lumineux entretenu par Renia Services"
+        image="/images/hero.jpg.png"
         eyebrow="RENIA SERVICES"
         title={t.HeroTitle}
         intro={t.HeroText}
@@ -30,15 +29,15 @@ export default function HomePage() {
       />
 
       {/* You are */}
-      <Section tone="white">
+      <Section tone="cream">
         <div className="text-center">
           <p className="eyebrow">RENIA SERVICES</p>
-          <h2 className="mt-4 text-balance text-4xl font-extrabold sm:text-5xl lg:text-6xl">
+          <h2 className="mt-4 text-balance text-3xl font-extrabold text-ink sm:text-4xl lg:text-5xl">
             {t.YouAre}
           </h2>
         </div>
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-2">
+        <div className="mt-12 grid gap-12 md:grid-cols-2 md:gap-0">
           {[
             {
               title: t.Individual,
@@ -52,29 +51,48 @@ export default function HomePage() {
               discover: t.ProButton,
               number: "02",
             },
-          ].map((item) => (
-            <article
-              key={item.number}
-              className="card-soft card-lift flex flex-col justify-between bg-green-light p-8 sm:p-10"
-            >
-              <div className="flex items-start gap-5">
-                <span className="text-2xl font-extrabold text-green-main sm:text-3xl">
+          ].map((item, index) => {
+            const colonIndex = item.title.indexOf(":");
+            const heading =
+              colonIndex >= 0 ? item.title.slice(0, colonIndex + 1) : item.title;
+            const description =
+              colonIndex >= 0 ? item.title.slice(colonIndex + 1).trim() : "";
+
+            return (
+              <div
+                key={item.number}
+                className={
+                  index === 0
+                    ? "md:border-r md:border-line md:pr-10 lg:pr-14"
+                    : "md:pl-10 lg:pl-14"
+                }
+              >
+                <span className="block text-3xl font-extrabold leading-none text-green-main sm:text-4xl">
                   {item.number}
                 </span>
-                <p className="text-xl font-bold leading-snug text-ink sm:text-2xl">
-                  {item.title}
+                <h3 className="mt-5 text-2xl font-extrabold leading-tight text-ink sm:text-3xl lg:text-4xl">
+                  {heading}
+                </h3>
+                <p className="mt-3 text-base font-semibold leading-relaxed text-ink sm:text-lg">
+                  {description}
                 </p>
+                <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
+                  <Link
+                    href={item.href}
+                    className="text-sm font-extrabold text-green-main underline decoration-2 underline-offset-4 transition-colors hover:text-green-dark"
+                  >
+                    {item.discover}
+                  </Link>
+                  <Link
+                    href="/contact#quote"
+                    className="inline-flex min-h-[3.5rem] items-center justify-center rounded-md bg-green-main px-6 py-3 text-xs font-extrabold uppercase tracking-[0.18em] text-white transition-colors hover:bg-green-dark"
+                  >
+                    {t.QuoteCard}
+                  </Link>
+                </div>
               </div>
-              <div className="mt-10 flex flex-wrap gap-3">
-                <Link href={item.href} className="btn btn-dark">
-                  {item.discover}
-                </Link>
-                <Link href="/contact#quote" className="btn btn-primary">
-                  {t.QuoteCard}
-                </Link>
-              </div>
-            </article>
-          ))}
+            );
+          })}
         </div>
       </Section>
 
@@ -94,9 +112,9 @@ export default function HomePage() {
               className="group block cursor-pointer"
             >
               <div className="photo-frame aspect-[4/3]">
-                {/* Replace /public/images/home-card.png to change this photo. */}
+                {/* /public/images/home-card.jpg */}
                 <Image
-                  src="/images/home-card.png"
+                  src="/images/home-card.jpg"
                   alt={`${showcase.homeTitle} — ${showcase.homeImageAlt}`}
                   fill
                   unoptimized
@@ -140,9 +158,9 @@ export default function HomePage() {
               className="group block cursor-pointer"
             >
               <div className="photo-frame aspect-[4/3]">
-                {/* Replace /public/images/pro-card.png to change this photo. */}
+                {/* /public/images/pro-card.jpg */}
                 <Image
-                  src="/images/pro-card.png"
+                  src="/images/pro-card.jpg"
                   alt={`${showcase.proTitle} — ${showcase.proImageAlt}`}
                   fill
                   unoptimized

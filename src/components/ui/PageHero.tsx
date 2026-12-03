@@ -1,3 +1,5 @@
+"use client";
+
 import Container from "@/components/ui/Container";
 import {
   HERO_CONTENT_CLASSES,
@@ -8,6 +10,7 @@ import {
   HERO_TITLE_CLASSES,
   HERO_TITLE_HOME_CLASSES,
 } from "@/components/ui/heroStyles";
+import { useImageAlt } from "@/hooks/useImageAlt";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -18,7 +21,6 @@ type HeroLink = {
 
 type PageHeroProps = {
   image: string;
-  imageAlt?: string;
   eyebrow: string;
   title: string;
   intro: string;
@@ -29,7 +31,6 @@ type PageHeroProps = {
 
 export default function PageHero({
   image,
-  imageAlt = "Espace propre et lumineux entretenu par Renia Services",
   eyebrow,
   title,
   intro,
@@ -38,6 +39,7 @@ export default function PageHero({
   variant = "inner",
 }: PageHeroProps) {
   const isHome = variant === "home";
+  const imageAlt = useImageAlt(image);
 
   return (
     <section
@@ -45,12 +47,12 @@ export default function PageHero({
         isHome ? HERO_SECTION_HOME_CLASSES : HERO_SECTION_INNER_CLASSES
       }`}
     >
-      {/* Replace /public/images/<image> to change this hero photo (keep the same path in code). */}
+      {/* Hero photo: change the `image` prop passed by each page. */}
       <Image
         src={image}
         alt={imageAlt}
         fill
-        priority
+        preload
         unoptimized
         sizes="100vw"
         className="object-cover object-center"

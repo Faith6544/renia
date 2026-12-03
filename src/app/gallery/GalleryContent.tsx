@@ -13,10 +13,9 @@ export default function GalleryContent() {
 
   return (
     <main>
-      {/* Replace /public/images/home-card.png to change this hero photo. */}
+      {/* Hero — /public/images/hero-pro.jpg (alternated with hero-home). */}
       <PageHero
-        image="/images/home-card.png"
-        imageAlt="Intérieur propre et lumineux entretenu par Renia Services"
+        image="/images/hero-pro.jpg"
         eyebrow={gallery.eyebrow}
         title={gallery.title}
         intro={gallery.intro}

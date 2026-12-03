@@ -9,17 +9,17 @@ import PageHero from "@/components/ui/PageHero";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { useLanguage } from "@/context/LanguageContext";
+import { getImageAlt } from "@/lib/imageAlts";
 
 export default function ReniaHomeContent() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const page = t.reniaHome;
 
   return (
     <main>
-      {/* Replace /public/images/home-card.png to change this hero photo. */}
+      {/* Hero — /public/images/hero-home.jpg. */}
       <PageHero
-        image="/images/home-card.png"
-        imageAlt="Intérieur de maison propre et entretenu par Renia Services"
+        image="/images/hero-home.jpg"
         eyebrow={page.eyebrow}
         title={page.title}
         intro={page.intro}
@@ -39,10 +39,10 @@ export default function ReniaHomeContent() {
           {page.rooms.map((room, index) => (
             <article key={room.title} className="card-soft card-lift overflow-hidden">
               <div className="photo-frame aspect-[16/10]">
-                {/* Replace /public/images/home-card.png or /public/images/about.png to change these photos. */}
+                {/* Room photo defined in the translations data. */}
                 <Image
                   src={room.image}
-                  alt={room.title}
+                  alt={getImageAlt(room.image, language)}
                   fill
                   unoptimized
                   sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 100vw"
@@ -70,10 +70,10 @@ export default function ReniaHomeContent() {
         <div className="mt-12 grid gap-7 lg:grid-cols-2">
           <article className="card-soft card-lift overflow-hidden">
             <div className="photo-frame aspect-[16/9]">
-              {/* Replace /public/images/about.png to change this photo. */}
+              {/* /public/images/deep-clean.jpg */}
               <Image
                 src={page.deepImage}
-                alt={page.deepTitle}
+                alt={getImageAlt(page.deepImage, language)}
                 fill
                 unoptimized
                 sizes="(min-width: 1024px) 45vw, 100vw"
@@ -96,10 +96,10 @@ export default function ReniaHomeContent() {
 
           <article className="card-soft card-lift overflow-hidden">
             <div className="photo-frame aspect-[16/9]">
-              {/* Replace /public/images/home-card.png to change this photo. */}
+              {/* /public/images/include-ironing.jpg */}
               <Image
                 src={page.ironImage}
-                alt={page.ironTitle}
+                alt={getImageAlt(page.ironImage, language)}
                 fill
                 unoptimized
                 sizes="(min-width: 1024px) 45vw, 100vw"

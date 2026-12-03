@@ -8,17 +8,17 @@ import PageHero from "@/components/ui/PageHero";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { useLanguage } from "@/context/LanguageContext";
+import { getImageAlt } from "@/lib/imageAlts";
 
 export default function ReniaProContent() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const page = t.reniaPro;
 
   return (
     <main>
-      {/* Replace /public/images/hero-pro.png to change this hero photo. */}
+      {/* Hero — /public/images/hero-pro.jpg. */}
       <PageHero
-        image="/images/hero-pro.png"
-        imageAlt="Bureau professionnel propre et lumineux entretenu par Renia Services"
+        image="/images/hero-pro.jpg"
         eyebrow={page.eyebrow}
         title={page.title}
         intro={page.intro}
@@ -38,13 +38,37 @@ export default function ReniaProContent() {
           {page.sectors.map((sector, index) => {
             const content = (
               <>
-                <span className="tag">{String(index + 1).padStart(2, "0")}</span>
-                <h3 className="mt-5 text-xl font-extrabold sm:text-2xl">
-                  {sector.title}
-                </h3>
-                <p className="mt-3 text-base font-semibold leading-relaxed text-ink">
-                  {sector.body}
-                </p>
+                {sector.image ? (
+                  <div className="photo-frame aspect-[16/10]">
+                    <Image
+                      src={sector.image}
+                      alt={getImageAlt(sector.image, language)}
+                      fill
+                      unoptimized
+                      sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 100vw"
+                      className="object-cover"
+                    />
+                    <span className="absolute left-4 top-4 rounded-full bg-white/95 px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-green-main">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                  </div>
+                ) : null}
+
+                <div className={sector.image ? "p-7" : "p-8"}>
+                  {sector.image ? null : (
+                    <span className="tag">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                  )}
+                  <h3
+                    className={`${sector.image ? "" : "mt-5 "}text-xl font-extrabold sm:text-2xl`}
+                  >
+                    {sector.title}
+                  </h3>
+                  <p className="mt-3 text-base font-semibold leading-relaxed text-ink">
+                    {sector.body}
+                  </p>
+                </div>
               </>
             );
 
@@ -55,7 +79,7 @@ export default function ReniaProContent() {
                   key={sector.title}
                   href="#airbnb"
                   aria-label={sector.title}
-                  className="card-soft card-lift block cursor-pointer p-8"
+                  className="card-soft card-lift block cursor-pointer overflow-hidden"
                 >
                   {content}
                 </Link>
@@ -63,27 +87,14 @@ export default function ReniaProContent() {
             }
 
             return (
-              <article key={sector.title} className="card-soft card-lift p-8">
+              <article
+                key={sector.title}
+                className="card-soft card-lift overflow-hidden"
+              >
                 {content}
               </article>
             );
           })}
-        </div>
-
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
-          {page.sectorImages.map((image, index) => (
-            <div key={`${image}-${index}`} className="photo-frame aspect-[4/3]">
-              {/* Replace /public/images/pro-card.png or /public/images/hero-pro.png to change these photos. */}
-              <Image
-                src={image}
-                alt={page.sectorsTitle}
-                fill
-                unoptimized
-                sizes="(min-width: 768px) 33vw, 100vw"
-                className="object-cover"
-              />
-            </div>
-          ))}
         </div>
       </Section>
 

@@ -15,10 +15,9 @@ export default function FaqContent() {
 
   return (
     <main>
-      {/* Replace /public/images/hero-home.png to change this hero photo. */}
+      {/* Hero — /public/images/hero-home.jpg (alternated with hero-pro). */}
       <PageHero
-        image="/images/hero-home.png"
-        imageAlt="Espace propre et lumineux entretenu par Renia Services"
+        image="/images/hero-home.jpg"
         eyebrow={page.eyebrow}
         title={page.title}
         intro={page.intro}

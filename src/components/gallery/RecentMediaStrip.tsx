@@ -1,8 +1,11 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 
+import { useLanguage } from "@/context/LanguageContext";
 import { useGalleryMedia } from "@/hooks/useGalleryMedia";
+import { getImageAlt } from "@/lib/imageAlts";
 
 type RecentMediaStripProps = {
   limit?: number;
@@ -13,6 +16,7 @@ export default function RecentMediaStrip({
   limit = 4,
   className = "",
 }: RecentMediaStripProps) {
+  const { language } = useLanguage();
   const { media, loading } = useGalleryMedia(limit);
 
   return (
@@ -28,12 +32,13 @@ export default function RecentMediaStrip({
           className="group relative z-10 aspect-[4/3] cursor-pointer overflow-hidden rounded-lg bg-green-light transition-colors duration-200"
         >
           {/* Replace the files in /public/images/ to change these photos. */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <Image
             src={item.url}
-            alt={item.name}
-            loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+            alt={getImageAlt(item.url, language, item.name)}
+            fill
+            unoptimized
+            sizes="(min-width: 640px) 25vw, 50vw"
+            className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
           />
           <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-green-light via-transparent to-transparent" />
 

@@ -8,17 +8,17 @@ import PageHero from "@/components/ui/PageHero";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { useLanguage } from "@/context/LanguageContext";
+import { getImageAlt } from "@/lib/imageAlts";
 
 export default function AboutContent() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const about = t.about;
 
   return (
     <main>
-      {/* Replace /public/images/hero-home.png to change this hero photo. */}
+      {/* Hero — /public/images/hero-home.jpg. */}
       <PageHero
-        image="/images/hero-home.png"
-        imageAlt="Espace professionnel propre et lumineux entretenu par Renia Services"
+        image="/images/hero-home.jpg"
         eyebrow={about.eyebrow}
         title={about.title}
         intro={about.intro}
@@ -100,10 +100,10 @@ export default function AboutContent() {
             </h2>
 
             <div className="relative mt-10 aspect-[4/3] overflow-hidden rounded-lg bg-green-light">
-              {/* Replace /public/images/about.png to change this photo. */}
+              {/* No new image was supplied for the story photo yet. */}
               <Image
                 src="/images/about.png"
-                alt="Intérieur de maison entretenu par Renia Services"
+                alt={getImageAlt("/images/about.png", language)}
                 fill
                 unoptimized
                 sizes="(min-width: 1024px) 40vw, 100vw"

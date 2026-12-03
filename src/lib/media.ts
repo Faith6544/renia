@@ -31,35 +31,36 @@ export function getMediaKind(
 /**
  * Gallery photos all come from /public/images/. Replace these files to swap
  * the gallery without touching code:
- * hero-home.png, home-card.png, pro-card.png, flyer-1.jpg, flyer-2.jpg.
+ * deep-clean.jpg, home-card.jpg, pro-card.jpg, flyer-1.jpg,
+ * flyer-2.jpg.
  */
 export const FALLBACK_MEDIA: MediaItem[] = [
   {
-    name: "hero-home",
-    path: "/images/hero-home.png",
-    url: "/images/hero-home.png",
+    name: "deep-clean",
+    path: "/images/deep-clean.jpg",
+    url: "/images/deep-clean.jpg",
     kind: "image",
     createdAt: null,
     size: null,
-    mimeType: "image/png",
+    mimeType: "image/jpeg",
   },
   {
     name: "home-card",
-    path: "/images/home-card.png",
-    url: "/images/home-card.png",
+    path: "/images/home-card.jpg",
+    url: "/images/home-card.jpg",
     kind: "image",
     createdAt: null,
     size: null,
-    mimeType: "image/png",
+    mimeType: "image/jpeg",
   },
   {
     name: "pro-card",
-    path: "/images/pro-card.png",
-    url: "/images/pro-card.png",
+    path: "/images/pro-card.jpg",
+    url: "/images/pro-card.jpg",
     kind: "image",
     createdAt: null,
     size: null,
-    mimeType: "image/png",
+    mimeType: "image/jpeg",
   },
   {
     name: "flyer-1",

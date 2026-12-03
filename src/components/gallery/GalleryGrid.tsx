@@ -1,12 +1,14 @@
 "use client";
 
+import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 
 import { useLanguage } from "@/context/LanguageContext";
 import { useGalleryMedia } from "@/hooks/useGalleryMedia";
+import { getImageAlt } from "@/lib/imageAlts";
 
 export default function GalleryGrid() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const { media, loading, error } = useGalleryMedia(60);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
@@ -76,12 +78,13 @@ export default function GalleryGrid() {
                 />
               ) : (
                 /* Replace the files in /public/images/ to change these photos. */
-                /* eslint-disable-next-line @next/next/no-img-element */
-                <img
+                <Image
                   src={item.url}
-                  alt={item.name}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                  alt={getImageAlt(item.url, language, item.name)}
+                  fill
+                  unoptimized
+                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
                 />
               )}
 
@@ -193,12 +196,16 @@ export default function GalleryGrid() {
                 className="max-h-[76svh] w-full bg-black object-contain"
               />
             ) : (
-              /* eslint-disable-next-line @next/next/no-img-element */
-              <img
-                src={activeItem.url}
-                alt={activeItem.name}
-                className="max-h-[76svh] w-full object-contain"
-              />
+              <div className="relative aspect-[4/3] max-h-[76svh] w-full">
+                <Image
+                  src={activeItem.url}
+                  alt={getImageAlt(activeItem.url, language, activeItem.name)}
+                  fill
+                  unoptimized
+                  sizes="(min-width: 1024px) 80vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
             )}
 
             <div className="flex items-center justify-between gap-4 px-5 py-4 text-white font-semibold">

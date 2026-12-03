@@ -400,31 +400,32 @@ const en = {
       {
         title: "Kitchen",
         body: "worktop, sink, outside of cabinets and appliances, hob, floors.",
-        image: "/images/home-card.png",
+        image: "/images/include-kitchen.jpg",
       },
       {
         title: "Bathroom and toilet",
         body: "basin, shower or bath, mirrors, sanitary ware, tiles, floors.",
-        image: "/images/home-card.png",
+        image: "/images/include-bathroom.jpg",
       },
       {
         title: "Bedrooms",
         body: "dusting, surfaces and furniture, floors, airing the bed if agreed.",
-        image: "/images/about.png",
+        image: "/images/include-bedroom.jpg",
       },
       {
         title: "Living room and living areas",
         body: "dusting, surfaces, accessible sofas and furniture, floors.",
-        image: "/images/about.png",
+        image: "/images/include-living.jpg",
       },
       {
         title: "Entrance and corridors",
         body: "floors, accessible skirting boards, handles and switches.",
-        image: "/images/home-card.png",
+        image: "/images/include-floors.jpg",
       },
       {
         title: "Bins",
         body: "emptying the bins and putting in a clean bag.",
+        // No new photo was supplied for this card.
         image: "/images/home-card.png",
       },
     ],
@@ -433,14 +434,14 @@ const en = {
     deepTitle: "For a deep clean",
     deepBody:
       "a more thorough clean adapted to your home; areas that are hard to reach during routine cleaning; a priced service, quoted separately after a conversation with you.",
-    deepImage: "/images/about.png",
+    deepImage: "/images/deep-clean.jpg",
     extrasTitleAddition: "What you can ask for in addition",
     extrasBody:
       "ironing; eco-friendly cleaning products, offered as an option; a special request, to be specified in your quote.",
     ironTitle: "Ironing",
     ironBody:
       "Your laundry ironed with care, at your home. Add ironing to your cleaning by ticking the box in your quote request, and give the approximate amount in the comments.",
-    ironImage: "/images/home-card.png",
+    ironImage: "/images/include-ironing.jpg",
     faqEyebrow: "RENIA HOME FAQ",
     faqTitle: "RENIA HOME FAQ",
     faqs: [
@@ -496,32 +497,34 @@ const en = {
       {
         title: "Offices",
         body: "regular cleaning of your workspaces, according to your hours.",
+        image: "/images/pro-offices.jpg",
       },
       {
         title: "Medical, legal and accounting practices",
         body: "a discreet service adapted to the constraints of your activity.",
+        image: "/images/pro-practices.jpg",
       },
       {
         title: "Shops",
         body: "clean premises to welcome your customers.",
+        image: "/images/pro-shops.jpg",
       },
       {
         title: "Property managers (syndics) and co-ownerships",
         body: "cleaning of common areas, at a rhythm agreed with you.",
+        image: "/images/pro-property-managers.jpg",
       },
       {
         title: "Airbnb and short-term rentals",
         body: "preparing properties between stays (link to the dedicated page).",
+        image: "/images/pro-airbnb.jpg",
       },
       {
         title: "Other business premises",
         body: "a tailor-made solution according to your need.",
+        // No new photo was supplied for this card.
+        image: "",
       },
-    ],
-    sectorImages: [
-      "/images/pro-card.png",
-      "/images/pro-card.png",
-      "/images/pro-card.png",
     ],
     tailorEyebrow: "A tailor-made solution",
     tailorTitle: "A tailor-made solution",
@@ -1065,31 +1068,32 @@ const fr: typeof en = {
       {
         title: "Cuisine",
         body: "plan de travail, évier, extérieur des meubles et de l’électroménager, plaques de cuisson, sols.",
-        image: "/images/home-card.png",
+        image: "/images/include-kitchen.jpg",
       },
       {
         title: "Salle de bain et WC",
         body: "lavabo, douche ou baignoire, miroirs, sanitaires, carrelage, sols.",
-        image: "/images/home-card.png",
+        image: "/images/include-bathroom.jpg",
       },
       {
         title: "Chambres",
         body: "dépoussiérage, surfaces et meubles, sols, aération du lit si convenu.",
-        image: "/images/about.png",
+        image: "/images/include-bedroom.jpg",
       },
       {
         title: "Séjour et pièces de vie",
         body: "dépoussiérage, surfaces, canapés et meubles accessibles, sols.",
-        image: "/images/about.png",
+        image: "/images/include-living.jpg",
       },
       {
         title: "Entrée et couloirs",
         body: "sols, plinthes accessibles, poignées et interrupteurs.",
-        image: "/images/home-card.png",
+        image: "/images/include-floors.jpg",
       },
       {
         title: "Poubelles",
         body: "vidage des poubelles et remise en place d’un sac propre.",
+        // Aucune nouvelle photo n’a été fournie pour cette carte.
         image: "/images/home-card.png",
       },
     ],
@@ -1098,14 +1102,14 @@ const fr: typeof en = {
     deepTitle: "Pour un grand nettoyage",
     deepBody:
       "un nettoyage plus approfondi adapté à votre logement ; les zones peu accessibles lors d’un entretien courant ; une prestation chiffrée à part, après échange avec vous.",
-    deepImage: "/images/about.png",
+    deepImage: "/images/deep-clean.jpg",
     extrasTitleAddition: "Ce que vous pouvez nous demander en plus",
     extrasBody:
       "repassage ; produits d’entretien écologiques, proposés en option ; une demande particulière, à préciser dans votre devis.",
     ironTitle: "Repassage",
     ironBody:
       "Votre linge repassé avec soin, chez vous. Ajoutez le repassage à votre ménage en cochant la case dans votre demande de devis, et précisez la quantité approximative dans les commentaires.",
-    ironImage: "/images/home-card.png",
+    ironImage: "/images/include-ironing.jpg",
     faqEyebrow: "FAQ RENIA HOME",
     faqTitle: "FAQ RENIA HOME",
     faqs: [
@@ -1161,32 +1165,34 @@ const fr: typeof en = {
       {
         title: "Bureaux",
         body: "entretien régulier de vos espaces de travail, selon vos horaires.",
+        image: "/images/pro-offices.jpg",
       },
       {
         title: "Cabinets médicaux, juridiques et comptables",
         body: "une intervention discrète, adaptée aux contraintes de votre activité.",
+        image: "/images/pro-practices.jpg",
       },
       {
         title: "Commerces",
         body: "des locaux propres pour accueillir vos clients.",
+        image: "/images/pro-shops.jpg",
       },
       {
         title: "Syndics et copropriétés",
         body: "entretien des parties communes, selon un rythme convenu avec vous.",
+        image: "/images/pro-property-managers.jpg",
       },
       {
         title: "Airbnb et locations courte durée",
         body: "préparation des logements entre deux séjours (lien vers la page dédiée).",
+        image: "/images/pro-airbnb.jpg",
       },
       {
         title: "Autres locaux professionnels",
         body: "une solution sur mesure selon votre besoin.",
+        // Aucune nouvelle photo n’a été fournie pour cette carte.
+        image: "",
       },
-    ],
-    sectorImages: [
-      "/images/pro-card.png",
-      "/images/pro-card.png",
-      "/images/pro-card.png",
     ],
     tailorEyebrow: "Une solution sur mesure",
     tailorTitle: "Une solution sur mesure",

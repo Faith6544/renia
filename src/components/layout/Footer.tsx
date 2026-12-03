@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useSyncExternalStore } from "react";
 
 import { useLanguage } from "@/context/LanguageContext";
+import { getImageAlt } from "@/lib/imageAlts";
 import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_DISPLAY } from "@/lib/site";
 
 const subscribeToNothing = () => () => {};
@@ -13,7 +14,7 @@ const getClientYear = () => new Date().getFullYear();
 const getServerYear = () => 2026;
 
 export default function Footer() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const year = useSyncExternalStore(
     subscribeToNothing,
     getClientYear,
@@ -29,7 +30,7 @@ export default function Footer() {
               {/* Replace /public/images/logo.png to change the logo everywhere. */}
               <Image
                 src="/images/logo.png"
-                alt="Renia Services"
+                alt={getImageAlt("/images/logo.png", language)}
                 height={48}
                 width={48}
                 className="h-10 w-auto object-contain sm:h-11 lg:h-14"

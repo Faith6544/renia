@@ -95,10 +95,9 @@ export default function ContactContent() {
 
   return (
     <main className="relative">
-      {/* Replace /public/images/hero-home.png to change this hero photo. */}
+      {/* Hero — /public/images/hero-pro.jpg (alternated with hero-home). */}
       <PageHero
-        image="/images/hero-home.png"
-        imageAlt="Espace propre et lumineux entretenu par Renia Services"
+        image="/images/hero-pro.jpg"
         eyebrow={page.eyebrow}
         title={page.title}
         intro={page.intro}
