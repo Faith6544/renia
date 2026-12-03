@@ -33,7 +33,11 @@ export default function Footer() {
                 alt={getImageAlt("/images/logo.png", language)}
                 height={48}
                 width={48}
-                className="h-10 w-auto object-contain sm:h-11 lg:h-14"
+                className="h-12 w-auto object-contain lg:h-14"
+                style={{
+                  filter:
+                    "drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 2px rgba(255,255,255,0.6))",
+                }}
               />
             </Link>
             <p className="footer-tagline">{t.footer.tagline}</p>
