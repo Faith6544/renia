@@ -27,6 +27,7 @@ type PageHeroProps = {
   primary?: HeroLink;
   secondary?: HeroLink;
   variant?: "inner" | "home";
+  imageClassName?: string; // per-image focal point (object-position)
 };
 
 export default function PageHero({
@@ -37,6 +38,7 @@ export default function PageHero({
   primary,
   secondary,
   variant = "inner",
+  imageClassName = "object-center",
 }: PageHeroProps) {
   const isHome = variant === "home";
   const imageAlt = useImageAlt(image);
@@ -55,7 +57,7 @@ export default function PageHero({
         preload
         unoptimized
         sizes="100vw"
-        className="object-cover object-center"
+        className={`object-cover ${imageClassName}`} // focal point per image
       />
       <div className="pointer-events-none absolute inset-0 bg-green-main/35" />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-green-dark/45 via-green-main/25 to-green-main/5" />

@@ -19,6 +19,7 @@ export default function AboutContent() {
       {/* Hero — /public/images/hero-home.jpg. */}
       <PageHero
         image="/images/hero-home.jpg"
+        imageClassName="object-[45%_45%]"
         eyebrow={about.eyebrow}
         title={about.title}
         intro={about.intro}

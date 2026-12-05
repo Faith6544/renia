@@ -13,14 +13,16 @@ export const HERO_SECTION_CLASSES =
 export const HERO_SECTION_INNER_CLASSES =
   "min-h-[340px] sm:min-h-[400px] lg:min-h-[460px]";
 
+// Home hero: ~12-15% shorter than before (was 460/540/600).
 export const HERO_SECTION_HOME_CLASSES =
-  "min-h-[460px] sm:min-h-[540px] lg:min-h-[600px]";
+  "min-h-[400px] sm:min-h-[460px] lg:min-h-[510px]";
 
 export const HERO_CONTENT_CLASSES =
   "relative z-10 w-full pt-24 pb-10 sm:pt-28 sm:pb-12 lg:pt-32 lg:pb-14";
 
+// One step less padding than inner, to match the shorter home hero.
 export const HERO_CONTENT_HOME_CLASSES =
-  "relative z-10 w-full pt-24 pb-10 sm:pt-28 sm:pb-12 lg:pt-32 lg:pb-14";
+  "relative z-10 w-full pt-20 pb-8 sm:pt-24 sm:pb-10 lg:pt-28 lg:pb-12";
 
 // Legal pages keep their compact header: they have no photo or CTA and are
 // not part of the rounded image-hero cards.

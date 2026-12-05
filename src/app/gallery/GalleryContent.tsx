@@ -16,6 +16,7 @@ export default function GalleryContent() {
       {/* Hero – /public/images/hero-pro.png (alternated with hero-home). */}
       <PageHero
         image="/images/hero-pro.png"
+        imageClassName="object-[35%_50%]"
         eyebrow={gallery.eyebrow}
         title={gallery.title}
         intro={gallery.intro}

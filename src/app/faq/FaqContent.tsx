@@ -18,6 +18,7 @@ export default function FaqContent() {
       {/* Hero — /public/images/hero-home.jpg (alternated with hero-pro). */}
       <PageHero
         image="/images/hero-home.jpg"
+        imageClassName="object-[45%_45%]"
         eyebrow={page.eyebrow}
         title={page.title}
         intro={page.intro}

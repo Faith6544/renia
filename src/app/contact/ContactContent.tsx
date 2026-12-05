@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -9,6 +10,7 @@ import PageHero from "@/components/ui/PageHero";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { useLanguage } from "@/context/LanguageContext";
+import { getImageAlt } from "@/lib/imageAlts";
 import {
   buildWhatsAppUrl,
   CONTACT_EMAIL,
@@ -31,57 +33,21 @@ function WhatsAppIcon({ className = "h-4 w-4" }: { className?: string }) {
   );
 }
 
-function QrPlaceholder({ label, note }: { label: string; note: string }) {
-  const modules: Array<[number, number]> = [
-    [36, 10], [44, 10], [52, 10], [60, 10],
-    [36, 18], [52, 18], [44, 26], [60, 26],
-    [36, 34], [52, 34], [68, 36], [76, 36], [84, 36],
-    [68, 44], [84, 44], [68, 52], [76, 52], [84, 52],
-    [10, 36], [18, 36], [26, 36], [10, 44], [26, 44],
-    [10, 52], [18, 52], [26, 52], [36, 60], [44, 60],
-    [52, 60], [68, 60], [76, 60], [84, 60], [36, 68],
-    [52, 68], [36, 76], [44, 76], [60, 76], [68, 76],
-    [76, 76], [84, 76], [68, 84], [84, 84], [52, 84], [36, 84],
-  ];
-
+// QR code (real image). White square + padding keeps it scannable.
+function ContactQr({ label }: { label: string }) {
+  const { language } = useLanguage();
   return (
-    <div className="inline-flex flex-col items-center rounded-lg bg-cream p-4 text-center">
-      <svg
-        viewBox="0 0 100 100"
-        role="img"
-        aria-label={note}
-        className="h-28 w-28 sm:h-32 sm:w-32"
-      >
-        <rect width="100" height="100" rx="8" fill="#ffffff" />
-        {[
-          [8, 8],
-          [72, 8],
-          [8, 72],
-        ].map(([x, y]) => (
-          <g key={`${x}-${y}`}>
-            <rect x={x} y={y} width="20" height="20" rx="3" fill="#0f3a20" />
-            <rect x={x + 4} y={y + 4} width="12" height="12" rx="2" fill="#ffffff" />
-            <rect x={x + 7} y={y + 7} width="6" height="6" rx="1" fill="#0f3a20" />
-          </g>
-        ))}
-        {modules.map(([x, y]) => (
-          <rect
-            key={`${x}-${y}`}
-            x={x}
-            y={y}
-            width="6"
-            height="6"
-            rx="1"
-            fill="#0f3a20"
-          />
-        ))}
-      </svg>
-      <p className="mt-3 max-w-[11rem] type-label text-muted">
-        {note}
-      </p>
-      <p className="mt-1 max-w-[11rem] type-small text-muted">
-        {label}
-      </p>
+    <div className="inline-flex flex-col items-center text-center">
+      <div className="bg-white p-2"> {/* 8px padding around the QR */}
+        <Image
+          src="/images/qrcode.png"
+          alt={getImageAlt("/images/qrcode.png", language)}
+          width={900}
+          height={1200}
+          className="h-32 w-32 object-contain" /* ~128px, crisp, no stretch */
+        />
+      </div>
+      <p className="mt-3 max-w-[12rem] type-small text-white/90">{label}</p>
     </div>
   );
 }
@@ -98,6 +64,7 @@ export default function ContactContent() {
       {/* Hero – /public/images/hero-pro.png (alternated with hero-home). */}
       <PageHero
         image="/images/hero-pro.png"
+        imageClassName="object-[35%_50%]"
         eyebrow={page.eyebrow}
         title={page.title}
         intro={page.intro}
@@ -251,7 +218,7 @@ export default function ContactContent() {
             </div>
 
             <div className="flex flex-col items-center gap-6 lg:col-span-5 lg:items-end">
-              <QrPlaceholder label={card.qrLabel} note={card.qrPlaceholder} />
+              <ContactQr label={card.qrLabel} />
 
               <p className="max-w-sm text-center font-sans text-2xl leading-snug text-white font-semibold lg:text-right">
                 {card.tagline}

@@ -53,6 +53,7 @@ export default function ReniaHomeContent() {
       {/* Hero – /public/images/hero-home.jpg. */}
       <PageHero
         image="/images/hero-home.jpg"
+        imageClassName="object-[45%_45%]"
         eyebrow={page.eyebrow}
         title={page.title}
         intro={page.intro}

@@ -21,6 +21,7 @@ export default function HomePage() {
       {/* Hero — original file restored from Git, unchanged. */}
       <PageHero
         image="/images/hero.jpg.png"
+        imageClassName="object-[35%_45%]"
         eyebrow="RENIA SERVICES"
         title={t.HeroTitle}
         intro={t.HeroText}

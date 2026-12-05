@@ -70,7 +70,6 @@ const en = {
     galleryIntro: "Recent work",
     galleryCta: "View gallery",
     gallery: "Gallery",
-    qrSiteCaption: "Scan to visit our site",
   },
 };
 
@@ -143,7 +142,6 @@ const fr: typeof en = {
     galleryIntro: "Nos réalisations",
     galleryCta: "Voir la galerie",
     gallery: "Galerie",
-    qrSiteCaption: "Scannez pour visiter notre site",
   },
 };
 
