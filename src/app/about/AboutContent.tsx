@@ -35,7 +35,7 @@ export default function AboutContent() {
         <div className="text-center">
           <p className="eyebrow">{about.missionEyebrow}</p>
           <div className="mx-auto mt-4 h-px w-16 bg-gold" aria-hidden="true" />
-          <p className="mt-8 text-balance font-sans text-[length:var(--text-h2)] font-bold leading-[1.2] tracking-[-0.01em] text-ink">
+          <p className="mt-8 text-balance font-heading text-[length:var(--text-h2)] font-bold leading-[1.2] tracking-[-0.01em] text-ink">
             {about.mission}
           </p>
           <p className="mt-6 type-body text-muted">
@@ -49,10 +49,10 @@ export default function AboutContent() {
         <div className="relative overflow-hidden rounded-lg bg-green-main p-8 text-white sm:p-12 lg:p-16">
           <div className="relative grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-16">
             <div className="lg:col-span-5">
-              <p className="text-xs font-bold uppercase tracking-[0.3em] text-gold sm:text-sm">
+              <p className="font-heading text-xs font-bold uppercase tracking-[0.3em] text-gold sm:text-sm">
                 {about.visionEyebrow}
               </p>
-              <h2 className="mt-5 max-w-md text-balance font-sans text-[length:var(--text-h2)] font-bold leading-[1.2] tracking-[-0.01em] text-white">
+              <h2 className="mt-5 max-w-md text-balance font-heading text-[length:var(--text-h2)] font-bold leading-[1.2] tracking-[-0.01em] text-white">
                 {about.visionTitle}
               </h2>
             </div>
@@ -77,10 +77,10 @@ export default function AboutContent() {
               key={value.title}
               className="flex flex-col rounded-lg bg-cream p-7 sm:p-8"
             >
-              <span className="font-sans text-2xl font-bold leading-none text-green-main">
+              <span className="font-heading text-2xl font-bold leading-none text-green-main">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <h3 className="mt-8 font-sans text-xl leading-tight tracking-[-0.01em] sm:text-2xl">
+              <h3 className="mt-8 type-card-title tracking-[-0.01em]">
                 {value.title}
               </h3>
               <p className="mt-4 type-body text-muted">
@@ -96,7 +96,7 @@ export default function AboutContent() {
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
           <div className="lg:col-span-5">
             <p className="eyebrow">{about.storyEyebrow}</p>
-            <h2 className="mt-5 max-w-md text-balance font-sans text-[length:var(--text-h2)] font-bold leading-[1.2] tracking-[-0.01em]">
+            <h2 className="mt-5 max-w-md text-balance font-heading text-[length:var(--text-h2)] font-bold leading-[1.2] tracking-[-0.01em]">
               {about.storyTitle}
             </h2>
 
@@ -116,7 +116,7 @@ export default function AboutContent() {
           <div className="lg:col-span-7">
             <div className="flex h-full w-full flex-col justify-between rounded-lg bg-bone p-8 sm:p-12">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-green-main">
+                <p className="font-heading text-xs font-semibold uppercase tracking-[0.24em] text-green-main">
                   {about.storyNote}
                 </p>
                 <p className="mt-8 max-w-2xl whitespace-pre-line type-body text-muted sm:text-lg">

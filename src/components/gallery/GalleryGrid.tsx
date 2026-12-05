@@ -86,7 +86,7 @@ export default function GalleryGrid() {
             </span>
 
             <span className="flex items-center justify-between gap-3 px-4 py-3">
-              <span className="truncate text-sm uppercase tracking-[0.18em] font-semibold text-ink">
+              <span className="font-heading truncate text-sm uppercase tracking-[0.18em] font-semibold text-ink">
                 {item.kind === "video"
                   ? t.gallery.videoLabel
                   : t.gallery.imageLabel}

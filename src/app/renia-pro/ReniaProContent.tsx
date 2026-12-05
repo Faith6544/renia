@@ -87,7 +87,7 @@ export default function ReniaProContent() {
                       sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 100vw"
                       className="object-cover"
                     />
-                    <span className="absolute left-4 top-4 rounded-full bg-white/95 px-4 py-2 text-xs font-bold uppercase tracking-wider text-green-main">
+                    <span className="font-heading absolute left-4 top-4 rounded-full bg-white/95 px-4 py-2 text-xs font-bold uppercase tracking-wider text-green-main">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                   </button>

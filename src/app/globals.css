@@ -36,7 +36,16 @@
   --color-stone: #4b5a52;
   --color-line: #d7d9d2;
 
-  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* RENIA HOME page palette from the client reference. */
+  --color-renia-green: #064d35;
+  --color-renia-green-soft: #08794f;
+  --color-renia-gold: #e6b53d;
+  --color-renia-mint: #edf6f0;
+  --color-renia-ink: #202820;
+
+  /* Headings/UI: Montserrat. Body copy: Lato. Loaded once in layout.tsx. */
+  --font-sans: var(--font-lato), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading: var(--font-montserrat), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 @layer base {
@@ -100,6 +109,20 @@
     line-height: inherit;
   }
 
+  /* UI buttons use Montserrat; typed form text stays in Lato. */
+  button {
+    font-family: var(--font-heading);
+  }
+
+  input,
+  select,
+  textarea,
+  option,
+  optgroup,
+  label {
+    font-family: var(--font-sans);
+  }
+
   img,
   video {
     max-width: 100%;
@@ -109,13 +132,13 @@
   h2,
   h3,
   h4 {
-    font-family: var(--font-sans);
+    font-family: var(--font-heading);
     color: inherit;
   }
 
   h1 {
     font-size: var(--text-h1);
-    font-weight: 700;
+    font-weight: 800;
     line-height: 1.15;
     letter-spacing: -0.02em;
   }
@@ -155,6 +178,7 @@
 
 @layer components {
   .eyebrow {
+    font-family: var(--font-heading);
     font-size: var(--text-label);
     font-weight: 600;
     line-height: 1.4;
@@ -164,13 +188,15 @@
   }
 
   .type-page-title {
+    font-family: var(--font-heading);
     font-size: var(--text-h1);
-    font-weight: 700;
+    font-weight: 800;
     line-height: 1.15;
     letter-spacing: -0.02em;
   }
 
   .type-section-title {
+    font-family: var(--font-heading);
     font-size: var(--text-h2);
     font-weight: 700;
     line-height: 1.2;
@@ -178,30 +204,35 @@
   }
 
   .type-card-title {
+    font-family: var(--font-heading);
     font-size: var(--text-h3);
     font-weight: 700;
     line-height: 1.3;
   }
 
   .type-lead {
+    font-family: var(--font-sans);
     font-size: var(--text-lead);
     font-weight: 400;
     line-height: 1.6;
   }
 
   .type-body {
+    font-family: var(--font-sans);
     font-size: var(--text-body);
     font-weight: 400;
     line-height: 1.65;
   }
 
   .type-small {
+    font-family: var(--font-sans);
     font-size: var(--text-small);
     font-weight: 400;
     line-height: 1.5;
   }
 
   .type-label {
+    font-family: var(--font-heading);
     font-size: var(--text-label);
     font-weight: 600;
     line-height: 1.4;
@@ -210,6 +241,7 @@
   }
 
   .field-label {
+    font-family: var(--font-sans);
     margin-bottom: 0.5rem;
     display: block;
     font-size: var(--text-small);
@@ -226,7 +258,7 @@
     background-color: #ffffff;
     padding: 0.875rem 1rem;
     font-size: var(--text-body);
-    font-weight: 500;
+    font-weight: 400;
     line-height: 1.5;
     color: var(--color-ink);
     transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
@@ -250,7 +282,7 @@
 
   .field-input option {
     color: var(--color-ink);
-    font-weight: 500;
+    font-weight: 400;
   }
 
   .field-input:focus-visible {
@@ -258,6 +290,7 @@
   }
 
   .btn {
+    font-family: var(--font-heading);
     display: inline-flex;
     min-height: 3.5rem;
     align-items: center;
@@ -302,6 +335,7 @@
   }
 
   .pill-link {
+    font-family: var(--font-heading);
     display: inline-flex;
     min-height: 2.75rem;
     align-items: center;
@@ -323,6 +357,7 @@
   }
 
   .pill-link-dark {
+    font-family: var(--font-heading);
     display: inline-flex;
     min-height: 2.75rem;
     align-items: center;
@@ -363,6 +398,7 @@
   }
 
   .tag {
+    font-family: var(--font-heading);
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
@@ -439,6 +475,7 @@
   }
 
   .brand-name {
+    font-family: var(--font-heading);
     font-size: 1rem;
     font-weight: 800;
     line-height: 1;
@@ -498,6 +535,8 @@
   }
 
   .nav-link {
+    position: relative;
+    font-family: var(--font-heading);
     border-radius: 0.5rem;
     padding: 0.75rem 1rem;
     font-size: 1rem;
@@ -513,8 +552,18 @@
   }
 
   .nav-link-active {
-    background-color: var(--color-green-50);
     color: var(--color-green-900);
+  }
+
+  .nav-link-active::after {
+    content: "";
+    position: absolute;
+    right: 1rem;
+    bottom: 0.375rem;
+    left: 1rem;
+    height: 2px;
+    border-radius: 9999px;
+    background-color: var(--color-renia-gold);
   }
 
   .nav-quote {
@@ -528,6 +577,7 @@
   }
 
   .language-switch {
+    font-family: var(--font-heading);
     display: flex;
     align-items: center;
     gap: 0.125rem;
@@ -647,7 +697,7 @@
   .footer-tagline {
     max-width: 28rem;
     font-size: var(--text-small);
-    font-weight: 500;
+    font-weight: 400;
     line-height: 1.6;
     color: #ffffff;
   }

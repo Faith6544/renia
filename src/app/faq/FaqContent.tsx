@@ -36,10 +36,10 @@ export default function FaqContent() {
           <div className="lg:col-span-4">
             {/* Blends into the green section: no box, only the text and button. */}
             <div className="bg-green-light p-8 text-ink sm:p-10">
-              <p className="text-xs font-semibold uppercase tracking-[0.26em] text-gold">
+              <p className="font-heading text-xs font-semibold uppercase tracking-[0.26em] text-gold">
                 {page.eyebrow}
               </p>
-              <h2 className="mt-5 font-sans text-[length:var(--text-h2)] font-bold leading-[1.2] tracking-[-0.01em]">
+              <h2 className="mt-5 font-heading text-[length:var(--text-h2)] font-bold leading-[1.2] tracking-[-0.01em]">
                 {page.stillTitle}
               </h2>
               <p className="mt-5 type-body text-muted">

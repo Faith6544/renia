@@ -41,7 +41,7 @@ export default function LegalPage({
           <p className="mt-4 max-w-3xl type-lead text-white">
             {intro}
           </p>
-          <p className="mt-6 text-xs font-bold uppercase tracking-[0.22em] text-white">
+          <p className="font-heading mt-6 text-xs font-bold uppercase tracking-[0.22em] text-white">
             {updated}
           </p>
         </Container>
@@ -51,7 +51,7 @@ export default function LegalPage({
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <aside className="lg:col-span-4">
             <nav aria-label={title}>
-              <p className="text-xs uppercase tracking-[0.24em] font-semibold text-ink">
+              <p className="font-heading text-xs uppercase tracking-[0.24em] font-semibold text-ink">
                 {title}
               </p>
               <ul className="mt-5 space-y-3 text-base">
@@ -61,7 +61,7 @@ export default function LegalPage({
                       href={`#section-${index + 1}`}
                       className="inline-flex items-start gap-3 font-semibold text-ink transition-colors hover:text-green-main"
                     >
-                      <span className="font-sans text-sm leading-6 text-gold">
+                      <span className="font-heading text-sm leading-6 text-gold">
                         {String(index + 1).padStart(2, "0")}
                       </span>
                       {section.title}
@@ -80,10 +80,10 @@ export default function LegalPage({
                 className="scroll-mt-28 rounded-lg bg-white p-7 sm:p-10"
               >
                 <div className="flex items-baseline gap-4">
-                  <span className="font-sans text-2xl leading-none text-gold">
+                  <span className="font-heading text-2xl leading-none text-gold">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <h2 className="font-sans text-2xl leading-tight tracking-[-0.01em] sm:text-3xl">
+                  <h2 className="type-section-title">
                     {section.title}
                   </h2>
                 </div>

@@ -33,6 +33,46 @@ function NavLink({
   );
 }
 
+function CalendarIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <rect x="3" y="5" width="18" height="16" rx="2" />
+      <path d="M16 3v4M8 3v4M3 10h18" />
+      <path d="M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01" />
+    </svg>
+  );
+}
+
+function QuoteButton({
+  label,
+  className = "",
+  onClick,
+}: {
+  label: string;
+  className?: string;
+  onClick?: () => void;
+}) {
+  return (
+    <Link
+      href="/contact#quote"
+      className={`btn btn-sm nav-quote bg-renia-green text-white hover:bg-renia-green-soft ${className}`}
+      onClick={onClick}
+    >
+      <CalendarIcon className="h-4 w-4" />
+      {label}
+    </Link>
+  );
+}
+
 export default function Navbar() {
   const pathname = usePathname();
 
@@ -85,12 +125,14 @@ function NavbarContent({ pathname }: { pathname: string }) {
         >
           <NavLink href="/" label={links.home} pathname={pathname} onClick={() => setMenuOpen(false)} />
           <NavLink href="/renia-home" label={links.reniaHome} pathname={pathname} onClick={() => setMenuOpen(false)} />
-          <NavLink href="/renia-pro" label={links.reniaPro} pathname={pathname} onClick={() => setMenuOpen(false)} />
-          <NavLink href="/about" label={links.about} pathname={pathname} onClick={() => setMenuOpen(false)} />
+          <NavLink href="/renia-home#services" label={links.services} pathname={pathname} onClick={() => setMenuOpen(false)} />
+          <NavLink href="/#why" label={links.commitments} pathname={pathname} onClick={() => setMenuOpen(false)} />
           <NavLink href="/contact" label={links.contact} pathname={pathname} onClick={() => setMenuOpen(false)} />
-          <Link href="/contact#quote" className="btn btn-primary btn-sm nav-quote" onClick={() => setMenuOpen(false)}>
-            {links.quote}
-          </Link>
+          <QuoteButton
+            label={links.quote}
+            className="lg:hidden"
+            onClick={() => setMenuOpen(false)}
+          />
         </nav>
 
         <div className="header-actions">
@@ -113,6 +155,7 @@ function NavbarContent({ pathname }: { pathname: string }) {
               EN
             </button>
           </div>
+          <QuoteButton label={links.quote} className="hidden lg:inline-flex" />
           <button
             type="button"
             className="menu-button"
