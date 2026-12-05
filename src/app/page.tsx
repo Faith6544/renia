@@ -71,7 +71,7 @@ export default function HomePage() {
                 <span className="block type-section-title leading-none text-green-main">
                   {item.number}
                 </span>
-                <h3 className="mt-5 type-section-title leading-tight text-ink">
+                <h3 className="mt-5 type-card-title leading-tight text-ink">
                   {heading}
                 </h3>
                 <p className="mt-3 type-lead text-muted">
@@ -272,7 +272,7 @@ export default function HomePage() {
                 “{review.quote}”
               </blockquote>
               <figcaption className="mt-7 flex items-center gap-4">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-green-main text-lg font-extrabold text-white">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-green-main text-lg font-bold text-white">
                   {review.name.charAt(0)}
                 </span>
                 <span className="min-w-0">

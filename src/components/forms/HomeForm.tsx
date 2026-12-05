@@ -386,7 +386,7 @@ export default function HomeForm() {
       </fieldset>
 
       <div className={`mt-10 rounded-lg bg-green-light p-6`}>
-        <h3 className="text-lg font-extrabold">{t.forms.ackTitle}</h3>
+        <h3 className="text-lg font-bold">{t.forms.ackTitle}</h3>
         <label className={`mt-4 flex cursor-pointer items-start gap-4`}>
           <input
             type="checkbox"

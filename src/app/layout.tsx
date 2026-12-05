@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Figtree } from "next/font/google";
 
 import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
@@ -11,11 +11,11 @@ import {
 
 import "./globals.css";
 
-const plusJakarta = Plus_Jakarta_Sans({
+const figtree = Figtree({
   subsets: ["latin", "latin-ext"],
-  variable: "--font-plus-jakarta",
+  variable: "--font-figtree",
   display: "swap",
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700"],
 });
 
 // Runs in <head> before the first paint. Only the explicit saved choice under
@@ -50,7 +50,7 @@ export default function RootLayout({
       lang="fr"
       data-language="fr"
       suppressHydrationWarning
-      className={plusJakarta.variable}
+      className={figtree.variable}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: languageBootstrapScript }} />

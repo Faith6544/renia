@@ -35,7 +35,7 @@ export default function AboutContent() {
         <div className="text-center">
           <p className="eyebrow">{about.missionEyebrow}</p>
           <div className="mx-auto mt-4 h-px w-16 bg-gold" aria-hidden="true" />
-          <p className="mt-8 text-balance font-sans text-3xl font-semibold leading-tight tracking-[-0.02em] text-ink md:text-4xl">
+          <p className="mt-8 text-balance font-sans text-[length:var(--text-h2)] font-bold leading-[1.2] tracking-[-0.01em] text-ink">
             {about.mission}
           </p>
           <p className="mt-6 type-body text-muted">
@@ -52,7 +52,7 @@ export default function AboutContent() {
               <p className="text-xs font-bold uppercase tracking-[0.3em] text-gold sm:text-sm">
                 {about.visionEyebrow}
               </p>
-              <h2 className="mt-5 max-w-md text-balance font-sans text-3xl font-bold leading-tight tracking-[-0.02em] text-white md:text-4xl">
+              <h2 className="mt-5 max-w-md text-balance font-sans text-[length:var(--text-h2)] font-bold leading-[1.2] tracking-[-0.01em] text-white">
                 {about.visionTitle}
               </h2>
             </div>
@@ -96,7 +96,7 @@ export default function AboutContent() {
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
           <div className="lg:col-span-5">
             <p className="eyebrow">{about.storyEyebrow}</p>
-            <h2 className="mt-5 max-w-md text-balance font-sans text-3xl font-semibold leading-tight tracking-[-0.02em] md:text-4xl">
+            <h2 className="mt-5 max-w-md text-balance font-sans text-[length:var(--text-h2)] font-bold leading-[1.2] tracking-[-0.01em]">
               {about.storyTitle}
             </h2>
 

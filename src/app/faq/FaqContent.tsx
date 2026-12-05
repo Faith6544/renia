@@ -39,7 +39,7 @@ export default function FaqContent() {
               <p className="text-xs font-semibold uppercase tracking-[0.26em] text-gold">
                 {page.eyebrow}
               </p>
-              <h2 className="mt-5 font-sans text-2xl font-semibold leading-tight tracking-[-0.01em] sm:text-4xl">
+              <h2 className="mt-5 font-sans text-[length:var(--text-h2)] font-bold leading-[1.2] tracking-[-0.01em]">
                 {page.stillTitle}
               </h2>
               <p className="mt-5 type-body text-muted">

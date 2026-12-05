@@ -87,7 +87,7 @@ export default function ReniaProContent() {
                       sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 100vw"
                       className="object-cover"
                     />
-                    <span className="absolute left-4 top-4 rounded-full bg-white/95 px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-green-main">
+                    <span className="absolute left-4 top-4 rounded-full bg-white/95 px-4 py-2 text-xs font-bold uppercase tracking-wider text-green-main">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                   </button>
@@ -131,7 +131,7 @@ export default function ReniaProContent() {
               key={bullet}
               className="card-soft card-lift flex items-start gap-5 p-6 sm:p-7"
             >
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-green-main text-sm font-extrabold text-white">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-green-main text-sm font-bold text-white">
                 {String(index + 1).padStart(2, "0")}
               </span>
               <p className="type-body text-muted">
@@ -155,7 +155,7 @@ export default function ReniaProContent() {
         <ol className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {page.methodSteps.map((step, index) => (
             <li key={step.title} className="card-soft card-lift p-8">
-              <span className="flex h-12 w-12 items-center justify-center rounded-lg bg-green-main text-lg font-extrabold text-white">
+              <span className="flex h-12 w-12 items-center justify-center rounded-lg bg-green-main text-lg font-bold text-white">
                 {String(index + 1).padStart(2, "0")}
               </span>
               <h3 className="mt-6 type-card-title">{step.title}</h3>
@@ -202,7 +202,7 @@ export default function ReniaProContent() {
               <ol className="mt-5 space-y-3">
                 {page.airbnbHow.map((step, index) => (
                   <li key={step} className="flex items-start gap-3 text-base font-semibold text-white">
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/15 text-xs font-extrabold">
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/15 text-xs font-bold">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     {step}

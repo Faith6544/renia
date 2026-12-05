@@ -251,7 +251,7 @@ export default function ContactContent() {
                     type="button"
                     onClick={() => setAudience("home")}
                     aria-pressed={audience === "home"}
-                    className={`min-h-[3.5rem] w-full rounded-lg border px-5 py-3.5 text-sm font-extrabold transition-colors duration-200 sm:text-base ${audience === "home" ? "border-green-main bg-green-main text-white" : "border-green-main bg-white text-green-main hover:border-green-main hover:bg-green-light"}`}
+                    className={`min-h-[3.5rem] w-full rounded-lg border px-5 py-3.5 text-sm font-bold transition-colors duration-200 sm:text-base ${audience === "home" ? "border-green-main bg-green-main text-white" : "border-green-main bg-white text-green-main hover:border-green-main hover:bg-green-light"}`}
                   >
                     {t.forms.individual}
                   </button>
@@ -259,7 +259,7 @@ export default function ContactContent() {
                     type="button"
                     onClick={() => setAudience("pro")}
                     aria-pressed={audience === "pro"}
-                    className={`min-h-[3.5rem] w-full rounded-lg border px-5 py-3.5 text-sm font-extrabold transition-colors duration-200 sm:text-base ${audience === "pro" ? "border-green-main bg-green-main text-white" : "border-green-main bg-white text-green-main hover:border-green-main hover:bg-green-light"}`}
+                    className={`min-h-[3.5rem] w-full rounded-lg border px-5 py-3.5 text-sm font-bold transition-colors duration-200 sm:text-base ${audience === "pro" ? "border-green-main bg-green-main text-white" : "border-green-main bg-white text-green-main hover:border-green-main hover:bg-green-light"}`}
                   >
                     {t.forms.professional}
                   </button>

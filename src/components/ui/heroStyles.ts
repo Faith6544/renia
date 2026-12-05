@@ -30,7 +30,7 @@ export const HERO_CONTENT_LEGAL_CLASSES =
   "relative z-10 w-full pt-20 pb-9 sm:pt-24 sm:pb-10 lg:pt-28 lg:pb-12";
 
 export const HERO_TITLE_CLASSES =
-  "mt-4 max-w-3xl text-balance font-sans text-[length:var(--text-h1)] font-extrabold leading-[1.1] tracking-[-0.02em]";
+  "mt-4 max-w-3xl text-balance font-sans text-[length:var(--text-h1)] font-bold leading-[1.15] tracking-[-0.02em]";
 
 export const HERO_TITLE_HOME_CLASSES =
-  "mt-4 max-w-3xl text-balance font-sans text-[length:var(--text-h1)] font-extrabold leading-[1.1] tracking-[-0.02em]";
+  "mt-4 max-w-3xl text-balance font-sans text-[length:var(--text-h1)] font-bold leading-[1.15] tracking-[-0.02em]";
