@@ -453,7 +453,7 @@ Thank you, and have a good day.`,
       {
         title: "Kitchen",
         body: "worktop, sink, outside of cabinets and appliances, hob, floors.",
-        image: "/images/include-kitchen.jpg",
+        image: "/images/include-kitchen.png",
       },
       {
         title: "Bathroom and toilet",
@@ -463,12 +463,12 @@ Thank you, and have a good day.`,
       {
         title: "Bedrooms",
         body: "dusting, surfaces and furniture, floors, airing the bed if agreed.",
-        image: "/images/include-bedroom.jpg",
+        image: "/images/include-bedroom.png",
       },
       {
         title: "Living room and living areas",
         body: "dusting, surfaces, accessible sofas and furniture, floors.",
-        image: "/images/include-living.jpg",
+        image: "/images/include-living.png",
       },
       {
         title: "Entrance and corridors",
@@ -493,7 +493,7 @@ Thank you, and have a good day.`,
     ironTitle: "Ironing",
     ironBody:
       "Your laundry ironed with care, at your home. Add ironing to your cleaning by ticking the box in your quote request, and give the approximate amount in the comments.",
-    ironImage: "/images/include-ironing.jpg",
+    ironImage: "/images/include-ironing.png",
     faqEyebrow: "RENIA HOME FAQ",
     faqTitle: "RENIA HOME FAQ",
     faqs: [
@@ -549,12 +549,12 @@ Thank you, and have a good day.`,
       {
         title: "Offices",
         body: "regular cleaning of your workspaces, according to your hours.",
-        image: "/images/pro-offices.jpg",
+        image: "/images/pro-offices.png",
       },
       {
         title: "Medical, legal and accounting practices",
         body: "a discreet service adapted to the constraints of your activity.",
-        image: "/images/pro-practices.jpg",
+        image: "/images/pro-practices.png",
       },
       {
         title: "Shops",
@@ -564,7 +564,7 @@ Thank you, and have a good day.`,
       {
         title: "Property managers (syndics) and co-ownerships",
         body: "cleaning of common areas, at a rhythm agreed with you.",
-        image: "/images/pro-property-managers.jpg",
+        image: "/images/pro-property-managers.png",
       },
       {
         title: "Airbnb and short-term rentals",
@@ -643,7 +643,7 @@ Thank you, and have a good day.`,
       "RENIA HOME looks after private homes, RENIA PRO supports businesses. The same attention to detail, whatever the space.",
     homeTitle: "RENIA HOME",
     homeSubtitle: "Home cleaning",
-    homeImageAlt: "A bright, clean living room",
+    homeImageAlt: "RENIA Services employee with a client in a clean, bright home",
     homeServicesTitle: "Home services",
     homeServices: [
       "Home cleaning",
@@ -1173,7 +1173,7 @@ Merci d'avance, et bonne journée.`,
       {
         title: "Cuisine",
         body: "plan de travail, évier, extérieur des meubles et de l’électroménager, plaques de cuisson, sols.",
-        image: "/images/include-kitchen.jpg",
+        image: "/images/include-kitchen.png",
       },
       {
         title: "Salle de bain et WC",
@@ -1183,12 +1183,12 @@ Merci d'avance, et bonne journée.`,
       {
         title: "Chambres",
         body: "dépoussiérage, surfaces et meubles, sols, aération du lit si convenu.",
-        image: "/images/include-bedroom.jpg",
+        image: "/images/include-bedroom.png",
       },
       {
         title: "Séjour et pièces de vie",
         body: "dépoussiérage, surfaces, canapés et meubles accessibles, sols.",
-        image: "/images/include-living.jpg",
+        image: "/images/include-living.png",
       },
       {
         title: "Entrée et couloirs",
@@ -1213,7 +1213,7 @@ Merci d'avance, et bonne journée.`,
     ironTitle: "Repassage",
     ironBody:
       "Votre linge repassé avec soin, chez vous. Ajoutez le repassage à votre ménage en cochant la case dans votre demande de devis, et précisez la quantité approximative dans les commentaires.",
-    ironImage: "/images/include-ironing.jpg",
+    ironImage: "/images/include-ironing.png",
     faqEyebrow: "FAQ RENIA HOME",
     faqTitle: "FAQ RENIA HOME",
     faqs: [
@@ -1269,12 +1269,12 @@ Merci d'avance, et bonne journée.`,
       {
         title: "Bureaux",
         body: "entretien régulier de vos espaces de travail, selon vos horaires.",
-        image: "/images/pro-offices.jpg",
+        image: "/images/pro-offices.png",
       },
       {
         title: "Cabinets médicaux, juridiques et comptables",
         body: "une intervention discrète, adaptée aux contraintes de votre activité.",
-        image: "/images/pro-practices.jpg",
+        image: "/images/pro-practices.png",
       },
       {
         title: "Commerces",
@@ -1284,7 +1284,7 @@ Merci d'avance, et bonne journée.`,
       {
         title: "Syndics et copropriétés",
         body: "entretien des parties communes, selon un rythme convenu avec vous.",
-        image: "/images/pro-property-managers.jpg",
+        image: "/images/pro-property-managers.png",
       },
       {
         title: "Airbnb et locations courte durée",
@@ -1362,7 +1362,7 @@ Merci d'avance, et bonne journée.`,
       "RENIA HOME s’occupe des particuliers, RENIA PRO accompagne les professionnels. La même attention au détail, quel que soit l’espace.",
     homeTitle: "RENIA HOME",
     homeSubtitle: "Ménage à domicile",
-    homeImageAlt: "Un séjour lumineux et propre",
+    homeImageAlt: "Employée RENIA Services avec une cliente dans un intérieur propre et lumineux",
     homeServicesTitle: "Prestations maison",
     homeServices: [
       "Ménage à domicile",

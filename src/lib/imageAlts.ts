@@ -1,4 +1,4 @@
-import type { Language } from "@/data/dictionary";
+﻿import type { Language } from "@/data/dictionary";
 
 export type BilingualAlt = Record<Language, string>;
 
@@ -15,33 +15,33 @@ export const IMAGE_ALTS: Record<string, BilingualAlt> = {
     en: "Bright, clean living space maintained by Renia Services",
     fr: "Espace de vie propre et lumineux entretenu par Renia Services",
   },
-  "/images/hero-pro.jpg": {
-    en: "Bright, clean professional office maintained by Renia Services",
-    fr: "Bureau professionnel propre et lumineux entretenu par Renia Services",
+  "/images/hero-pro.png": {
+    en: "Professional space being cleaned by a RENIA Services employee",
+    fr: "Espace professionnel nettoyé par une employée RENIA Services",
   },
-  "/images/home-card.jpg": {
-    en: "Clean, well-maintained home interior by Renia Services",
-    fr: "Intérieur de maison propre et entretenu par Renia Services",
+  "/images/home-card.png": {
+    en: "RENIA Services employee with a client in a clean, bright home",
+    fr: "Employée RENIA Services avec une cliente dans un intérieur propre et lumineux",
   },
   "/images/pro-card.jpg": {
     en: "Clean professional premises maintained by Renia Services",
     fr: "Locaux professionnels propres entretenus par Renia Services",
   },
-  "/images/include-kitchen.jpg": {
-    en: "Clean kitchen maintained by Renia Services",
-    fr: "Cuisine propre entretenue par Renia Services",
+  "/images/include-kitchen.png": {
+    en: "RENIA Services employee cleaning a bright kitchen",
+    fr: "Employée RENIA Services nettoyant une cuisine lumineuse",
   },
   "/images/include-bathroom.jpg": {
     en: "Clean bathroom and toilet maintained by Renia Services",
     fr: "Salle de bain et WC propres entretenus par Renia Services",
   },
-  "/images/include-living.jpg": {
-    en: "Clean living room maintained by Renia Services",
-    fr: "Séjour propre entretenu par Renia Services",
+  "/images/include-living.png": {
+    en: "RENIA Services employee caring for a bright living room",
+    fr: "Employée RENIA Services prenant soin d'un salon lumineux",
   },
-  "/images/include-bedroom.jpg": {
-    en: "Clean bedroom maintained by Renia Services",
-    fr: "Chambre propre entretenue par Renia Services",
+  "/images/include-bedroom.png": {
+    en: "RENIA Services employee preparing a neat bedroom",
+    fr: "Employée RENIA Services préparant une chambre soignée",
   },
   "/images/include-floors.jpg": {
     en: "Clean floors and hallway maintained by Renia Services",
@@ -51,29 +51,29 @@ export const IMAGE_ALTS: Record<string, BilingualAlt> = {
     en: "Emptying the bin",
     fr: "Vidage de la poubelle",
   },
-  "/images/include-ironing.jpg": {
-    en: "Laundry carefully ironed by Renia Services",
-    fr: "Linge repassé avec soin par Renia Services",
+  "/images/include-ironing.png": {
+    en: "RENIA employee folding laundry with a client",
+    fr: "Employée RENIA pliant du linge avec une cliente",
   },
   "/images/deep-clean.jpg": {
     en: "Thorough deep cleaning carried out by Renia Services",
     fr: "Nettoyage approfondi réalisé par Renia Services",
   },
-  "/images/pro-offices.jpg": {
-    en: "Clean office workspace maintained by Renia Services",
-    fr: "Espace de travail bureau propre entretenu par Renia Services",
+  "/images/pro-offices.png": {
+    en: "RENIA Services employee cleaning a modern office",
+    fr: "Employée RENIA Services nettoyant un bureau moderne",
   },
-  "/images/pro-practices.jpg": {
-    en: "Clean professional practice premises maintained by Renia Services",
-    fr: "Locaux de cabinet professionnel propres entretenus par Renia Services",
+  "/images/pro-practices.png": {
+    en: "RENIA Services employee cleaning a professional practice",
+    fr: "Employée RENIA Services nettoyant un cabinet professionnel",
   },
   "/images/pro-shops.jpg": {
     en: "Clean shop premises maintained by Renia Services",
     fr: "Commerce propre entretenu par Renia Services",
   },
-  "/images/pro-property-managers.jpg": {
-    en: "Clean shared areas maintained by Renia Services for property managers",
-    fr: "Parties communes propres entretenues par Renia Services pour les syndics",
+  "/images/pro-property-managers.png": {
+    en: "RENIA Services employee maintaining a building common area for property managers",
+    fr: "Employée RENIA Services entretenant les parties communes d'un immeuble pour un syndic",
   },
   "/images/pro-airbnb.jpg": {
     en: "Short-term rental property prepared by Renia Services",
@@ -98,6 +98,10 @@ export const IMAGE_ALTS: Record<string, BilingualAlt> = {
   "/images/flyer-2.jpg": {
     en: "Renia Services contact flyer",
     fr: "Flyer de contact Renia Services",
+  },
+  "/images/qrcode.png": {
+    en: "QR code to visit the Renia Services website",
+    fr: "QR code pour visiter le site Renia Services",
   },
 };
 

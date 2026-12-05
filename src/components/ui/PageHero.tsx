@@ -63,7 +63,7 @@ export default function PageHero({
       <Container
         className={isHome ? HERO_CONTENT_HOME_CLASSES : HERO_CONTENT_CLASSES}
       >
-        <p className="text-xs font-bold uppercase tracking-[0.28em] text-gold sm:text-sm">
+        <p className="type-label text-gold">
           {eyebrow}
         </p>
 
@@ -71,26 +71,20 @@ export default function PageHero({
           {title}
         </h1>
 
-        <p className="mt-4 max-w-3xl text-base font-bold leading-relaxed text-white sm:mt-5 sm:text-lg">
+        <p className="mt-5 max-w-3xl type-lead text-white">
           {intro}
         </p>
 
         {primary || secondary ? (
           <div className="mt-5 flex flex-col gap-3 sm:mt-6 sm:flex-row sm:items-center sm:gap-5">
             {primary ? (
-              <Link
-                href={primary.href}
-                className="btn btn-gold max-sm:min-h-11 max-sm:px-5 max-sm:py-2.5 max-sm:text-[11px]"
-              >
+              <Link href={primary.href} className="btn btn-gold">
                 {primary.label}
               </Link>
             ) : null}
 
             {secondary ? (
-              <Link
-                href={secondary.href}
-                className="btn btn-outline max-sm:min-h-11 max-sm:px-5 max-sm:py-2.5 max-sm:text-[11px]"
-              >
+              <Link href={secondary.href} className="btn btn-outline">
                 {secondary.label}
               </Link>
             ) : null}

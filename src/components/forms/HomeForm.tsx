@@ -313,7 +313,7 @@ export default function HomeForm() {
               onChange={(event) =>
                 updateField("serviceIndex", Number(event.target.value))
               }
-              className={`field-input cursor-pointer ${form.serviceIndex < 0 ? "text-gray-400" : "text-ink"}`}
+              className={`field-input cursor-pointer ${form.serviceIndex < 0 ? "text-muted" : "text-ink"}`}
             >
               <option value="-1" disabled hidden>
                 {t.forms.serviceType}
@@ -338,7 +338,7 @@ export default function HomeForm() {
               onChange={(event) =>
                 updateField("frequencyIndex", Number(event.target.value))
               }
-              className={`field-input cursor-pointer ${form.frequencyIndex < 0 ? "text-gray-400" : "text-ink"}`}
+              className={`field-input cursor-pointer ${form.frequencyIndex < 0 ? "text-muted" : "text-ink"}`}
             >
               <option value="-1" disabled hidden>
                 {t.forms.frequency}
@@ -404,7 +404,7 @@ export default function HomeForm() {
           type="button"
           onClick={handleSend}
           disabled={status === "sending"}
-          className={`btn btn-primary mt-6 w-full cursor-pointer justify-center text-center disabled:opacity-50 sm:w-auto`}
+          className={`btn btn-primary mt-6 w-full cursor-pointer justify-center text-center disabled:bg-line disabled:text-muted disabled:cursor-not-allowed sm:w-auto`}
         >
           {status === "sending" ? t.forms.sending : t.forms.submitBtn}
         </button>

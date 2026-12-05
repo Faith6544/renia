@@ -2,8 +2,10 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useState } from "react";
 
 import CtaBand from "@/components/ui/CtaBand";
+import ImageLightbox, { type LightboxItem } from "@/components/ui/ImageLightbox";
 import PageHero from "@/components/ui/PageHero";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -14,11 +16,34 @@ export default function ReniaProContent() {
   const { t, language } = useLanguage();
   const page = t.reniaPro;
 
+  // Lightbox state for the sectors section.
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+
+  // Only sectors with an image can open the viewer.
+  const imageSectors = page.sectors.filter((sector) => sector.image);
+  const items: LightboxItem[] = imageSectors.map((sector) => ({
+    src: sector.image,
+    alt: getImageAlt(sector.image, language),
+    title: sector.title,
+  }));
+
+  const isFr = language === "fr";
+  const labels = {
+    close: isFr ? "Fermer" : "Close",
+    previous: isFr ? "Image précédente" : "Previous image",
+    next: isFr ? "Image suivante" : "Next image",
+    counter: (current: number, total: number) => `${current} / ${total}`,
+  };
+
+  function openLabel(title: string) {
+    return isFr ? `Agrandir l'image : ${title}` : `Enlarge image: ${title}`;
+  }
+
   return (
     <main>
-      {/* Hero — /public/images/hero-pro.jpg. */}
+      {/* Hero – /public/images/hero-pro.png. */}
       <PageHero
-        image="/images/hero-pro.jpg"
+        image="/images/hero-pro.png"
         eyebrow={page.eyebrow}
         title={page.title}
         intro={page.intro}
@@ -36,10 +61,23 @@ export default function ReniaProContent() {
 
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {page.sectors.map((sector, index) => {
-            const content = (
-              <>
+            // Map this sector to its position in the image-only list.
+            const imageIndex = sector.image
+              ? imageSectors.findIndex((item) => item.title === sector.title)
+              : -1;
+
+            return (
+              <article
+                key={sector.title}
+                className="card-soft card-lift overflow-hidden"
+              >
                 {sector.image ? (
-                  <div className="photo-frame aspect-[16/10]">
+                  <button
+                    type="button"
+                    className="photo-frame aspect-[16/10] block w-full cursor-zoom-in"
+                    onClick={() => setOpenIndex(imageIndex)}
+                    aria-label={openLabel(sector.title)}
+                  >
                     <Image
                       src={sector.image}
                       alt={getImageAlt(sector.image, language)}
@@ -51,7 +89,7 @@ export default function ReniaProContent() {
                     <span className="absolute left-4 top-4 rounded-full bg-white/95 px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-green-main">
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                  </div>
+                  </button>
                 ) : null}
 
                 <div className={sector.image ? "p-7" : "p-8"}>
@@ -60,38 +98,13 @@ export default function ReniaProContent() {
                       {String(index + 1).padStart(2, "0")}
                     </span>
                   )}
-                  <h3
-                    className={`${sector.image ? "" : "mt-5 "}text-xl font-extrabold sm:text-2xl`}
-                  >
+                  <h3 className={`${sector.image ? "" : "mt-5 "}type-card-title`}>
                     {sector.title}
                   </h3>
-                  <p className="mt-3 text-base font-semibold leading-relaxed text-ink">
+                  <p className="mt-3 type-body text-muted">
                     {sector.body}
                   </p>
                 </div>
-              </>
-            );
-
-            // The Airbnb card has a dedicated section on this page.
-            if (sector.title.toLowerCase().startsWith("airbnb")) {
-              return (
-                <Link
-                  key={sector.title}
-                  href="#airbnb"
-                  aria-label={sector.title}
-                  className="card-soft card-lift block cursor-pointer overflow-hidden"
-                >
-                  {content}
-                </Link>
-              );
-            }
-
-            return (
-              <article
-                key={sector.title}
-                className="card-soft card-lift overflow-hidden"
-              >
-                {content}
               </article>
             );
           })}
@@ -120,7 +133,7 @@ export default function ReniaProContent() {
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-green-main text-sm font-extrabold text-white">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <p className="text-base font-semibold leading-relaxed text-ink">
+              <p className="type-body text-muted">
                 {bullet}
               </p>
             </li>
@@ -144,8 +157,8 @@ export default function ReniaProContent() {
               <span className="flex h-12 w-12 items-center justify-center rounded-lg bg-green-main text-lg font-extrabold text-white">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <h3 className="mt-6 text-xl font-extrabold">{step.title}</h3>
-              <p className="mt-3 text-base font-semibold leading-relaxed text-ink">
+              <h3 className="mt-6 type-card-title">{step.title}</h3>
+              <p className="mt-3 type-body text-muted">
                 {step.body}
               </p>
             </li>
@@ -158,13 +171,13 @@ export default function ReniaProContent() {
         <div className="relative overflow-hidden rounded-md bg-green-main p-8 text-white sm:p-12 lg:p-14">
           <div className="relative z-10 grid gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-7">
-              <p className="text-xs font-extrabold uppercase tracking-[0.24em] text-gold">
+              <p className="type-label text-gold">
                 {page.airbnbEyebrow}
               </p>
-              <h2 className="mt-6 max-w-2xl text-balance text-3xl font-extrabold sm:text-4xl lg:text-5xl">
+              <h2 className="mt-6 max-w-2xl text-balance type-section-title text-white">
                 {page.airbnbTitle}
               </h2>
-              <p className="mt-7 max-w-2xl text-lg font-semibold leading-relaxed text-white">
+              <p className="mt-7 max-w-2xl type-lead text-white">
                 {page.airbnbBody}
               </p>
 
@@ -174,7 +187,7 @@ export default function ReniaProContent() {
             </div>
 
             <div className="lg:col-span-5">
-              <h3 className="text-xl font-extrabold">{page.airbnbServicesTitle}</h3>
+              <h3 className="type-card-title">{page.airbnbServicesTitle}</h3>
               <ul className="mt-5 space-y-3">
                 {page.airbnbServices.map((service) => (
                   <li key={service} className="flex items-start gap-3 text-base font-semibold text-white">
@@ -184,7 +197,7 @@ export default function ReniaProContent() {
                 ))}
               </ul>
 
-              <h3 className="mt-8 text-xl font-extrabold">{page.airbnbHowTitle}</h3>
+              <h3 className="mt-8 type-card-title">{page.airbnbHowTitle}</h3>
               <ol className="mt-5 space-y-3">
                 {page.airbnbHow.map((step, index) => (
                   <li key={step} className="flex items-start gap-3 text-base font-semibold text-white">
@@ -202,7 +215,7 @@ export default function ReniaProContent() {
                   page.airbnbBullet2,
                   page.airbnbBullet3,
                 ].map((bullet) => (
-                  <p key={bullet} className="text-base font-semibold leading-relaxed text-white">
+                  <p key={bullet} className="type-body text-white">
                     {bullet}
                   </p>
                 ))}
@@ -221,6 +234,17 @@ export default function ReniaProContent() {
         secondaryLabel={t.footer.contact}
         secondaryHref="/contact"
       />
+
+      {/* Lightbox for sector pictures. */}
+      {openIndex !== null ? (
+        <ImageLightbox
+          items={items}
+          index={openIndex}
+          labels={labels}
+          onClose={() => setOpenIndex(null)}
+          onIndexChange={setOpenIndex}
+        />
+      ) : null}
     </main>
   );
 }

@@ -72,6 +72,20 @@ export default function Footer() {
           <Link className="btn btn-primary btn-sm" href="/contact#quote">
             {t.footer.quote}
           </Link>
+
+          {/* QR code: white square, no crop/stretch, scannable on dark footer. */}
+          <div className="mt-4">
+            <div className="flex h-32 w-32 items-center justify-center bg-white p-2">
+              <Image
+                src="/images/qrcode.png"
+                alt={getImageAlt("/images/qrcode.png", language)}
+                width={900}
+                height={1200}
+                className="h-full w-auto"
+              />
+            </div>
+            <p className="mt-2 type-small text-white">{t.footer.qrSiteCaption}</p>
+          </div>
         </div>
       </Container>
 

@@ -32,13 +32,13 @@ export default function LegalPage({
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-green-main via-green-main/70 to-green-main/95" />
 
         <Container className={HERO_CONTENT_LEGAL_CLASSES}>
-          <p className="text-xs font-bold uppercase tracking-[0.3em] text-gold sm:text-sm">
+          <p className="type-label text-gold">
             {eyebrow}
           </p>
-          <h1 className="mt-4 max-w-4xl text-balance font-serif text-[clamp(1.85rem,4vw,3.15rem)] font-bold leading-[1.06] tracking-[-0.02em]">
+          <h1 className="mt-4 max-w-4xl text-balance type-page-title">
             {title}
           </h1>
-          <p className="mt-4 max-w-2xl text-base font-bold leading-relaxed text-white sm:text-lg">
+          <p className="mt-4 max-w-3xl type-lead text-white">
             {intro}
           </p>
           <p className="mt-6 text-xs font-bold uppercase tracking-[0.22em] text-white">
@@ -61,7 +61,7 @@ export default function LegalPage({
                       href={`#section-${index + 1}`}
                       className="inline-flex items-start gap-3 font-semibold text-ink transition-colors hover:text-green-main"
                     >
-                      <span className="font-serif text-sm leading-6 text-gold">
+                      <span className="font-sans text-sm leading-6 text-gold">
                         {String(index + 1).padStart(2, "0")}
                       </span>
                       {section.title}
@@ -80,10 +80,10 @@ export default function LegalPage({
                 className="scroll-mt-28 rounded-lg bg-white p-7 sm:p-10"
               >
                 <div className="flex items-baseline gap-4">
-                  <span className="font-serif text-2xl leading-none text-gold">
+                  <span className="font-sans text-2xl leading-none text-gold">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <h2 className="font-serif text-2xl leading-tight tracking-[-0.01em] sm:text-3xl">
+                  <h2 className="font-sans text-2xl leading-tight tracking-[-0.01em] sm:text-3xl">
                     {section.title}
                   </h2>
                 </div>

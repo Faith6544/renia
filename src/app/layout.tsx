@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, DM_Sans } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 
 import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
@@ -11,16 +11,11 @@ import {
 
 import "./globals.css";
 
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  variable: "--font-dm-sans",
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-plus-jakarta",
   display: "swap",
-});
-
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  variable: "--font-cormorant",
-  display: "swap",
+  weight: ["400", "500", "600", "700", "800"],
 });
 
 // Runs in <head> before the first paint. Only the explicit saved choice under
@@ -55,7 +50,7 @@ export default function RootLayout({
       lang="fr"
       data-language="fr"
       suppressHydrationWarning
-      className={`${dmSans.variable} ${cormorant.variable}`}
+      className={plusJakarta.variable}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: languageBootstrapScript }} />

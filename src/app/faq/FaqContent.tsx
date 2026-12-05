@@ -38,10 +38,10 @@ export default function FaqContent() {
               <p className="text-xs font-semibold uppercase tracking-[0.26em] text-gold">
                 {page.eyebrow}
               </p>
-              <h2 className="mt-5 font-serif text-2xl font-semibold leading-tight tracking-[-0.01em] sm:text-4xl">
+              <h2 className="mt-5 font-sans text-2xl font-semibold leading-tight tracking-[-0.01em] sm:text-4xl">
                 {page.stillTitle}
               </h2>
-              <p className="mt-5 text-base font-semibold leading-relaxed text-ink">
+              <p className="mt-5 type-body text-muted">
                 {page.stillText}
               </p>
               <Link href="/contact#quote" className="btn btn-gold mt-8 w-full">

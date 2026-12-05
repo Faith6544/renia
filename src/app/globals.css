@@ -1,40 +1,56 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-background: #f9f6f0;
-  --color-foreground: #1a1a1a;
+  /* Brand palette sampled from the RENIA logo. */
+  --color-green-900: #0e3b22;
+  --color-green-700: #1a5c38;
+  --color-green-500: #6a9b3a;
+  --color-green-50: #eef5ee;
+  --color-gold-500: #c89b3f;
+  --color-gold-600: #b4872f;
+  --color-cream-50: #f8f5ee;
+  --color-white: #ffffff;
+  --color-ink: #16231c;
+  --color-muted: #4b5a52;
 
-  /* Renia green shades: light tint for dark text, main and dark for white text. */
-  --color-green-light: #d8ecd9;
-  --color-green-main: #0f3a20;
-  --color-green-dark: #082314;
-  /* Footer background: deeper than the logo's own green so the logo pops. */
-  --color-green-deep: #051a0f;
+  /* Semantic aliases (keep existing class names working). */
+  --color-background: #f8f5ee;
+  --color-foreground: #16231c;
+  --color-green-light: #eef5ee;
+  --color-green-main: #0e3b22;
+  --color-green-dark: #082a17;
+  --color-green-deep: #061d11;
+  --color-brand: #0e3b22;
+  --color-brand-deep: #082a17;
+  --color-brand-soft: #eef5ee;
+  --color-aqua: #c89b3f;
+  --color-aqua-soft: #f3ead6;
+  --color-coral: #c89b3f;
+  --color-coral-soft: #f8f5ee;
+  --color-forest: #0e3b22;
+  --color-forest-deep: #082a17;
+  --color-gold: #c89b3f;
+  --color-gold-soft: #dfc27a;
+  --color-cream: #f8f5ee;
+  --color-bone: #f2ede3;
+  --color-stone: #4b5a52;
+  --color-line: #d7d9d2;
 
-  /* Semantic aliases keep existing component names consistent. */
-  --color-brand: var(--color-green-main);
-  --color-brand-deep: var(--color-green-dark);
-  --color-brand-soft: var(--color-green-light);
-  --color-aqua: #c5a059;
-  --color-aqua-soft: #efe6d2;
-  --color-coral: #c5a059;
-  --color-coral-soft: #f9f6f0;
-
-  --color-forest: var(--color-green-main);
-  --color-forest-deep: var(--color-green-dark);
-  --color-gold: #c5a059;
-  --color-gold-soft: #d9c08c;
-  --color-cream: #f9f6f0;
-  --color-bone: #f1ede4;
-  --color-ink: #1a1a1a;
-  --color-stone: #4f5e55;
-  --color-line: #dcd9d2;
-
-  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 @layer base {
+  :root {
+    --text-h1: clamp(2rem, 5vw, 3.5rem);
+    --text-h2: clamp(1.625rem, 3.5vw, 2.5rem);
+    --text-h3: clamp(1.125rem, 2vw, 1.375rem);
+    --text-lead: clamp(1.0625rem, 1.6vw, 1.25rem);
+    --text-body: 1rem;
+    --text-small: 0.875rem;
+    --text-label: 0.875rem;
+  }
+
   html {
     scroll-padding-top: 6rem;
   }
@@ -44,10 +60,8 @@
     overflow-x: hidden;
   }
 
-  /* A saved EN choice is applied before paint; hide the French SSR text until
-     the provider has switched to English, so it never flashes in French. */
   html[data-language-pending] {
-    background-color: var(--color-cream);
+    background-color: var(--color-cream-50);
   }
 
   html[data-language-pending] body {
@@ -55,21 +69,16 @@
   }
 
   body {
-    background-color: var(--color-cream);
+    background-color: var(--color-cream-50);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    font-size: 0.95rem;
-    line-height: 1.6;
-    letter-spacing: 0.01em;
+    font-size: var(--text-body);
+    font-weight: 400;
+    line-height: 1.65;
+    letter-spacing: 0;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     overflow-wrap: break-word;
-  }
-
-  @media (min-width: 1024px) {
-    body {
-      font-size: 1rem;
-    }
   }
 
   button,
@@ -86,53 +95,148 @@
   h2,
   h3,
   h4 {
-    @apply font-serif font-semibold leading-tight tracking-tight;
+    font-family: var(--font-sans);
+    color: inherit;
   }
 
   h1 {
-    @apply text-4xl sm:text-5xl lg:text-6xl;
+    font-size: var(--text-h1);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
   }
 
   h2 {
-    @apply text-3xl sm:text-4xl lg:text-5xl;
+    font-size: var(--text-h2);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
   }
 
   h3 {
-    @apply text-xl sm:text-2xl;
+    font-size: var(--text-h3);
+    font-weight: 700;
+    line-height: 1.3;
   }
 
   p {
-    @apply leading-relaxed;
+    line-height: 1.65;
+  }
+
+  small {
+    font-size: var(--text-small);
+    line-height: 1.5;
   }
 
   ::selection {
-    background-color: var(--color-brand);
+    background-color: var(--color-green-900);
     color: #ffffff;
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-aqua);
+    outline: 3px solid var(--color-gold-500);
     outline-offset: 3px;
   }
 }
 
 @layer components {
   .eyebrow {
-    @apply text-xs font-semibold uppercase tracking-[0.26em] text-green-main sm:text-sm;
+    font-size: var(--text-label);
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-green-700);
+  }
+
+  .type-page-title {
+    font-size: var(--text-h1);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .type-section-title {
+    font-size: var(--text-h2);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  .type-card-title {
+    font-size: var(--text-h3);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .type-lead {
+    font-size: var(--text-lead);
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  .type-body {
+    font-size: var(--text-body);
+    font-weight: 400;
+    line-height: 1.65;
+  }
+
+  .type-small {
+    font-size: var(--text-small);
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  .type-label {
+    font-size: var(--text-label);
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
 
   .field-label {
-    @apply mb-2 block text-sm font-bold text-ink;
+    margin-bottom: 0.5rem;
+    display: block;
+    font-size: var(--text-small);
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--color-ink);
   }
 
   .field-input {
-    @apply w-full appearance-none rounded-lg border border-line bg-white px-4 py-3.5 text-base font-semibold text-ink transition-colors duration-200 placeholder:font-normal placeholder:text-gray-400 hover:border-green-main/40 focus:border-green-main focus:bg-white focus:outline-none focus:ring-4 focus:ring-green-main/15;
+    width: 100%;
+    appearance: none;
+    border-radius: 0.5rem;
+    border: 1px solid var(--color-line);
+    background-color: #ffffff;
+    padding: 0.875rem 1rem;
+    font-size: var(--text-body);
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--color-ink);
+    transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
   }
 
-  /* Dropdown values stay dark once a choice is made; only the empty state is grey. */
+  .field-input::placeholder {
+    color: var(--color-muted);
+    font-weight: 400;
+  }
+
+  .field-input:hover {
+    border-color: var(--color-green-700);
+  }
+
+  .field-input:focus {
+    border-color: var(--color-green-900);
+    background-color: #ffffff;
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(14, 59, 34, 0.12);
+  }
+
   .field-input option {
     color: var(--color-ink);
-    font-weight: 600;
+    font-weight: 500;
   }
 
   .field-input:focus-visible {
@@ -140,213 +244,561 @@
   }
 
   .btn {
-    @apply inline-flex min-h-[3.5rem] items-center justify-center gap-3 rounded-full px-8 py-4 text-xs font-semibold uppercase tracking-[0.18em] transition-colors duration-200;
+    display: inline-flex;
+    min-height: 3.5rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    border-radius: 9999px;
+    padding: 1rem 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
   }
 
   .btn-gold {
-    @apply bg-gold text-green-dark hover:bg-cream;
+    background-color: var(--color-gold-500);
+    color: var(--color-green-900);
+  }
+
+  .btn-gold:hover {
+    background-color: var(--color-gold-600);
+    color: var(--color-green-900);
   }
 
   .btn-dark {
-    @apply bg-green-main text-white hover:bg-green-dark;
+    background-color: var(--color-green-900);
+    color: #ffffff;
+  }
+
+  .btn-dark:hover {
+    background-color: var(--color-green-700);
   }
 
   .btn-outline {
-    @apply border border-white/60 text-white hover:border-gold hover:text-gold;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    color: #ffffff;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--color-gold-500);
+    color: var(--color-gold-500);
   }
 
   .pill-link {
-    @apply inline-flex min-h-[2.75rem] items-center gap-2 rounded-full border border-green-main bg-white px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-green-main transition-colors duration-200 hover:border-gold hover:bg-green-light;
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    border: 1px solid var(--color-green-900);
+    background-color: #ffffff;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--color-green-900);
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+  }
+
+  .pill-link:hover {
+    border-color: var(--color-gold-500);
+    background-color: var(--color-green-50);
   }
 
   .pill-link-dark {
-    @apply inline-flex min-h-[2.75rem] items-center gap-2 rounded-full border border-white px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold transition-colors duration-200 hover:border-gold hover:text-white;
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #ffffff;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .pill-link-dark:hover {
+    border-color: var(--color-gold-500);
+    color: var(--color-gold-500);
   }
 
   .card-soft {
-    @apply rounded-lg bg-white;
+    border-radius: 0.5rem;
+    background-color: #ffffff;
   }
 
   .card-lift {
-    @apply transition-colors duration-200;
+    transition: border-color 0.2s, background-color 0.2s;
   }
 
   .photo-frame {
-    @apply relative overflow-hidden rounded-lg bg-green-light;
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.5rem;
+    background-color: var(--color-green-50);
   }
 
   .photo-frame img {
-    @apply object-cover;
+    object-fit: cover;
   }
 
   .tag {
-    @apply inline-flex items-center gap-2 rounded-md bg-green-light px-4 py-2 text-xs font-semibold uppercase tracking-wider text-green-main;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 0.375rem;
+    background-color: var(--color-green-50);
+    padding: 0.5rem 1rem;
+    font-size: var(--text-label);
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-green-700);
   }
 
   .btn-primary {
-    @apply bg-green-main text-white hover:bg-green-dark;
+    background-color: var(--color-green-900);
+    color: #ffffff;
+  }
+
+  .btn-primary:hover {
+    background-color: var(--color-green-700);
   }
 
   .btn-sm {
-    @apply min-h-[2.75rem] rounded-full px-5 py-2.5 text-xs tracking-[0.18em];
+    min-height: 2.75rem;
+    padding: 0.75rem 1.25rem;
+    font-size: 1rem;
   }
 
   .site-header {
-    @apply sticky top-0 z-50 border-b border-line/60 bg-white/95 backdrop-blur-xl;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 1px solid rgba(215, 217, 210, 0.7);
+    background-color: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(16px);
   }
 
   .site-header-inner {
-    @apply flex min-h-[4.5rem] items-center justify-between gap-4;
+    display: flex;
+    min-height: 4.5rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
   }
 
   .brand {
-    @apply flex shrink-0 items-center gap-3;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.75rem;
   }
 
   .brand-mark {
-    @apply relative block h-10 w-auto;
+    position: relative;
+    display: block;
+    height: 2.5rem;
+    width: auto;
   }
 
   .brand-mark img {
-    @apply h-full w-auto object-contain;
+    height: 100%;
+    width: auto;
+    object-fit: contain;
   }
 
   .brand-name {
-    @apply text-lg font-extrabold leading-none tracking-tight text-green-main sm:text-xl;
+    font-size: 1.125rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    color: var(--color-green-900);
   }
 
   .brand-name span {
-    @apply ml-1 text-ink;
+    margin-left: 0.25rem;
+    color: var(--color-ink);
   }
 
   .site-nav {
-    @apply hidden items-center gap-1 lg:flex;
+    display: none;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  @media (min-width: 1024px) {
+    .site-nav {
+      display: flex;
+    }
   }
 
   .site-nav-open {
-    @apply absolute inset-x-4 top-[4.25rem] flex max-h-[calc(100svh-5.5rem)] flex-col items-stretch gap-2 overflow-y-auto rounded-lg border border-line bg-white p-4 lg:static lg:max-h-none lg:flex-row lg:overflow-visible lg:border-0 lg:bg-transparent lg:p-0;
+    position: absolute;
+    inset-inline: 1rem;
+    top: 4.25rem;
+    display: flex;
+    max-height: calc(100svh - 5.5rem);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+    overflow-y: auto;
+    border-radius: 0.5rem;
+    border: 1px solid var(--color-line);
+    background-color: #ffffff;
+    padding: 1rem;
+  }
+
+  @media (min-width: 1024px) {
+    .site-nav-open {
+      position: static;
+      max-height: none;
+      flex-direction: row;
+      overflow: visible;
+      border: 0;
+      background-color: transparent;
+      padding: 0;
+    }
   }
 
   .nav-link {
-    @apply rounded-lg px-4 py-3 text-sm font-bold text-ink transition-colors hover:bg-green-light hover:text-green-main;
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--color-ink);
+    transition: background-color 0.2s, color 0.2s;
+  }
+
+  .nav-link:hover {
+    background-color: var(--color-green-50);
+    color: var(--color-green-900);
   }
 
   .nav-link-active {
-    @apply bg-green-light text-green-main;
+    background-color: var(--color-green-50);
+    color: var(--color-green-900);
   }
 
   .nav-quote {
-    @apply ml-2;
+    margin-left: 0.5rem;
   }
 
   .header-actions {
-    @apply flex items-center gap-3;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
   }
 
   .language-switch {
-    @apply flex items-center gap-1 rounded-full bg-green-light px-2 text-xs font-extrabold text-green-main;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    border-radius: 9999px;
+    background-color: var(--color-green-50);
+    padding-inline: 0.5rem;
+    font-size: var(--text-small);
+    font-weight: 600;
+    color: var(--color-green-900);
   }
 
   .language-switch button {
-    @apply flex min-h-[2.75rem] items-center rounded-full px-2.5 text-green-main transition-colors hover:text-green-dark;
+    display: flex;
+    min-height: 2.75rem;
+    align-items: center;
+    border-radius: 9999px;
+    padding-inline: 0.625rem;
+    color: var(--color-green-900);
+    transition: background-color 0.2s, color 0.2s;
+  }
+
+  .language-switch button:hover {
+    color: var(--color-green-700);
   }
 
   .language-switch button.active {
-    @apply bg-white;
+    background-color: #ffffff;
   }
 
   .menu-button {
-    @apply flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-2xl border border-line bg-white lg:hidden;
+    display: flex;
+    height: 2.75rem;
+    width: 2.75rem;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--color-line);
+    background-color: #ffffff;
+  }
+
+  @media (min-width: 1024px) {
+    .menu-button {
+      display: none;
+    }
   }
 
   .menu-button span {
-    @apply block h-0.5 w-5 rounded-full bg-green-main;
+    display: block;
+    height: 0.125rem;
+    width: 1.25rem;
+    border-radius: 9999px;
+    background-color: var(--color-green-900);
   }
 
-  /* Full footer: brand block plus service, company and contact columns.
-     Phone/tablet: two-column grid, compact spacing. Desktop unchanged. */
   .site-footer {
-    @apply mt-10 bg-green-deep text-white;
+    margin-top: 2.5rem;
+    background-color: var(--color-green-deep);
+    color: #ffffff;
   }
 
   .footer-grid {
-    @apply grid grid-cols-2 gap-x-4 gap-y-6 py-8 sm:gap-x-7 sm:gap-y-8 sm:py-10 lg:grid-cols-4 lg:gap-10 lg:py-20;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1rem;
+    row-gap: 1.5rem;
+    padding-block: 2rem;
+  }
+
+  @media (min-width: 640px) {
+    .footer-grid {
+      column-gap: 1.75rem;
+      row-gap: 2rem;
+      padding-block: 2.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .footer-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 2.5rem;
+      padding-block: 5rem;
+    }
   }
 
   .footer-brand {
-    @apply col-span-2 lg:col-span-1;
+    grid-column: span 2 / span 2;
+  }
+
+  @media (min-width: 1024px) {
+    .footer-brand {
+      grid-column: span 1 / span 1;
+    }
   }
 
   .footer-logo {
-    @apply relative block h-12 w-auto shrink-0 lg:h-14;
+    position: relative;
+    display: block;
+    height: 3rem;
+    width: auto;
+    flex-shrink: 0;
+  }
+
+  @media (min-width: 1024px) {
+    .footer-logo {
+      height: 3.5rem;
+    }
   }
 
   .footer-logo img {
-    @apply h-full w-auto object-contain;
+    height: 100%;
+    width: auto;
+    object-fit: contain;
   }
 
   .footer-tagline {
-    @apply max-w-md text-sm font-semibold leading-snug text-white lg:mt-6 lg:text-lg lg:leading-relaxed;
+    max-width: 28rem;
+    font-size: var(--text-small);
+    font-weight: 500;
+    line-height: 1.6;
+    color: #ffffff;
+  }
+
+  @media (min-width: 1024px) {
+    .footer-tagline {
+      margin-top: 1.5rem;
+      font-size: var(--text-body);
+    }
   }
 
   .footer-contact {
-    @apply mt-3 flex flex-col gap-0.5 text-sm font-semibold text-white lg:mt-6 lg:gap-2 lg:text-base;
+    margin-top: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: var(--text-small);
+    font-weight: 500;
+    color: #ffffff;
+  }
+
+  @media (min-width: 1024px) {
+    .footer-contact {
+      margin-top: 1.5rem;
+      gap: 0.5rem;
+      font-size: var(--text-body);
+    }
   }
 
   .footer-contact a:hover {
-    @apply text-gold;
+    color: var(--color-gold-500);
   }
 
   .footer-area {
-    @apply mt-3 flex flex-row flex-wrap items-center justify-between gap-x-3 gap-y-0.5 rounded-md bg-white/10 px-3 py-2.5 lg:mt-6 lg:flex-col lg:items-start lg:gap-1 lg:p-4;
+    margin-top: 0.75rem;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 0.75rem;
+    row-gap: 0.25rem;
+    border-radius: 0.375rem;
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 0.75rem;
+  }
+
+  @media (min-width: 1024px) {
+    .footer-area {
+      margin-top: 1.5rem;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.25rem;
+      padding: 1rem;
+    }
   }
 
   .footer-area span {
-    @apply text-[10px] font-extrabold uppercase tracking-wider text-gold lg:text-xs;
+    font-size: var(--text-label);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-gold-500);
   }
 
   .footer-area strong {
-    @apply text-xs font-extrabold lg:text-lg;
+    font-size: var(--text-small);
+    font-weight: 600;
+    color: #ffffff;
+  }
+
+  @media (min-width: 1024px) {
+    .footer-area strong {
+      font-size: var(--text-body);
+    }
   }
 
   .footer-column {
-    @apply flex flex-col gap-1.5 text-sm font-semibold text-white lg:gap-3 lg:text-base;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: var(--text-small);
+    font-weight: 500;
+    color: #ffffff;
+  }
+
+  @media (min-width: 1024px) {
+    .footer-column {
+      gap: 0.75rem;
+      font-size: var(--text-body);
+    }
   }
 
   .footer-column h3 {
-    @apply mb-0.5 text-[11px] font-extrabold uppercase tracking-[0.18em] text-gold lg:mb-2 lg:text-sm;
+    margin-bottom: 0.25rem;
+    font-size: var(--text-label);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-gold-500);
+  }
+
+  @media (min-width: 1024px) {
+    .footer-column h3 {
+      margin-bottom: 0.5rem;
+    }
   }
 
   .footer-column a:hover {
-    @apply text-white;
+    color: var(--color-gold-500);
   }
 
   .footer-column .btn {
-    @apply mt-2 self-start lg:mt-3;
+    margin-top: 0.5rem;
+    align-self: flex-start;
+  }
+
+  @media (min-width: 1024px) {
+    .footer-column .btn {
+      margin-top: 0.75rem;
+    }
   }
 
   .footer-contact-column {
-    @apply col-span-2 lg:col-span-1;
+    grid-column: span 2 / span 2;
+  }
+
+  @media (min-width: 1024px) {
+    .footer-contact-column {
+      grid-column: span 1 / span 1;
+    }
   }
 
   .footer-bottom {
-    @apply flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 border-t border-white/15 py-4 text-xs font-semibold text-white sm:text-sm md:gap-x-6 md:py-7;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 1rem;
+    row-gap: 0.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    padding-block: 1rem;
+    font-size: var(--text-small);
+    font-weight: 400;
+    color: #ffffff;
+  }
+
+  @media (min-width: 768px) {
+    .footer-bottom {
+      column-gap: 1.5rem;
+      padding-block: 1.75rem;
+    }
   }
 
   .footer-legal {
-    @apply flex flex-wrap gap-x-3 gap-y-1.5 text-xs sm:text-sm lg:gap-x-6;
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.75rem;
+    row-gap: 0.5rem;
+    font-size: var(--text-small);
+  }
+
+  @media (min-width: 1024px) {
+    .footer-legal {
+      column-gap: 1.5rem;
+    }
   }
 
   .footer-legal a:hover {
-    @apply text-white;
+    color: var(--color-gold-500);
   }
 
   .footer-signature {
-    @apply font-extrabold tracking-wider text-white;
+    font-size: var(--text-small);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: #ffffff;
   }
 }
 
-/* Reliable touch/click behaviour on mobile devices. */
 a,
 button,
 input,

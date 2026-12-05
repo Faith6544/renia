@@ -76,10 +76,10 @@ function QrPlaceholder({ label, note }: { label: string; note: string }) {
           />
         ))}
       </svg>
-      <p className="mt-3 max-w-[11rem] text-[10px] font-semibold uppercase leading-relaxed tracking-[0.14em] text-ink">
+      <p className="mt-3 max-w-[11rem] type-label text-muted">
         {note}
       </p>
-      <p className="mt-1 max-w-[11rem] text-[10px] leading-snug font-semibold text-ink">
+      <p className="mt-1 max-w-[11rem] type-small text-muted">
         {label}
       </p>
     </div>
@@ -95,9 +95,9 @@ export default function ContactContent() {
 
   return (
     <main className="relative">
-      {/* Hero — /public/images/hero-pro.jpg (alternated with hero-home). */}
+      {/* Hero – /public/images/hero-pro.png (alternated with hero-home). */}
       <PageHero
-        image="/images/hero-pro.jpg"
+        image="/images/hero-pro.png"
         eyebrow={page.eyebrow}
         title={page.title}
         intro={page.intro}
@@ -117,7 +117,7 @@ export default function ContactContent() {
               <p className="text-xs font-semibold uppercase tracking-[0.24em] text-ink">
                 {page.whatsappTitle}
               </p>
-              <p className="mt-4 text-base font-semibold leading-relaxed text-ink">
+              <p className="mt-4 type-body text-muted">
                 {page.whatsappText}
               </p>
               <a
@@ -138,7 +138,7 @@ export default function ContactContent() {
                 <p className="text-xs font-semibold uppercase tracking-[0.22em] text-ink">
                   {page.areaLabel}
                 </p>
-                <p className="mt-3 font-serif text-2xl leading-tight">
+                <p className="mt-3 font-sans text-2xl leading-tight">
                   {page.areaValue}
                 </p>
               </div>
@@ -149,7 +149,7 @@ export default function ContactContent() {
                 </p>
                 <a
                   href={`tel:${CONTACT_PHONE}`}
-                  className="mt-3 block font-serif text-2xl leading-tight transition-colors hover:text-green-main"
+                  className="mt-3 block font-sans text-2xl leading-tight transition-colors hover:text-green-main"
                 >
                   {page.phoneValue}
                 </a>
@@ -161,7 +161,7 @@ export default function ContactContent() {
                 </p>
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
-                  className="mt-3 block break-all font-serif text-2xl leading-tight transition-colors hover:text-green-main"
+                  className="mt-3 block break-all font-sans text-2xl leading-tight transition-colors hover:text-green-main"
                 >
                   {page.emailValue}
                 </a>
@@ -171,13 +171,13 @@ export default function ContactContent() {
                 <p className="text-xs font-semibold uppercase tracking-[0.22em] text-ink">
                   {page.hoursLabel}
                 </p>
-                <p className="mt-3 font-serif text-2xl leading-tight">
+                <p className="mt-3 font-sans text-2xl leading-tight">
                   {page.hoursValue}
                 </p>
               </div>
             </div>
 
-            <div className="mt-6 flex flex-col gap-3 rounded-lg bg-white px-6 py-5 text-base font-semibold text-ink sm:flex-row sm:items-center sm:justify-between">
+            <div className="mt-6 flex flex-col gap-3 rounded-lg bg-white px-6 py-5 text-base text-muted sm:flex-row sm:items-center sm:justify-between">
               <p>{t.footer.areaLabel} — {t.footer.area}</p>
               <Link href="/contact#quote" className="pill-link">
                 {page.formEyebrow} →
@@ -187,27 +187,27 @@ export default function ContactContent() {
         </div>
       </Section>
 
-      {/* Flyer 2 — Let's stay in touch */}
-      <Section tone="cream" spacing="compact">
+      {/* Flyer 2 – Let's stay in touch */}
+      <Section tone="green" spacing="compact">
         <div className="relative overflow-hidden rounded-md bg-green-dark p-8 text-white sm:p-12 lg:p-14">
           <div className="relative grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
             <div className="lg:col-span-7">
               <p className="text-xs uppercase tracking-[0.3em] text-gold sm:text-sm">
                 {card.eyebrow}
               </p>
-              <h2 className="mt-5 max-w-2xl text-balance font-serif text-[clamp(2rem,4.4vw,4rem)] font-semibold leading-[1.03] tracking-[-0.02em]">
+              <h2 className="mt-5 max-w-2xl text-balance type-section-title text-white">
                 {card.title}
               </h2>
 
               <dl className="mt-10 space-y-6">
                 <div>
-                  <dt className="text-[11px] uppercase tracking-[0.24em] text-white font-semibold">
+                  <dt className="type-label text-white">
                     {card.phoneLabel}
                   </dt>
                   <dd className="mt-2">
                     <a
                       href={`tel:${CONTACT_PHONE}`}
-                      className="inline-flex items-center gap-3 font-serif text-2xl leading-tight text-cream transition-colors hover:text-gold sm:text-3xl"
+                      className="inline-flex items-center gap-3 font-sans text-2xl leading-tight text-cream transition-colors hover:text-gold sm:text-3xl"
                     >
                       {CONTACT_PHONE_DISPLAY}
                     </a>
@@ -215,13 +215,13 @@ export default function ContactContent() {
                 </div>
 
                 <div>
-                  <dt className="text-[11px] uppercase tracking-[0.24em] text-white font-semibold">
+                  <dt className="type-label text-white">
                     {card.emailLabel}
                   </dt>
                   <dd className="mt-2">
                     <a
                       href={`mailto:${CONTACT_EMAIL}`}
-                      className="inline-flex items-center gap-3 break-all font-serif text-2xl leading-tight text-cream transition-colors hover:text-gold sm:text-3xl"
+                      className="inline-flex items-center gap-3 break-all font-sans text-2xl leading-tight text-cream transition-colors hover:text-gold sm:text-3xl"
                     >
                       {CONTACT_EMAIL}
                     </a>
@@ -229,7 +229,7 @@ export default function ContactContent() {
                 </div>
 
                 <div>
-                  <dt className="text-[11px] uppercase tracking-[0.24em] text-white font-semibold">
+                  <dt className="type-label text-white">
                     {card.websiteLabel}
                   </dt>
                   <dd className="mt-2">
@@ -237,7 +237,7 @@ export default function ContactContent() {
                       href={WEBSITE_URL}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-3 font-serif text-2xl leading-tight text-cream transition-colors hover:text-gold sm:text-3xl"
+                      className="inline-flex items-center gap-3 font-sans text-2xl leading-tight text-cream transition-colors hover:text-gold sm:text-3xl"
                     >
                       {WEBSITE_DISPLAY}
                     </a>
@@ -253,7 +253,7 @@ export default function ContactContent() {
             <div className="flex flex-col items-center gap-6 lg:col-span-5 lg:items-end">
               <QrPlaceholder label={card.qrLabel} note={card.qrPlaceholder} />
 
-              <p className="max-w-sm text-center font-serif text-2xl italic leading-snug text-white font-semibold lg:text-right">
+              <p className="max-w-sm text-center font-sans text-2xl leading-snug text-white font-semibold lg:text-right">
                 {card.tagline}
               </p>
             </div>

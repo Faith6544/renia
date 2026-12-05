@@ -32,7 +32,7 @@ export default function HomePage() {
       <Section tone="cream">
         <div className="text-center">
           <p className="eyebrow">RENIA SERVICES</p>
-          <h2 className="mt-4 text-balance text-3xl font-extrabold text-ink sm:text-4xl lg:text-5xl">
+          <h2 className="mt-4 text-balance type-section-title text-ink">
             {t.YouAre}
           </h2>
         </div>
@@ -67,25 +67,25 @@ export default function HomePage() {
                     : "md:pl-10 lg:pl-14"
                 }
               >
-                <span className="block text-3xl font-extrabold leading-none text-green-main sm:text-4xl">
+                <span className="block type-section-title leading-none text-green-main">
                   {item.number}
                 </span>
-                <h3 className="mt-5 text-2xl font-extrabold leading-tight text-ink sm:text-3xl lg:text-4xl">
+                <h3 className="mt-5 type-section-title leading-tight text-ink">
                   {heading}
                 </h3>
-                <p className="mt-3 text-base font-semibold leading-relaxed text-ink sm:text-lg">
+                <p className="mt-3 type-lead text-muted">
                   {description}
                 </p>
                 <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
                   <Link
                     href={item.href}
-                    className="text-sm font-extrabold text-green-main underline decoration-2 underline-offset-4 transition-colors hover:text-green-dark"
+                    className="text-base font-semibold text-green-main underline decoration-2 underline-offset-4 transition-colors hover:text-green-dark"
                   >
                     {item.discover}
                   </Link>
                   <Link
                     href="/contact#quote"
-                    className="inline-flex min-h-[3.5rem] items-center justify-center rounded-md bg-green-main px-6 py-3 text-xs font-extrabold uppercase tracking-[0.18em] text-white transition-colors hover:bg-green-dark"
+                    className="inline-flex min-h-[3.5rem] items-center justify-center rounded-md bg-green-main px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-green-dark"
                   >
                     {t.QuoteCard}
                   </Link>
@@ -112,28 +112,28 @@ export default function HomePage() {
               className="group block cursor-pointer"
             >
               <div className="photo-frame aspect-[4/3]">
-                {/* /public/images/home-card.jpg */}
+                {/* /public/images/home-card.png */}
                 <Image
-                  src="/images/home-card.jpg"
-                  alt={`${showcase.homeTitle} — ${showcase.homeImageAlt}`}
+                  src="/images/home-card.png"
+                  alt={showcase.homeImageAlt}
                   fill
                   unoptimized
                   sizes="(min-width: 1024px) 45vw, 100vw"
-                  className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                  className="object-cover object-[center_25%] transition-transform duration-300 ease-out group-hover:scale-[1.03]"
                 />
               </div>
               <div className="p-8 pb-0 sm:p-10 sm:pb-0">
                 <p className="eyebrow">{showcase.homeSubtitle}</p>
-                <h3 className="mt-3 text-3xl font-extrabold">{showcase.homeTitle}</h3>
-                <p className="mt-4 text-base font-semibold leading-relaxed text-ink">
+                <h3 className="mt-3 type-card-title">{showcase.homeTitle}</h3>
+                <p className="mt-4 type-body text-muted">
                   {t.HomeText}
                 </p>
-                <p className="mt-7 text-xs font-extrabold uppercase tracking-[0.18em] text-green-main">
+                <p className="mt-7 type-label text-green-main">
                   {showcase.homeServicesTitle}
                 </p>
                 <ul className="mt-4 grid gap-2 sm:grid-cols-2">
                   {showcase.homeServices.map((service) => (
-                    <li key={service} className="flex items-start gap-3 text-base font-semibold text-ink">
+                    <li key={service} className="flex items-start gap-3 type-body text-ink">
                       <span aria-hidden="true" className="mt-1 h-2 w-2 shrink-0 rounded-full bg-gold" />
                       {service}
                     </li>
@@ -170,16 +170,16 @@ export default function HomePage() {
               </div>
               <div className="p-8 pb-0 sm:p-10 sm:pb-0">
                 <p className="eyebrow">{showcase.proSubtitle}</p>
-                <h3 className="mt-3 text-3xl font-extrabold">{showcase.proTitle}</h3>
-                <p className="mt-4 text-base font-semibold leading-relaxed text-ink">
+                <h3 className="mt-3 type-card-title">{showcase.proTitle}</h3>
+                <p className="mt-4 type-body text-muted">
                   {t.ProText}
                 </p>
-                <p className="mt-7 text-xs font-extrabold uppercase tracking-[0.18em] text-green-main">
+                <p className="mt-7 type-label text-green-main">
                   {showcase.proSectorsTitle}
                 </p>
                 <ul className="mt-4 grid gap-2 sm:grid-cols-2">
                   {showcase.proSectors.map((sector) => (
-                    <li key={sector} className="flex items-start gap-3 text-base font-semibold text-ink">
+                    <li key={sector} className="flex items-start gap-3 type-body text-ink">
                       <span aria-hidden="true" className="mt-1 h-2 w-2 shrink-0 rounded-full bg-green-main" />
                       {sector}
                     </li>
@@ -211,8 +211,8 @@ export default function HomePage() {
           {t.whyPillars.map((pillar, index) => (
             <div key={pillar.title} className="card-soft card-lift p-7">
               <span className="tag">{String(index + 1).padStart(2, "0")}</span>
-              <h3 className="mt-5 text-xl font-extrabold">{pillar.title}</h3>
-              <p className="mt-2 text-base font-semibold leading-relaxed text-ink">
+              <h3 className="mt-5 type-card-title">{pillar.title}</h3>
+              <p className="mt-2 type-body text-muted">
                 {pillar.body}
               </p>
             </div>
@@ -231,11 +231,11 @@ export default function HomePage() {
         <ol className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {t.homeHow.steps.map((step, index) => (
             <li key={step.title} className="card-soft card-lift p-8">
-              <span className="flex h-12 w-12 items-center justify-center rounded-lg bg-green-main text-lg font-extrabold text-white">
+              <span className="flex h-12 w-12 items-center justify-center rounded-lg bg-green-main text-base font-bold text-white">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <h3 className="mt-6 text-xl font-extrabold">{step.title}</h3>
-              <p className="mt-3 text-base font-semibold leading-relaxed text-ink">
+              <h3 className="mt-6 type-card-title">{step.title}</h3>
+              <p className="mt-3 type-body text-muted">
                 {step.body}
               </p>
             </li>
@@ -267,7 +267,7 @@ export default function HomePage() {
           {t.reviews.items.map((review) => (
             <figure key={review.name} className="card-soft card-lift flex flex-col p-8">
               <Stars />
-              <blockquote className="mt-6 flex-1 text-lg font-semibold leading-relaxed text-ink">
+              <blockquote className="mt-6 flex-1 type-body text-muted">
                 “{review.quote}”
               </blockquote>
               <figcaption className="mt-7 flex items-center gap-4">
@@ -275,8 +275,8 @@ export default function HomePage() {
                   {review.name.charAt(0)}
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-base font-bold leading-tight">{review.name}</span>
-                  <span className="mt-1 block text-xs font-extrabold uppercase tracking-[0.16em] text-green-main">
+                  <span className="block type-body font-semibold leading-tight">{review.name}</span>
+                  <span className="mt-1 block type-label text-green-main">
                     {review.meta}
                   </span>
                 </span>
@@ -285,7 +285,7 @@ export default function HomePage() {
           ))}
         </div>
 
-        <p className="mx-auto mt-8 max-w-3xl text-center text-base font-semibold leading-relaxed text-ink">
+        <p className="mx-auto mt-8 max-w-3xl text-center type-small text-muted">
           {t.reviews.googleNote}
         </p>
       </Section>
@@ -313,10 +313,10 @@ export default function HomePage() {
       <Section tone="white">
         <div className="flex flex-col gap-10 rounded-lg bg-green-main p-8 text-white sm:p-12 lg:flex-row lg:items-end lg:justify-between lg:p-16">
           <div className="max-w-3xl">
-            <p className="text-sm font-extrabold uppercase tracking-[0.28em] text-gold">
+            <p className="type-label text-gold">
               RENIA SERVICES
             </p>
-            <h2 className="mt-6 max-w-2xl text-balance text-3xl font-extrabold sm:text-4xl lg:text-5xl">
+            <h2 className="mt-6 max-w-2xl text-balance type-section-title text-white">
               {t.slogan}
             </h2>
           </div>

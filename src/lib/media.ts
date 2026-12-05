@@ -31,7 +31,7 @@ export function getMediaKind(
 /**
  * Gallery photos all come from /public/images/. Replace these files to swap
  * the gallery without touching code:
- * deep-clean.jpg, home-card.jpg, pro-card.jpg, flyer-1.jpg,
+ * deep-clean.jpg, home-card.png, pro-card.jpg, flyer-1.jpg,
  * flyer-2.jpg.
  */
 export const FALLBACK_MEDIA: MediaItem[] = [
@@ -46,12 +46,12 @@ export const FALLBACK_MEDIA: MediaItem[] = [
   },
   {
     name: "home-card",
-    path: "/images/home-card.jpg",
-    url: "/images/home-card.jpg",
+    path: "/images/home-card.png",
+    url: "/images/home-card.png",
     kind: "image",
     createdAt: null,
     size: null,
-    mimeType: "image/jpeg",
+    mimeType: "image/png",
   },
   {
     name: "pro-card",

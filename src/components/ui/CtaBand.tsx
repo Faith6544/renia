@@ -23,16 +23,14 @@ export default function CtaBand({
 }: CtaBandProps) {
   return (
     <Section tone="cream" spacing="compact">
-      {/* Box-less variant: no card, border or shadow — just text and buttons. */}
+      {/* Box-less variant: no card, border or shadow – just text and buttons. */}
       <div className="flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
         <div className="max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-green-main sm:text-sm">
-            {eyebrow}
-          </p>
-          <h2 className="mt-6 max-w-2xl text-balance font-serif text-[clamp(2rem,4.4vw,3.5rem)] font-bold leading-[1.05] tracking-[-0.02em] text-ink">
+          <p className="eyebrow">{eyebrow}</p>
+          <h2 className="mt-6 max-w-2xl text-balance type-section-title text-ink">
             {title}
           </h2>
-          <p className="mt-6 max-w-2xl text-base font-semibold leading-relaxed text-ink">
+          <p className="mt-6 max-w-2xl type-lead text-muted">
             {text}
           </p>
         </div>

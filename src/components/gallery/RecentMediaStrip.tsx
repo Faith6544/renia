@@ -56,7 +56,7 @@ export default function RecentMediaStrip({
             </span>
           ) : null}
 
-          <span className="pointer-events-none absolute bottom-2 right-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-white">
+          <span className="pointer-events-none absolute bottom-2 right-2 text-sm font-semibold uppercase tracking-[0.18em] text-white">
             {item.kind === "video" ? "▶" : "◎"}
           </span>
         </Link>
