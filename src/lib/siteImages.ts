@@ -11,7 +11,7 @@ export type ImageSlot = {
 export const siteImages = {
   // Home
   homeCard: {
-    file: "/images/home-card.png",
+    file: "/images/home-card.webp",
     alt: { fr: "Intérieur de maison propre et lumineux", en: "Clean, bright home interior" },
     aspect: { mobile: "4/3", desktop: "4/3" },
     focal: { mobile: "50% 50%", desktop: "50% 50%" },
@@ -38,26 +38,26 @@ export const siteImages = {
 
   // Renia Home
   heroHome: { file: "/images/hero-home.jpg", alt:{fr:"Salon propre et lumineux", en:"Clean, bright living room"}, aspect:{mobile:"16/10",desktop:"16/9"}, focal:{mobile:"60% 45%",desktop:"45% 45%"}, sizes:"100vw", priority:true },
-  includeKitchen: { file: "/images/include-kitchen.png", alt:{fr:"Cuisine propre", en:"Clean kitchen"}, aspect:{mobile:"4/3",desktop:"4/3"}, focal:{mobile:"50% 50%",desktop:"50% 50%"}, sizes:"(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" },
-  includeIroning: { file: "/images/include-ironing.png", alt:{fr:"Repassage du linge", en:"Ironing clothes"}, aspect:{mobile:"4/3",desktop:"4/3"}, focal:{mobile:"50% 50%",desktop:"50% 50%"}, sizes:"(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" },
+  includeKitchen: { file: "/images/include-kitchen.webp", alt:{fr:"Cuisine propre", en:"Clean kitchen"}, aspect:{mobile:"4/3",desktop:"4/3"}, focal:{mobile:"50% 50%",desktop:"50% 50%"}, sizes:"(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" },
+  includeIroning: { file: "/images/include-ironing.webp", alt:{fr:"Repassage du linge", en:"Ironing clothes"}, aspect:{mobile:"4/3",desktop:"4/3"}, focal:{mobile:"50% 50%",desktop:"50% 50%"}, sizes:"(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" },
   deepClean: { file: "/images/deep-clean.jpg", alt:{fr:"Grand nettoyage en profondeur", en:"Deep cleaning"}, aspect:{mobile:"4/3",desktop:"4/3"}, focal:{mobile:"50% 50%",desktop:"50% 50%"}, sizes:"(min-width: 1024px) 45vw, 100vw" },
   includeBathroom: { file: "/images/include-bathroom.jpg", alt:{fr:"Salle de bain propre", en:"Clean bathroom"}, aspect:{mobile:"4/3",desktop:"4/3"}, focal:{mobile:"50% 50%",desktop:"50% 50%"}, sizes:"(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" },
-  includeBedroom: { file: "/images/include-bedroom.png", alt:{fr:"Chambre propre", en:"Clean bedroom"}, aspect:{mobile:"4/3",desktop:"4/3"}, focal:{mobile:"50% 50%",desktop:"50% 50%"}, sizes:"(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" },
-  includeLiving: { file: "/images/include-living.png", alt:{fr:"Salon propre", en:"Clean living room"}, aspect:{mobile:"4/3",desktop:"4/3"}, focal:{mobile:"50% 50%",desktop:"50% 50%"}, sizes:"(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" },
+  includeBedroom: { file: "/images/include-bedroom.webp", alt:{fr:"Chambre propre", en:"Clean bedroom"}, aspect:{mobile:"4/3",desktop:"4/3"}, focal:{mobile:"50% 50%",desktop:"50% 50%"}, sizes:"(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" },
+  includeLiving: { file: "/images/include-living.webp", alt:{fr:"Salon propre", en:"Clean living room"}, aspect:{mobile:"4/3",desktop:"4/3"}, focal:{mobile:"50% 50%",desktop:"50% 50%"}, sizes:"(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" },
   includeFloors: { file: "/images/include-floors.jpg", alt:{fr:"Sols propres", en:"Clean floors"}, aspect:{mobile:"4/3",desktop:"4/3"}, focal:{mobile:"50% 50%",desktop:"50% 50%"}, sizes:"(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" },
   bin: { file: "/images/bin.jpg", alt:{fr:"Poubelle vidée et sac propre", en:"Emptied bin with clean bag"}, aspect:{mobile:"4/3",desktop:"4/3"}, focal:{mobile:"50% 50%",desktop:"50% 50%"}, sizes:"(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" },
 
   // Renia Pro
-  heroPro: { file: "/images/hero-pro.png", alt:{fr:"Nettoyage de locaux professionnels", en:"Professional premises cleaning"}, aspect:{mobile:"16/10",desktop:"16/9"}, focal:{mobile:"35% 50%",desktop:"35% 50%"}, sizes:"100vw", priority:true },
+  heroPro: { file: "/images/hero-pro.webp", alt:{fr:"Nettoyage de locaux professionnels", en:"Professional premises cleaning"}, aspect:{mobile:"16/10",desktop:"16/9"}, focal:{mobile:"35% 50%",desktop:"35% 50%"}, sizes:"100vw", priority:true },
   proTailorMade: { file: "/images/pro-tailor-made.jpg", alt:{fr:"Solution de nettoyage sur mesure", en:"Tailored cleaning solution"}, aspect:{mobile:"4/3",desktop:"3/2"}, focal:{mobile:"50% 50%",desktop:"50% 50%"}, sizes:"(min-width: 1024px) 40vw, 100vw" },
   method1: { file: "/images/method-1-assessment.jpg", alt:{fr:"Évaluation des besoins sur place", en:"On-site needs assessment"}, aspect:{mobile:"4/3",desktop:"4/3"}, focal:{mobile:"50% 50%",desktop:"50% 50%"}, sizes:"(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" },
   method2: { file: "/images/method-2-proposal.jpg", alt:{fr:"Proposition de prestation", en:"Service proposal"}, aspect:{mobile:"4/3",desktop:"4/3"}, focal:{mobile:"50% 50%",desktop:"50% 50%"}, sizes:"(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" },
   method3: { file: "/images/method-3-service.jpg", alt:{fr:"Prestation de nettoyage", en:"Cleaning service"}, aspect:{mobile:"4/3",desktop:"4/3"}, focal:{mobile:"50% 50%",desktop:"50% 50%"}, sizes:"(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" },
   method4: { file: "/images/method-4-followup.jpg", alt:{fr:"Suivi qualité", en:"Quality follow-up"}, aspect:{mobile:"4/3",desktop:"4/3"}, focal:{mobile:"50% 50%",desktop:"50% 50%"}, sizes:"(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" },
-  proOffices: { file: "/images/pro-offices.png", alt:{fr:"Bureaux propres", en:"Clean offices"}, aspect:{mobile:"4/3",desktop:"4/3"}, focal:{mobile:"50% 50%",desktop:"50% 50%"}, sizes:"(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" },
-  proPractices: { file: "/images/pro-practices.png", alt:{fr:"Cabinet professionnel propre", en:"Clean professional practice"}, aspect:{mobile:"4/3",desktop:"4/3"}, focal:{mobile:"50% 50%",desktop:"50% 50%"}, sizes:"(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" },
+  proOffices: { file: "/images/pro-offices.webp", alt:{fr:"Bureaux propres", en:"Clean offices"}, aspect:{mobile:"4/3",desktop:"4/3"}, focal:{mobile:"50% 50%",desktop:"50% 50%"}, sizes:"(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" },
+  proPractices: { file: "/images/pro-practices.webp", alt:{fr:"Cabinet professionnel propre", en:"Clean professional practice"}, aspect:{mobile:"4/3",desktop:"4/3"}, focal:{mobile:"50% 50%",desktop:"50% 50%"}, sizes:"(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" },
   proShops: { file: "/images/pro-shops.jpg", alt:{fr:"Commerce propre", en:"Clean shop"}, aspect:{mobile:"4/3",desktop:"4/3"}, focal:{mobile:"50% 50%",desktop:"50% 50%"}, sizes:"(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" },
-  proPropertyManagers: { file: "/images/pro-property-managers.png", alt:{fr:"Parties communes propres", en:"Clean common areas"}, aspect:{mobile:"4/3",desktop:"4/3"}, focal:{mobile:"50% 50%",desktop:"50% 50%"}, sizes:"(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" },
+  proPropertyManagers: { file: "/images/pro-property-managers.webp", alt:{fr:"Parties communes propres", en:"Clean common areas"}, aspect:{mobile:"4/3",desktop:"4/3"}, focal:{mobile:"50% 50%",desktop:"50% 50%"}, sizes:"(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" },
   proAirbnb: { file: "/images/pro-airbnb.jpg", alt:{fr:"Location courte durée prête à accueillir", en:"Short-term rental ready for guests"}, aspect:{mobile:"4/3",desktop:"4/3"}, focal:{mobile:"50% 50%",desktop:"50% 50%"}, sizes:"(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" },
 
   // Airbnb

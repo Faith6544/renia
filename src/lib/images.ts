@@ -5,18 +5,18 @@
 export const IMG = {
   // core / already-live
   heroHome: "/images/hero-home.jpg",
-  heroPro: "/images/hero-pro.png",
+  heroPro: "/images/hero-pro.webp",
   heroHomeJpg: "/images/hero.jpg.png", // main home hero (do not touch usage)
-  homeCard: "/images/home-card.png",
+  homeCard: "/images/home-card.webp",
   proCard: "/images/pro-card.jpg",
 
   // Renia Home
-  includeKitchen: "/images/include-kitchen.png",
+  includeKitchen: "/images/include-kitchen.webp",
   includeBathroom: "/images/include-bathroom.jpg",
-  includeLiving: "/images/include-living.png",
-  includeBedroom: "/images/include-bedroom.png",
+  includeLiving: "/images/include-living.webp",
+  includeBedroom: "/images/include-bedroom.webp",
   includeFloors: "/images/include-floors.jpg",
-  includeIroning: "/images/include-ironing.png",
+  includeIroning: "/images/include-ironing.webp",
   deepClean: "/images/deep-clean.jpg",
   bin: "/images/bin.jpg",
 
@@ -26,10 +26,10 @@ export const IMG = {
   method2: "/images/method-2-proposal.jpg",
   method3: "/images/method-3-service.jpg",
   method4: "/images/method-4-followup.jpg",
-  proOffices: "/images/pro-offices.png",
-  proPractices: "/images/pro-practices.png",
+  proOffices: "/images/pro-offices.webp",
+  proPractices: "/images/pro-practices.webp",
   proShops: "/images/pro-shops.jpg",
-  proPropertyManagers: "/images/pro-property-managers.png",
+  proPropertyManagers: "/images/pro-property-managers.webp",
   proAirbnb: "/images/pro-airbnb.jpg",
 
   // Airbnb

@@ -5,7 +5,7 @@ Source of truth: `src/lib/siteImages.ts` (alts/focal/sizes) and `src/lib/images.
 ## Home
 | Slot | File | Alt (FR) | Alt (EN) |
 |---|---|---|---|
-| homeCard | `/images/home-card.png` | Intérieur de maison propre et lumineux | Clean, bright home interior |
+| homeCard | `/images/home-card.webp` | Intérieur de maison propre et lumineux | Clean, bright home interior |
 | proCard | `/images/pro-card.jpg` | Espace professionnel nettoyé | Cleaned professional space |
 | whyTeam | `/images/why-team.jpg` | Équipe de nettoyage professionnelle | Professional cleaning team |
 | how1 | `/images/how-1-request.jpg` | Demande de devis | Quote request |
@@ -17,29 +17,29 @@ Source of truth: `src/lib/siteImages.ts` (alts/focal/sizes) and `src/lib/images.
 | Slot | File | Alt (FR) | Alt (EN) |
 |---|---|---|---|
 | heroHome (top hero, unchanged) | `/images/hero-home.jpg` | Salon propre et lumineux | Clean, bright living room |
-| includeKitchen | `/images/include-kitchen.png` | Cuisine propre | Clean kitchen |
-| includeIroning | `/images/include-ironing.png` | Repassage du linge | Ironing clothes |
-| homeCard (service card) | `/images/home-card.png` | Intérieur de maison propre et lumineux | Clean, bright home interior |
+| includeKitchen | `/images/include-kitchen.webp` | Cuisine propre | Clean kitchen |
+| includeIroning | `/images/include-ironing.webp` | Repassage du linge | Ironing clothes |
+| homeCard (service card) | `/images/home-card.webp` | Intérieur de maison propre et lumineux | Clean, bright home interior |
 | deepClean | `/images/deep-clean.jpg` | Grand nettoyage en profondeur | Deep cleaning |
 | includeBathroom | `/images/include-bathroom.jpg` | Salle de bain propre | Clean bathroom |
-| includeBedroom | `/images/include-bedroom.png` | Chambre propre | Clean bedroom |
-| includeLiving | `/images/include-living.png` | Salon propre | Clean living room |
+| includeBedroom | `/images/include-bedroom.webp` | Chambre propre | Clean bedroom |
+| includeLiving | `/images/include-living.webp` | Salon propre | Clean living room |
 | includeFloors | `/images/include-floors.jpg` | Sols propres | Clean floors |
 | bin | `/images/bin.jpg` | Poubelle vidée et sac propre | Emptied bin with clean bag |
 
 ## Renia Pro
 | Slot | File | Alt (FR) | Alt (EN) |
 |---|---|---|---|
-| heroPro | `/images/hero-pro.png` | Nettoyage de locaux professionnels | Professional premises cleaning |
+| heroPro | `/images/hero-pro.webp` | Nettoyage de locaux professionnels | Professional premises cleaning |
 | proTailorMade | `/images/pro-tailor-made.jpg` | Solution de nettoyage sur mesure | Tailored cleaning solution |
 | method1 | `/images/method-1-assessment.jpg` | Évaluation des besoins sur place | On-site needs assessment |
 | method2 | `/images/method-2-proposal.jpg` | Proposition de prestation | Service proposal |
 | method3 | `/images/method-3-service.jpg` | Prestation de nettoyage | Cleaning service |
 | method4 | `/images/method-4-followup.jpg` | Suivi qualité | Quality follow-up |
-| proOffices | `/images/pro-offices.png` | Bureaux propres | Clean offices |
-| proPractices | `/images/pro-practices.png` | Cabinet professionnel propre | Clean professional practice |
+| proOffices | `/images/pro-offices.webp` | Bureaux propres | Clean offices |
+| proPractices | `/images/pro-practices.webp` | Cabinet professionnel propre | Clean professional practice |
 | proShops | `/images/pro-shops.jpg` | Commerce propre | Clean shop |
-| proPropertyManagers | `/images/pro-property-managers.png` | Parties communes propres | Clean common areas |
+| proPropertyManagers | `/images/pro-property-managers.webp` | Parties communes propres | Clean common areas |
 | proAirbnb | `/images/pro-airbnb.jpg` | Location courte durée prête à accueillir | Short-term rental ready for guests |
 
 ## Airbnb (section on Renia Pro)
@@ -57,7 +57,7 @@ Source of truth: `src/lib/siteImages.ts` (alts/focal/sizes) and `src/lib/images.
 | aboutMission | `/images/about-mission.jpg` | Mission de nettoyage Renia | Renia cleaning mission |
 | aboutVision | `/images/about-vision.jpg` | Vision de Renia Services | Renia Services vision |
 | aboutStory | `/images/about-story.jpg` | Histoire de Renia Services | Renia Services story |
-| photo strip: homeCard | `/images/home-card.png` | Service à domicile Renia | Renia home service |
+| photo strip: homeCard | `/images/home-card.webp` | Service à domicile Renia | Renia home service |
 | photo strip: proCard | `/images/pro-card.jpg` | Service professionnel Renia | Renia business service |
 | photo strip: airbnbHostSpotless | `/images/airbnb-host-spotless.jpg` | Service locations courte durée Renia | Renia short-term rental service |
 
@@ -76,7 +76,7 @@ Source of truth: `src/lib/siteImages.ts` (alts/focal/sizes) and `src/lib/images.
 ## Gallery
 | Slot | File | Alt (FR) | Alt (EN) |
 |---|---|---|---|
-| heroPro | `/images/hero-pro.png` | Nettoyage de locaux professionnels | Professional premises cleaning |
+| heroPro | `/images/hero-pro.webp` | Nettoyage de locaux professionnels | Professional premises cleaning |
 | grid | All photo files listed in `src/lib/media.ts` (every photo once) | Per-image (see `src/lib/imageAlts.ts`) | Per-image (see `src/lib/imageAlts.ts`) |
 
 ## Notes

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import { IMG } from "@/lib/images";
@@ -31,7 +31,7 @@ export default function ReniaProContent() {
   const isFr = language === "fr";
   const labels = {
     close: isFr ? "Fermer" : "Close",
-    previous: isFr ? "Image précédente" : "Previous image",
+    previous: isFr ? "Image prÃ©cÃ©dente" : "Previous image",
     next: isFr ? "Image suivante" : "Next image",
     counter: (current: number, total: number) => `${current} / ${total}`,
   };
@@ -42,9 +42,9 @@ export default function ReniaProContent() {
 
   return (
     <main>
-      {/* Hero – /public/images/hero-pro.png. */}
+      {/* Hero â€“ /public/images/hero-pro.webp. */}
       <PageHero
-        image="/images/hero-pro.png"
+        image="/images/hero-pro.webp"
         imageClassName="object-[35%_50%]"
         eyebrow={page.eyebrow}
         title={page.title}
@@ -84,7 +84,6 @@ export default function ReniaProContent() {
                       src={sector.image}
                       alt={getImageAlt(sector.image, language)}
                       fill
-                      unoptimized
                       sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 100vw"
                       className="object-cover"
                     />
@@ -171,7 +170,7 @@ export default function ReniaProContent() {
         <ol className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {page.methodSteps.map((step, index) => {
             const imgs=[IMG.method1,IMG.method2,IMG.method3,IMG.method4];
-            const altsFr=["Évaluation des besoins","Proposition de prestation","Prestation de nettoyage","Suivi qualité"];
+            const altsFr=["Ã‰valuation des besoins","Proposition de prestation","Prestation de nettoyage","Suivi qualitÃ©"];
             const altsEn=["Needs assessment","Service proposal","Cleaning service","Quality follow-up"];
             return (
             <li key={step.title} className="card-soft card-lift overflow-hidden">
@@ -197,7 +196,7 @@ export default function ReniaProContent() {
       <Section id="airbnb" tone="green" className="scroll-mt-28">
         <div className="relative overflow-hidden rounded-md bg-green-main p-8 text-white sm:p-12 lg:p-14">
           <div className="absolute inset-0">
-            <Image src={IMG.airbnbHero} alt={language === 'fr' ? 'Logement Airbnb prêt pour les voyageurs' : 'Airbnb property ready for guests'} fill sizes="100vw" className="object-cover opacity-25" />
+            <Image src={IMG.airbnbHero} alt={language === 'fr' ? 'Logement Airbnb prÃªt pour les voyageurs' : 'Airbnb property ready for guests'} fill sizes="100vw" className="object-cover opacity-25" />
           </div>
           <div className="relative z-10 grid gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-7">
@@ -230,7 +229,7 @@ export default function ReniaProContent() {
           <div className="relative z-10 mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {[
               { img: IMG.airbnbHostSpotless, fr: 'Un logement impeccable', en: 'A spotless property' },
-              { img: IMG.airbnbHostTimeslots, fr: 'Des créneaux adaptés', en: 'Suitable time slots' },
+              { img: IMG.airbnbHostTimeslots, fr: 'Des crÃ©neaux adaptÃ©s', en: 'Suitable time slots' },
               { img: IMG.airbnbHostTeam, fr: 'Un interlocuteur unique', en: 'A single contact' },
             ].map((card) => (
               <article key={card.en} className="overflow-hidden rounded-md bg-white/10">
@@ -267,3 +266,4 @@ export default function ReniaProContent() {
     </main>
   );
 }
+

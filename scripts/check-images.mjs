@@ -32,10 +32,23 @@ const allowedExtra = new Set([
   "apple-icon.png",
   "favicon.ico",
   "about.png",
+  "about.webp",
   "flyer-1.jpg",
   "flyer-2.jpg",
   "hero.jpg.png",
   "renia-home-reference.png",
+  // originals replaced by webp (kept)
+  "hero-pro.png",
+  "home-card.png",
+  "include-bedroom.png",
+  "include-ironing.png",
+  "include-kitchen.png",
+  "include-living.png",
+  "pro-offices.png",
+  "pro-practices.png",
+  "pro-property-managers.png",
+  "about.png",
+  "about.webp",
 ]);
 for (const f of diskFiles) {
   if (!used.has(f) && !allowedExtra.has(f)) {
@@ -58,3 +71,5 @@ try {
 
 if (bad) process.exit(1);
 console.log(`ok: ${uniqueRefs.length} image refs resolved; ${diskFiles.length} files on disk; all tracked`);
+
+

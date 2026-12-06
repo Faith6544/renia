@@ -15,11 +15,11 @@ export const IMAGE_ALTS: Record<string, BilingualAlt> = {
     en: "Bright, clean living space maintained by Renia Services",
     fr: "Espace de vie propre et lumineux entretenu par Renia Services",
   },
-  "/images/hero-pro.png": {
+  "/images/hero-pro.webp": {
     en: "Professional space being cleaned by a RENIA Services employee",
     fr: "Espace professionnel nettoyé par une employée RENIA Services",
   },
-  "/images/home-card.png": {
+  "/images/home-card.webp": {
     en: "RENIA Services employee with a client in a clean, bright home",
     fr: "Employée RENIA Services avec une cliente dans un intérieur propre et lumineux",
   },
@@ -27,7 +27,7 @@ export const IMAGE_ALTS: Record<string, BilingualAlt> = {
     en: "Clean professional premises maintained by Renia Services",
     fr: "Locaux professionnels propres entretenus par Renia Services",
   },
-  "/images/include-kitchen.png": {
+  "/images/include-kitchen.webp": {
     en: "RENIA Services employee cleaning a bright kitchen",
     fr: "Employée RENIA Services nettoyant une cuisine lumineuse",
   },
@@ -35,11 +35,11 @@ export const IMAGE_ALTS: Record<string, BilingualAlt> = {
     en: "Clean bathroom and toilet maintained by Renia Services",
     fr: "Salle de bain et WC propres entretenus par Renia Services",
   },
-  "/images/include-living.png": {
+  "/images/include-living.webp": {
     en: "RENIA Services employee caring for a bright living room",
     fr: "Employée RENIA Services prenant soin d'un salon lumineux",
   },
-  "/images/include-bedroom.png": {
+  "/images/include-bedroom.webp": {
     en: "RENIA Services employee preparing a neat bedroom",
     fr: "Employée RENIA Services préparant une chambre soignée",
   },
@@ -51,7 +51,7 @@ export const IMAGE_ALTS: Record<string, BilingualAlt> = {
     en: "Emptying the bin",
     fr: "Vidage de la poubelle",
   },
-  "/images/include-ironing.png": {
+  "/images/include-ironing.webp": {
     en: "RENIA employee folding laundry with a client",
     fr: "Employée RENIA pliant du linge avec une cliente",
   },
@@ -59,11 +59,11 @@ export const IMAGE_ALTS: Record<string, BilingualAlt> = {
     en: "Thorough deep cleaning carried out by Renia Services",
     fr: "Nettoyage approfondi réalisé par Renia Services",
   },
-  "/images/pro-offices.png": {
+  "/images/pro-offices.webp": {
     en: "RENIA Services employee cleaning a modern office",
     fr: "Employée RENIA Services nettoyant un bureau moderne",
   },
-  "/images/pro-practices.png": {
+  "/images/pro-practices.webp": {
     en: "RENIA Services employee cleaning a professional practice",
     fr: "Employée RENIA Services nettoyant un cabinet professionnel",
   },
@@ -71,7 +71,7 @@ export const IMAGE_ALTS: Record<string, BilingualAlt> = {
     en: "Clean shop premises maintained by Renia Services",
     fr: "Commerce propre entretenu par Renia Services",
   },
-  "/images/pro-property-managers.png": {
+  "/images/pro-property-managers.webp": {
     en: "RENIA Services employee maintaining a building common area for property managers",
     fr: "Employée RENIA Services entretenant les parties communes d'un immeuble pour un syndic",
   },
@@ -79,7 +79,7 @@ export const IMAGE_ALTS: Record<string, BilingualAlt> = {
     en: "Short-term rental property prepared by Renia Services",
     fr: "Logement de location courte durée préparé par Renia Services",
   },
-  "/images/about.png": {
+  "/images/about.webp": {
     en: "Home interior maintained by Renia Services",
     fr: "Intérieur de maison entretenu par Renia Services",
   },

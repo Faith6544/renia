@@ -13,9 +13,9 @@ export default function GalleryContent() {
 
   return (
     <main>
-      {/* Hero – /public/images/hero-pro.png (alternated with hero-home). */}
+      {/* Hero – /public/images/hero-pro.webp (alternated with hero-home). */}
       <PageHero
-        image="/images/hero-pro.png"
+        image="/images/hero-pro.webp"
         imageClassName="object-[35%_50%]"
         eyebrow={gallery.eyebrow}
         title={gallery.title}

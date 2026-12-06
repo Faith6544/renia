@@ -56,19 +56,19 @@ const en: ReniaHomeCopy = {
       {
         title: "Regular or one-off cleaning",
         body: "A clean and pleasant home, at the pace that suits you.",
-        image: "/images/include-kitchen.png",
+        image: "/images/include-kitchen.webp",
         icon: "cleaning",
       },
       {
         title: "Ironing",
         body: "Carefully finished linen, ready to wear.",
-        image: "/images/include-ironing.png",
+        image: "/images/include-ironing.webp",
         icon: "ironing",
       },
       {
         title: "Day-to-day assistance",
         body: "Kind support for older people (at home, shopping, small errands).",
-        image: "/images/home-card.png",
+        image: "/images/home-card.webp",
         icon: "support",
       },
       {
@@ -112,19 +112,19 @@ const fr: ReniaHomeCopy = {
       {
         title: "Ménage régulier ou ponctuel",
         body: "Un intérieur propre et agréable, selon votre rythme.",
-        image: "/images/include-kitchen.png",
+        image: "/images/include-kitchen.webp",
         icon: "cleaning",
       },
       {
         title: "Repassage",
         body: "Un linge soigné et prêt à l'emploi.",
-        image: "/images/include-ironing.png",
+        image: "/images/include-ironing.webp",
         icon: "ironing",
       },
       {
         title: "Assistance au quotidien",
         body: "Une aide bienveillante pour les personnes âgées (domicile, courses, petits services).",
-        image: "/images/home-card.png",
+        image: "/images/home-card.webp",
         icon: "support",
       },
       {

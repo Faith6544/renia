@@ -117,12 +117,11 @@ export default function HomePage() {
               className="group block cursor-pointer"
             >
               <div className="photo-frame aspect-[4/3]">
-                {/* /public/images/home-card.png */}
+                {/* /public/images/home-card.webp */}
                 <Image
                   src={IMG.homeCard}
                   alt={showcase.homeImageAlt}
                   fill
-                  unoptimized
                   sizes="(min-width: 1024px) 45vw, 100vw"
                   className="object-cover object-[center_25%] transition-transform duration-300 ease-out group-hover:scale-[1.03]"
                 />
@@ -168,7 +167,6 @@ export default function HomePage() {
                   src={IMG.proCard}
                   alt={`${showcase.proTitle} â€” ${showcase.proImageAlt}`}
                   fill
-                  unoptimized
                   sizes="(min-width: 1024px) 45vw, 100vw"
                   className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
                 />
@@ -367,3 +365,4 @@ export default function HomePage() {
     </main>
   );
 }
+

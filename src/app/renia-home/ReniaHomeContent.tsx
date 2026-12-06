@@ -237,7 +237,7 @@ export default function ReniaHomeContent() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   // Mirrored so the employee sits in the soft left fade and the sofa keeps the
   // right side of the composition, matching the client reference.
-  const heroImage = "/images/include-living.png";
+  const heroImage = "/images/include-living.webp";
   const extras: LightboxItem[] = [
     { src: home.deepImage, alt: getImageAlt(home.deepImage, language), title: home.deepTitle },
     { src: home.ironImage, alt: getImageAlt(home.ironImage, language), title: home.ironTitle },
@@ -263,7 +263,6 @@ export default function ReniaHomeContent() {
             alt={getImageAlt(heroImage, language)}
             fill
             preload
-            unoptimized
             sizes="100vw"
             className="brightness-110 -scale-x-100 object-cover object-[74%_58%] sm:object-[68%_62%] lg:object-[60%_80%]"
           />
@@ -328,7 +327,6 @@ export default function ReniaHomeContent() {
                   src={item.image}
                   alt={getImageAlt(item.image, language)}
                   fill
-                  unoptimized
                   sizes="(min-width: 1280px) 22vw, (min-width: 640px) 45vw, 100vw"
                   className="object-cover"
                 />
@@ -353,19 +351,20 @@ export default function ReniaHomeContent() {
         />
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {[
-            { src: "/images/include-kitchen.png", fr: "Cuisine", en: "Kitchen" },
-            { src: "/images/include-bathroom.jpg", fr: "Salle de bain et WC", en: "Bathroom and toilet" },
-            { src: "/images/include-bedroom.png", fr: "Chambres", en: "Bedrooms" },
-            { src: "/images/include-living.png", fr: "Salon", en: "Living room" },
-            { src: "/images/include-floors.jpg", fr: "Entrée et couloirs", en: "Entrance and corridors" },
-            { src: "/images/bin.jpg", fr: "Poubelles", en: "Bins" },
+            { src: "/images/include-kitchen.webp", fr: "Cuisine", en: "Kitchen", frDesc: "Plans de travail, évier et surfaces nettoyés.", enDesc: "Worktops, sink and surfaces cleaned." },
+            { src: "/images/include-bathroom.jpg", fr: "Salle de bain et WC", en: "Bathroom and toilet", frDesc: "Sanitaires désinfectés et surfaces brillantes.", enDesc: "Sanitary ware disinfected and surfaces left sparkling." },
+            { src: "/images/include-bedroom.webp", fr: "Chambres", en: "Bedrooms", frDesc: "Dépoussiérage, lits faits et espace rangé.", enDesc: "Dusting, beds made and space tidied." },
+            { src: "/images/include-living.webp", fr: "Salon", en: "Living room", frDesc: "Surfaces dépoussiérées et espace accueillant.", enDesc: "Surfaces dusted and a welcoming space." },
+            { src: "/images/include-floors.jpg", fr: "Entrée et couloirs", en: "Entrance and corridors", frDesc: "Sols aspirés et lavés pour un passage soigné.", enDesc: "Floors vacuumed and mopped for a neat welcome." },
+            { src: "/images/bin.jpg", fr: "Poubelles", en: "Bins", frDesc: "Poubelles vidées et sacs remplacés.", enDesc: "Bins emptied and bags replaced." },
           ].map((item) => (
-            <article key={item.en} className="card-soft card-lift overflow-hidden">
-              <div className="relative aspect-[4/3] bg-cream-50">
+            <article key={item.en} className="overflow-hidden rounded-md">
+              <div className="relative aspect-[4/3] bg-[#EAE7E1]">
                 <Image src={item.src} alt={language === "fr" ? item.fr : item.en} fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" className="object-cover" />
               </div>
-              <div className="p-5">
+              <div className="px-1 pt-4 pb-1">
                 <h3 className="type-card-title text-renia-ink">{language === "fr" ? item.fr : item.en}</h3>
+                <p className="mt-2 type-body text-muted">{language === "fr" ? item.frDesc : item.enDesc}</p>
               </div>
             </article>
           ))}
@@ -416,7 +415,6 @@ export default function ReniaHomeContent() {
                 src={home.deepImage}
                 alt={getImageAlt(home.deepImage, language)}
                 fill
-                unoptimized
                 sizes="(min-width: 1024px) 45vw, 100vw"
                 className="object-cover"
               />
@@ -440,7 +438,6 @@ export default function ReniaHomeContent() {
                 src={home.ironImage}
                 alt={getImageAlt(home.ironImage, language)}
                 fill
-                unoptimized
                 sizes="(min-width: 1024px) 45vw, 100vw"
                 className="object-cover"
               />
@@ -509,4 +506,7 @@ export default function ReniaHomeContent() {
     </main>
   );
 }
+
+
+
 
