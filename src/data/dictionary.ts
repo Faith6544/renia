@@ -5,7 +5,7 @@ export type Language = "en" | "fr";
 const en = {
   nav: {
     home: "Home",
-    about: "About",
+    about: "About Us",
     reniaHome: "RENIA HOME",
     reniaPro: "RENIA PRO",
     services: "Our services",
@@ -54,7 +54,7 @@ const en = {
     contactTitle: "Contact",
     home: "RENIA HOME",
     pro: "RENIA PRO",
-    about: "About",
+    about: "About Us",
     whyRenia: "Why Renia",
     contact: "Contact",
     quote: "Get a quote",

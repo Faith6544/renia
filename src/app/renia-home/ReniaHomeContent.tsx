@@ -237,13 +237,12 @@ export default function ReniaHomeContent() {
   return (
     <main>
       {/*
-        Full-bleed hero: one continuous living-room photograph. On desktop the
-        photo runs edge to edge behind the copy and dissolves into white on the
-        left; on smaller screens it becomes a softer band below the copy so the
-        text never sits on a busy part of the room.
+        Full-bleed hero: one continuous living-room photograph behind the copy.
+        A white-to-transparent wash keeps the left side readable while the sofa
+        stays visible on the right at every screen size (no separate image band).
       */}
       <section className="relative isolate overflow-hidden bg-white">
-        <div className="absolute inset-x-0 bottom-0 top-[54%] lg:inset-0">
+        <div className="absolute inset-0">
           <Image
             src={heroImage}
             alt={getImageAlt(heroImage, language)}
@@ -251,44 +250,43 @@ export default function ReniaHomeContent() {
             preload
             unoptimized
             sizes="100vw"
-            className="brightness-110 -scale-x-100 object-cover object-[60%_80%]"
+            className="brightness-110 -scale-x-100 object-cover object-[74%_58%] sm:object-[68%_62%] lg:object-[60%_80%]"
           />
         </div>
 
-        {/* Smooth white wash: vertical on mobile, left-to-right on desktop. */}
+        {/* Smooth white wash: fades the left side for text, keeps the right side clear. */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,#ffffff_0%,#ffffff_40%,rgba(255,255,255,0.97)_50%,rgba(255,255,255,0.9)_58%,rgba(255,255,255,0.56)_66%,rgba(255,255,255,0.16)_74%,rgba(255,255,255,0)_80%)] lg:bg-[linear-gradient(90deg,#ffffff_0%,#ffffff_14%,rgba(255,255,255,0.97)_22%,rgba(255,255,255,0.92)_30%,rgba(255,255,255,0.85)_36%,rgba(255,255,255,0.75)_42%,rgba(255,255,255,0.6)_48%,rgba(255,255,255,0.4)_54%,rgba(255,255,255,0.18)_60%,rgba(255,255,255,0.04)_65%,rgba(255,255,255,0)_69%)]"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(255,255,255,0.98)_0%,rgba(255,255,255,0.96)_28%,rgba(255,255,255,0.88)_42%,rgba(255,255,255,0.68)_54%,rgba(255,255,255,0.38)_66%,rgba(255,255,255,0.12)_78%,rgba(255,255,255,0)_88%)] sm:bg-[linear-gradient(90deg,#ffffff_0%,rgba(255,255,255,0.97)_20%,rgba(255,255,255,0.9)_34%,rgba(255,255,255,0.72)_46%,rgba(255,255,255,0.42)_58%,rgba(255,255,255,0.14)_68%,rgba(255,255,255,0)_76%)] lg:bg-[linear-gradient(90deg,#ffffff_0%,#ffffff_14%,rgba(255,255,255,0.97)_22%,rgba(255,255,255,0.92)_30%,rgba(255,255,255,0.85)_36%,rgba(255,255,255,0.75)_42%,rgba(255,255,255,0.6)_48%,rgba(255,255,255,0.4)_54%,rgba(255,255,255,0.18)_60%,rgba(255,255,255,0.04)_65%,rgba(255,255,255,0)_69%)]"
         />
-
-        {/* On phones the photo forms a band below the copy; feather its left edge too. */}
+        {/* Soft top/bottom blend so the photo feels integrated on smaller screens. */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,#ffffff_0%,rgba(255,255,255,0.6)_10%,rgba(255,255,255,0.2)_22%,rgba(255,255,255,0)_36%)] lg:hidden"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.72)_0%,rgba(255,255,255,0.28)_18%,rgba(255,255,255,0.08)_30%,rgba(255,255,255,0)_42%,rgba(255,255,255,0)_72%,rgba(255,255,255,0.18)_100%)] sm:bg-[linear-gradient(180deg,rgba(255,255,255,0.45)_0%,rgba(255,255,255,0.12)_16%,rgba(255,255,255,0)_30%,rgba(255,255,255,0)_78%,rgba(255,255,255,0.12)_100%)] lg:hidden"
         />
 
-        <Container className="relative z-10 flex min-h-[50rem] w-full items-start py-12 sm:py-14 lg:min-h-[37rem] lg:items-center lg:py-20">
-          <div className="max-w-[28rem]">
+        <Container className="relative z-10 flex min-h-[33rem] w-full items-start py-10 sm:min-h-[34rem] sm:items-center sm:py-14 lg:min-h-[37rem] lg:py-20">
+          <div className="max-w-[18rem] min-[420px]:max-w-[21rem] sm:max-w-[24rem] lg:max-w-[28rem]">
             <h1 className="text-balance type-page-title text-renia-green">
               {page.hero.titleLead}{" "}
               <span className="text-renia-gold">{page.hero.titleAccent}</span>
             </h1>
-            <p className="mt-5 type-lead text-renia-ink">
+            <p className="mt-4 type-lead text-renia-ink sm:mt-5">
               {page.hero.description}
             </p>
             <p className="mt-3 type-body text-muted">{page.hero.support}</p>
 
-            <div className="mt-7">
+            <div className="mt-6 sm:mt-7">
               <Link href="/contact#quote" className="btn btn-primary">
                 {page.hero.primary}
               </Link>
             </div>
 
-            <ul className="mt-7 flex flex-wrap gap-2">
+            <ul className="mt-6 flex flex-wrap gap-2 sm:mt-7">
               {page.hero.badges.map((badge) => (
                 <li
                   key={badge}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-renia-mint px-3 py-1.5 font-heading text-xs font-semibold text-renia-green"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-renia-mint/95 px-3 py-1.5 font-heading text-xs font-semibold text-renia-green shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
                 >
                   <CheckIcon className="h-3.5 w-3.5 text-renia-green-soft" />
                   {badge}

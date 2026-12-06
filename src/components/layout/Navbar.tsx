@@ -124,19 +124,11 @@ function NavbarContent({ pathname }: { pathname: string }) {
           aria-label="Navigation principale"
         >
           <NavLink href="/" label={links.home} pathname={pathname} onClick={() => setMenuOpen(false)} />
+          <NavLink href="/about" label={links.about} pathname={pathname} onClick={() => setMenuOpen(false)} />
           <NavLink href="/renia-home" label={links.reniaHome} pathname={pathname} onClick={() => setMenuOpen(false)} />
           <NavLink href="/renia-pro" label={links.reniaPro} pathname={pathname} onClick={() => setMenuOpen(false)} />
-          <NavLink href="/renia-home#services" label={links.services} pathname={pathname} onClick={() => setMenuOpen(false)} />
           <NavLink href="/contact" label={links.contact} pathname={pathname} onClick={() => setMenuOpen(false)} />
-          <QuoteButton
-            label={links.quote}
-            className="lg:hidden"
-            onClick={() => setMenuOpen(false)}
-          />
-        </nav>
-
-        <div className="header-actions">
-          <div className="language-switch" role="group" aria-label="Langue">
+          <div className="language-switch self-start lg:ml-2 lg:self-auto" role="group" aria-label="Langue">
             <button
               type="button"
               className={current === "fr" ? "active" : ""}
@@ -155,6 +147,14 @@ function NavbarContent({ pathname }: { pathname: string }) {
               EN
             </button>
           </div>
+          <QuoteButton
+            label={links.quote}
+            className="lg:hidden"
+            onClick={() => setMenuOpen(false)}
+          />
+        </nav>
+
+        <div className="header-actions">
           <QuoteButton label={links.quote} className="hidden lg:inline-flex" />
           <button
             type="button"
