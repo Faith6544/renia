@@ -79,16 +79,16 @@ export default function HomePage() {
                 <p className="mt-3 max-w-md type-lead text-muted">
                   {description}
                 </p>
-                <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+                <div className="mt-8 flex flex-row items-stretch gap-3">
                   <Link
                     href={item.href}
-                    className="text-base font-semibold text-green-700 underline decoration-1 underline-offset-4 transition-colors hover:text-green-900"
+                    className="inline-flex min-h-[48px] min-w-0 flex-1 items-center justify-center rounded-md border-[1.5px] border-green-900 bg-transparent px-3 py-2 text-center text-[0.875rem] font-semibold leading-tight text-green-900 transition-colors hover:bg-green-50 sm:text-base"
                   >
                     {item.discover}
                   </Link>
                   <Link
                     href={item.quoteHref}
-                    className="inline-flex min-h-11 items-center justify-center rounded-md bg-green-900 px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-green-700"
+                    className="inline-flex min-h-[48px] min-w-0 flex-1 items-center justify-center rounded-md bg-green-900 px-3 py-2 text-center text-[0.875rem] font-semibold leading-tight text-white transition-colors hover:bg-green-700 sm:text-base"
                   >
                     {t.QuoteCard}
                   </Link>

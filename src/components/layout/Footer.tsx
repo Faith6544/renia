@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import Container from "@/components/ui/Container";
 
 import Image from "next/image";
@@ -15,37 +15,26 @@ const getServerYear = () => 2026;
 
 export default function Footer() {
   const { t, language } = useLanguage();
-  const year = useSyncExternalStore(
-    subscribeToNothing,
-    getClientYear,
-    getServerYear,
-  );
+  const year = useSyncExternalStore(subscribeToNothing, getClientYear, getServerYear);
 
   return (
     <footer className="site-footer">
       <Container className="footer-grid">
         <div className="footer-brand">
           <div className="flex items-center gap-3 lg:block">
-            <Link href="/" className="footer-logo" aria-label="Renia Services — Accueil">
-              {/* Footer-only recolour: navbar keeps /images/logo.png. */}
+            <Link href="/" className="footer-logo" aria-label="Renia Services - Accueil">
               <Image
                 src="/images/logo-footer.png"
                 alt={getImageAlt("/images/logo-footer.png", language)}
                 height={280}
-                width={280}
-                quality={100}
-                className="h-12 w-auto object-contain lg:h-14"
+                width={980}
+                unoptimized
+                className="h-10 w-auto sm:h-11 lg:h-12"
               />
             </Link>
-            <p className="footer-tagline">{t.footer.tagline}</p>
-          </div>
-          <div className="footer-contact">
-            <a href={`tel:${CONTACT_PHONE}`}>{CONTACT_PHONE_DISPLAY}</a>
-            <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-          </div>
-          <div className="footer-area">
-            <span>{t.footer.areaLabel}</span>
-            <strong>{t.footer.area}</strong>
+            <p className="text-sm uppercase tracking-[0.18em] text-white/90 sm:text-sm lg:mt-2">
+              {t.footer.tagline}
+            </p>
           </div>
         </div>
 
@@ -69,6 +58,16 @@ export default function Footer() {
           <h3>{t.footer.contactTitle}</h3>
           <p>{t.footer.hours}</p>
           <p>{t.footer.area}</p>
+          <p>
+            <a href={`tel:${CONTACT_PHONE}`} className="transition-colors hover:text-white">
+              {CONTACT_PHONE_DISPLAY}
+            </a>
+          </p>
+          <p>
+            <a href={`mailto:${CONTACT_EMAIL}`} className="break-all transition-colors hover:text-white">
+              {CONTACT_EMAIL}
+            </a>
+          </p>
           <Link className="btn btn-primary btn-sm" href="/contact#quote">
             {t.footer.quote}
           </Link>
@@ -77,7 +76,7 @@ export default function Footer() {
 
       <Container className="footer-bottom">
         <p>
-          © {year} Renia Services. {t.footer.rights}
+          Â© {year} Renia Services. {t.footer.rights}
         </p>
         <nav aria-label={t.footer.legalTitle} className="footer-legal">
           <Link href="/mentions-legales">{t.footer.legalNotice}</Link>
@@ -89,3 +88,4 @@ export default function Footer() {
     </footer>
   );
 }
+

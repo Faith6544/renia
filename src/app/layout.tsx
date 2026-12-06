@@ -6,7 +6,8 @@ import Navbar from "@/components/layout/Navbar";
 import { LanguageProvider } from "@/context/LanguageContext";
 import {
   DEFAULT_LANGUAGE,
-  LANGUAGE_STORAGE_KEY,
+  LANGUAGE_SESSION_KEY,
+  OLD_LANGUAGE_KEYS,
 } from "@/lib/language";
 
 import "./globals.css";
@@ -19,24 +20,22 @@ const figtree = Figtree({
   weight: ["400", "500", "600", "700"],
 });
 
-// Runs in <head> before the first paint. Only the explicit saved choice under
-// the current key is accepted; old keys and the browser language are ignored.
-const languageBootstrapScript = `(function(){try{var s=window.localStorage.getItem(${JSON.stringify(
-  LANGUAGE_STORAGE_KEY,
-)});var l=s==="fr"||s==="en"?s:${JSON.stringify(
+// Runs before first paint: clear old saved language keys, then apply only the
+// current session choice (FR/EN). No localStorage, no browser language.
+const languageBootstrapScript = `(function(){try{var old=${JSON.stringify(
+  OLD_LANGUAGE_KEYS,
+)};for(var i=0;i<old.length;i++){try{window.localStorage.removeItem(old[i]);}catch(e){}}var s=null;try{s=window.sessionStorage.getItem(${JSON.stringify(
+  LANGUAGE_SESSION_KEY,
+)});}catch(e){}var l=(s==="fr"||s==="en")?s:${JSON.stringify(
   DEFAULT_LANGUAGE,
-)};document.documentElement.lang=l;document.documentElement.setAttribute("data-language",l);if(l==="en"){document.documentElement.setAttribute("data-language-pending","en");window.setTimeout(function(){document.documentElement.removeAttribute("data-language-pending")},5000)}}catch(e){document.documentElement.lang=${JSON.stringify(
-  DEFAULT_LANGUAGE,
-)};document.documentElement.setAttribute("data-language",${JSON.stringify(
-  DEFAULT_LANGUAGE,
-)})}})();`;
+)};document.documentElement.lang=l;document.documentElement.setAttribute("data-lang",l);}catch(e){document.documentElement.lang="fr";document.documentElement.setAttribute("data-lang","fr");}})();`;
 
 export const metadata: Metadata = {
-  title: "Renia Services — Nettoyage résidentiel et professionnel",
+  title: "Renia Services - Nettoyage résidentiel et professionnel",
   description:
     "Renia Home et Renia Pro : nettoyage résidentiel, remises en état Airbnb et entretien de locaux professionnels. Devis gratuit.",
   openGraph: {
-    title: "Renia Services — Nettoyage résidentiel et professionnel",
+    title: "Renia Services - Nettoyage résidentiel et professionnel",
     description:
       "Des prestations de nettoyage professionnelles, adaptées à vos besoins, pour les particuliers comme pour les professionnels.",
     type: "website",
@@ -49,7 +48,7 @@ export default function RootLayout({
   return (
     <html
       lang="fr"
-      data-language="fr"
+      data-lang="fr"
       suppressHydrationWarning
       className={figtree.variable}
     >
