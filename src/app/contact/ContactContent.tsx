@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
+import { IMG } from "@/lib/images";
+
 import HomeForm from "@/components/forms/HomeForm";
 import ProForm from "@/components/forms/ProForm";
 import PageHero from "@/components/ui/PageHero";
@@ -49,7 +51,7 @@ function ContactQr({ label }: { label: string }) {
 }
 
 export default function ContactContent() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const page = t.contact;
   const card = t.contactCard;
   const whatsappHref = buildWhatsAppUrl(page.whatsappPrefill);
@@ -80,10 +82,10 @@ export default function ContactContent() {
 
   return (
     <main className="relative">
-      {/* Hero — /public/images/hero-pro.png (alternated with hero-home). */}
+      {/* Hero - contact image (friendly contact scene). */}
       <PageHero
-        image="/images/hero-pro.png"
-        imageClassName="object-[35%_50%]"
+        image={IMG.contactHero}
+        imageClassName="object-[50%_45%]"
         eyebrow={page.eyebrow}
         title={page.title}
         intro={page.intro}
@@ -96,7 +98,17 @@ export default function ContactContent() {
 
         <div className="mt-12 grid gap-6 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-5">
-            <div className="h-full rounded-lg bg-white p-7 sm:p-9">
+            <div className="h-full overflow-hidden rounded-lg bg-white">
+              <div className="relative aspect-[4/3] bg-cream-50">
+                <Image
+                  src={IMG.contactWhatsapp}
+                  alt={language === "fr" ? "Contacter Renia Services sur WhatsApp" : "Contact Renia Services on WhatsApp"}
+                  fill
+                  sizes="(min-width: 1024px) 35vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
+              <div className="p-7 sm:p-9">
               <p className="font-heading text-[1.125rem] font-semibold text-ink">
                 {page.whatsappTitle}
               </p>
@@ -112,6 +124,7 @@ export default function ContactContent() {
                 <WhatsAppIcon />
                 {page.whatsappButton}
               </a>
+              </div>
             </div>
           </div>
 

@@ -1,19 +1,29 @@
-import fs from "node:fs";
+﻿import fs from "node:fs";
 import path from "node:path";
+import { execSync } from "node:child_process";
 
 const root = process.cwd();
 const imagesDir = path.join(root, "public", "images");
-const mapPath = path.join(root, "src", "lib", "siteImages.ts");
+const imagesTs = fs.readFileSync(path.join(root, "src", "lib", "images.ts"), "utf8");
 
-const mapSrc = fs.readFileSync(mapPath, "utf8");
-const refs = [...mapSrc.matchAll(/file:\s*"([^"]+)"/g)].map((m) => m[1]);
-const mapFiles = new Set(refs.map((r) => r.replace(/^\/images\//, "")));
+// extract literal paths like "/images/foo.png"
+const refs = [...imagesTs.matchAll(/"\/images\/([^"]+)"/g)].map((m) => m[1]);
+const uniqueRefs = [...new Set(refs)];
+
+let bad = false;
+for (const name of uniqueRefs) {
+  const p = path.join(imagesDir, name);
+  if (!fs.existsSync(p)) {
+    console.error("MISSING image file referenced by src/lib/images.ts:", `/images/${name}`);
+    bad = true;
+  }
+}
 
 const diskFiles = fs.readdirSync(imagesDir).filter((f) => fs.statSync(path.join(imagesDir, f)).isFile());
 const diskSet = new Set(diskFiles);
-
-// Files allowed on disk but not in siteImages map (brand/assets).
-const allowed = new Set([
+const used = new Set(uniqueRefs);
+// files allowed on disk but not necessarily referenced by a slot
+const allowedExtra = new Set([
   "logo.png",
   "logo-footer.png",
   "qrcode.png",
@@ -21,26 +31,30 @@ const allowed = new Set([
   "icon.png",
   "apple-icon.png",
   "favicon.ico",
-  "about.png", // legacy/extra
+  "about.png",
   "flyer-1.jpg",
   "flyer-2.jpg",
   "hero.jpg.png",
   "renia-home-reference.png",
 ]);
-
-let bad = false;
-for (const f of mapFiles) {
-  if (!diskSet.has(f)) {
-    console.error("MISSING in public/images:", f);
+for (const f of diskFiles) {
+  if (!used.has(f) && !allowedExtra.has(f)) {
+    console.error("UNUSED image in public/images (not referenced by lib/images.ts or allowlist):", f);
     bad = true;
   }
 }
-for (const f of diskFiles) {
-  if (!mapFiles.has(f) && !allowed.has(f)) {
-    console.error("UNUSED in public/images (not in map/allowlist):", f);
+
+// check tracked
+try {
+  const out = execSync("git ls-files --others --exclude-standard -- public/images", { cwd: root, encoding: "utf8" }).trim();
+  if (out) {
+    console.error("UNTRACKED image files (run: git add public/images && git commit -m \"add images\" && git push):");
+    console.error(out);
     bad = true;
   }
+} catch {
+  // ignore git errors
 }
 
 if (bad) process.exit(1);
-console.log(`ok: ${mapFiles.size} mapped images present; ${diskFiles.length} files on disk`);
+console.log(`ok: ${uniqueRefs.length} image refs resolved; ${diskFiles.length} files on disk; all tracked`);

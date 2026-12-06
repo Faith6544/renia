@@ -1,4 +1,4 @@
-export type MediaKind = "image" | "video";
+﻿export type MediaKind = "image" | "video";
 
 export type MediaItem = {
   name: string;
@@ -29,55 +29,45 @@ export function getMediaKind(
 }
 
 /**
- * Gallery photos all come from /public/images/. Replace these files to swap
- * the gallery without touching code:
- * deep-clean.jpg, home-card.png, pro-card.jpg, flyer-1.jpg,
- * flyer-2.jpg.
+ * Gallery photos come from /public/images/. Every real photo is listed once
+ * (logos and QR code excluded).
  */
 export const FALLBACK_MEDIA: MediaItem[] = [
-  {
-    name: "deep-clean",
-    path: "/images/deep-clean.jpg",
-    url: "/images/deep-clean.jpg",
-    kind: "image",
-    createdAt: null,
-    size: null,
-    mimeType: "image/jpeg",
-  },
-  {
-    name: "home-card",
-    path: "/images/home-card.png",
-    url: "/images/home-card.png",
-    kind: "image",
-    createdAt: null,
-    size: null,
-    mimeType: "image/png",
-  },
-  {
-    name: "pro-card",
-    path: "/images/pro-card.jpg",
-    url: "/images/pro-card.jpg",
-    kind: "image",
-    createdAt: null,
-    size: null,
-    mimeType: "image/jpeg",
-  },
-  {
-    name: "flyer-1",
-    path: "/images/flyer-1.jpg",
-    url: "/images/flyer-1.jpg",
-    kind: "image",
-    createdAt: null,
-    size: null,
-    mimeType: "image/jpeg",
-  },
-  {
-    name: "flyer-2",
-    path: "/images/flyer-2.jpg",
-    url: "/images/flyer-2.jpg",
-    kind: "image",
-    createdAt: null,
-    size: null,
-    mimeType: "image/jpeg",
-  },
+  { name: "hero-home", path: "/images/hero-home.jpg", url: "/images/hero-home.jpg", kind: "image", createdAt: null, size: null, mimeType: "image/jpeg" },
+  { name: "hero-pro", path: "/images/hero-pro.png", url: "/images/hero-pro.png", kind: "image", createdAt: null, size: null, mimeType: "image/png" },
+  { name: "home-card", path: "/images/home-card.png", url: "/images/home-card.png", kind: "image", createdAt: null, size: null, mimeType: "image/png" },
+  { name: "pro-card", path: "/images/pro-card.jpg", url: "/images/pro-card.jpg", kind: "image", createdAt: null, size: null, mimeType: "image/jpeg" },
+  { name: "include-kitchen", path: "/images/include-kitchen.png", url: "/images/include-kitchen.png", kind: "image", createdAt: null, size: null, mimeType: "image/png" },
+  { name: "include-bathroom", path: "/images/include-bathroom.jpg", url: "/images/include-bathroom.jpg", kind: "image", createdAt: null, size: null, mimeType: "image/jpeg" },
+  { name: "include-living", path: "/images/include-living.png", url: "/images/include-living.png", kind: "image", createdAt: null, size: null, mimeType: "image/png" },
+  { name: "include-bedroom", path: "/images/include-bedroom.png", url: "/images/include-bedroom.png", kind: "image", createdAt: null, size: null, mimeType: "image/png" },
+  { name: "include-floors", path: "/images/include-floors.jpg", url: "/images/include-floors.jpg", kind: "image", createdAt: null, size: null, mimeType: "image/jpeg" },
+  { name: "include-ironing", path: "/images/include-ironing.png", url: "/images/include-ironing.png", kind: "image", createdAt: null, size: null, mimeType: "image/png" },
+  { name: "deep-clean", path: "/images/deep-clean.jpg", url: "/images/deep-clean.jpg", kind: "image", createdAt: null, size: null, mimeType: "image/jpeg" },
+  { name: "bin", path: "/images/bin.jpg", url: "/images/bin.jpg", kind: "image", createdAt: null, size: null, mimeType: "image/jpeg" },
+  { name: "pro-offices", path: "/images/pro-offices.png", url: "/images/pro-offices.png", kind: "image", createdAt: null, size: null, mimeType: "image/png" },
+  { name: "pro-practices", path: "/images/pro-practices.png", url: "/images/pro-practices.png", kind: "image", createdAt: null, size: null, mimeType: "image/png" },
+  { name: "pro-shops", path: "/images/pro-shops.jpg", url: "/images/pro-shops.jpg", kind: "image", createdAt: null, size: null, mimeType: "image/jpeg" },
+  { name: "pro-property-managers", path: "/images/pro-property-managers.png", url: "/images/pro-property-managers.png", kind: "image", createdAt: null, size: null, mimeType: "image/png" },
+  { name: "pro-airbnb", path: "/images/pro-airbnb.jpg", url: "/images/pro-airbnb.jpg", kind: "image", createdAt: null, size: null, mimeType: "image/jpeg" },
+  { name: "pro-tailor-made", path: "/images/pro-tailor-made.jpg", url: "/images/pro-tailor-made.jpg", kind: "image", createdAt: null, size: null, mimeType: "image/jpeg" },
+  { name: "method-1-assessment", path: "/images/method-1-assessment.jpg", url: "/images/method-1-assessment.jpg", kind: "image", createdAt: null, size: null, mimeType: "image/jpeg" },
+  { name: "method-2-proposal", path: "/images/method-2-proposal.jpg", url: "/images/method-2-proposal.jpg", kind: "image", createdAt: null, size: null, mimeType: "image/jpeg" },
+  { name: "method-3-service", path: "/images/method-3-service.jpg", url: "/images/method-3-service.jpg", kind: "image", createdAt: null, size: null, mimeType: "image/jpeg" },
+  { name: "method-4-followup", path: "/images/method-4-followup.jpg", url: "/images/method-4-followup.jpg", kind: "image", createdAt: null, size: null, mimeType: "image/jpeg" },
+  { name: "airbnb-hero", path: "/images/airbnb-hero.jpg", url: "/images/airbnb-hero.jpg", kind: "image", createdAt: null, size: null, mimeType: "image/jpeg" },
+  { name: "airbnb-host-spotless", path: "/images/airbnb-host-spotless.jpg", url: "/images/airbnb-host-spotless.jpg", kind: "image", createdAt: null, size: null, mimeType: "image/jpeg" },
+  { name: "airbnb-host-timeslots", path: "/images/airbnb-host-timeslots.jpg", url: "/images/airbnb-host-timeslots.jpg", kind: "image", createdAt: null, size: null, mimeType: "image/jpeg" },
+  { name: "airbnb-host-team", path: "/images/airbnb-host-team.jpg", url: "/images/airbnb-host-team.jpg", kind: "image", createdAt: null, size: null, mimeType: "image/jpeg" },
+  { name: "why-team", path: "/images/why-team.jpg", url: "/images/why-team.jpg", kind: "image", createdAt: null, size: null, mimeType: "image/jpeg" },
+  { name: "how-1-request", path: "/images/how-1-request.jpg", url: "/images/how-1-request.jpg", kind: "image", createdAt: null, size: null, mimeType: "image/jpeg" },
+  { name: "how-2-proposal", path: "/images/how-2-proposal.jpg", url: "/images/how-2-proposal.jpg", kind: "image", createdAt: null, size: null, mimeType: "image/jpeg" },
+  { name: "how-3-confirm", path: "/images/how-3-confirm.jpg", url: "/images/how-3-confirm.jpg", kind: "image", createdAt: null, size: null, mimeType: "image/jpeg" },
+  { name: "how-4-enjoy", path: "/images/how-4-enjoy.jpg", url: "/images/how-4-enjoy.jpg", kind: "image", createdAt: null, size: null, mimeType: "image/jpeg" },
+  { name: "about-hero", path: "/images/about-hero.jpg", url: "/images/about-hero.jpg", kind: "image", createdAt: null, size: null, mimeType: "image/jpeg" },
+  { name: "about-mission", path: "/images/about-mission.jpg", url: "/images/about-mission.jpg", kind: "image", createdAt: null, size: null, mimeType: "image/jpeg" },
+  { name: "about-vision", path: "/images/about-vision.jpg", url: "/images/about-vision.jpg", kind: "image", createdAt: null, size: null, mimeType: "image/jpeg" },
+  { name: "about-story", path: "/images/about-story.jpg", url: "/images/about-story.jpg", kind: "image", createdAt: null, size: null, mimeType: "image/jpeg" },
+  { name: "contact-hero", path: "/images/contact-hero.jpg", url: "/images/contact-hero.jpg", kind: "image", createdAt: null, size: null, mimeType: "image/jpeg" },
+  { name: "contact-whatsapp", path: "/images/contact-whatsapp.jpg", url: "/images/contact-whatsapp.jpg", kind: "image", createdAt: null, size: null, mimeType: "image/jpeg" },
 ];

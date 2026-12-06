@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "check:images": "node scripts/check-images.mjs"
+    "check:images": "node scripts/check-images.mjs",
+    "predev": "node scripts/build-image-manifest.mjs",
+    "prebuild": "node scripts/build-image-manifest.mjs"
   },
   "dependencies": {
     "next": "16.4.6",

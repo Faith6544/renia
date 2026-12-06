@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -244,7 +244,7 @@ export default function ReniaHomeContent() {
   ];
   const lightboxLabels = {
     close: language === "fr" ? "Fermer" : "Close",
-    previous: language === "fr" ? "Image précédente" : "Previous image",
+    previous: language === "fr" ? "Image prÃ©cÃ©dente" : "Previous image",
     next: language === "fr" ? "Image suivante" : "Next image",
     counter: (current: number, total: number) => `${current} / ${total}`,
   };
@@ -339,6 +339,33 @@ export default function ReniaHomeContent() {
                 </span>
                 <h3 className="type-card-title text-renia-ink">{item.title}</h3>
                 <p className="mt-2.5 type-body text-muted">{item.body}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </Section>
+
+      {/* What our home cleaning includes */}
+      <Section tone="cream">
+        <SectionHeading
+          eyebrow={language === "fr" ? "Nos prestations" : "Our services"}
+          title={language === "fr" ? "Ce que comprend notre ménage à domicile" : "What our home cleaning includes"}
+        />
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            { src: "/images/include-kitchen.png", fr: "Cuisine", en: "Kitchen" },
+            { src: "/images/include-bathroom.jpg", fr: "Salle de bain et WC", en: "Bathroom and toilet" },
+            { src: "/images/include-bedroom.png", fr: "Chambres", en: "Bedrooms" },
+            { src: "/images/include-living.png", fr: "Salon", en: "Living room" },
+            { src: "/images/include-floors.jpg", fr: "Entrée et couloirs", en: "Entrance and corridors" },
+            { src: "/images/bin.jpg", fr: "Poubelles", en: "Bins" },
+          ].map((item) => (
+            <article key={item.en} className="card-soft card-lift overflow-hidden">
+              <div className="relative aspect-[4/3] bg-cream-50">
+                <Image src={item.src} alt={language === "fr" ? item.fr : item.en} fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" className="object-cover" />
+              </div>
+              <div className="p-5">
+                <h3 className="type-card-title text-renia-ink">{language === "fr" ? item.fr : item.en}</h3>
               </div>
             </article>
           ))}
@@ -482,3 +509,4 @@ export default function ReniaHomeContent() {
     </main>
   );
 }
+

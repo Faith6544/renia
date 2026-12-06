@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -8,18 +8,19 @@ import PageHero from "@/components/ui/PageHero";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { useLanguage } from "@/context/LanguageContext";
-import { getImageAlt } from "@/lib/imageAlts";
+import { IMG } from "@/lib/images";
 
 export default function AboutContent() {
   const { t, language } = useLanguage();
   const about = t.about;
+  const isFr = language === "fr";
 
   return (
     <main>
-      {/* Hero — /public/images/hero-home.jpg. */}
+      {/* Hero */}
       <PageHero
-        image="/images/hero-home.jpg"
-        imageClassName="object-[45%_45%]"
+        image={IMG.aboutHero}
+        imageClassName="object-[50%_40%]"
         eyebrow={about.eyebrow}
         title={about.title}
         intro={about.intro}
@@ -32,22 +33,35 @@ export default function AboutContent() {
 
       {/* Mission */}
       <Section tone="cream">
-        <div className="text-center">
-          <p className="eyebrow">{about.missionEyebrow}</p>
-          <div className="mx-auto mt-4 h-px w-16 bg-gold" aria-hidden="true" />
-          <p className="mt-8 text-balance font-heading text-[length:var(--text-h2)] font-bold leading-[1.2] tracking-[-0.01em] text-ink">
-            {about.mission}
-          </p>
-          <p className="mt-6 type-body text-muted">
-            {about.intro}
-          </p>
+        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-5">
+            <div className="photo-frame relative aspect-[3/2] overflow-hidden rounded-md bg-cream-50">
+              <Image
+                src={IMG.aboutMission}
+                alt={isFr ? "Mission de nettoyage soigné Renia Services" : "Renia Services' careful cleaning mission"}
+                fill
+                sizes="(min-width: 1024px) 40vw, 100vw"
+                className="object-cover object-[50%_50%]"
+              />
+            </div>
+          </div>
+          <div className="lg:col-span-7 text-center lg:text-left">
+            <p className="eyebrow">{about.missionEyebrow}</p>
+            <div className="mx-auto mt-4 h-px w-16 bg-gold lg:mx-0" aria-hidden="true" />
+            <p className="mt-8 text-balance font-heading text-[length:var(--text-h2)] font-bold leading-[1.2] tracking-[-0.01em] text-ink">
+              {about.mission}
+            </p>
+            <p className="mt-6 type-body text-muted">
+              {about.intro}
+            </p>
+          </div>
         </div>
       </Section>
 
-      {/* Vision — dark green background with bold, full-opacity white text. */}
+      {/* Vision */}
       <Section tone="cream" spacing="compact">
         <div className="relative overflow-hidden rounded-lg bg-green-main p-8 text-white sm:p-12 lg:p-16">
-          <div className="relative grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-16">
+          <div className="relative grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-5">
               <p className="font-heading text-xs font-bold uppercase tracking-[0.3em] text-gold sm:text-sm">
                 {about.visionEyebrow}
@@ -55,10 +69,21 @@ export default function AboutContent() {
               <h2 className="mt-5 max-w-md text-balance font-heading text-[length:var(--text-h2)] font-bold leading-[1.2] tracking-[-0.01em] text-white">
                 {about.visionTitle}
               </h2>
+              <p className="mt-6 max-w-3xl text-base font-bold leading-relaxed text-white sm:text-lg">
+                {about.visionBody}
+              </p>
             </div>
-            <p className="max-w-3xl text-base font-bold leading-relaxed text-white sm:text-lg lg:col-span-7">
-              {about.visionBody}
-            </p>
+            <div className="lg:col-span-7">
+              <div className="relative aspect-[3/2] overflow-hidden rounded-md bg-green-dark/20">
+                <Image
+                  src={IMG.aboutVision}
+                  alt={isFr ? "Vision de Renia Services : un intérieur serein" : "Renia Services' vision: a serene interior"}
+                  fill
+                  sizes="(min-width: 1024px) 55vw, 100vw"
+                  className="object-cover object-[50%_50%]"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </Section>
@@ -101,14 +126,12 @@ export default function AboutContent() {
             </h2>
 
             <div className="relative mt-10 aspect-[4/3] overflow-hidden rounded-lg bg-green-light">
-              {/* No new image was supplied for the story photo yet. */}
               <Image
-                src="/images/about.png"
-                alt={getImageAlt("/images/about.png", language)}
+                src={IMG.aboutStory}
+                alt={isFr ? "L'histoire de Renia Services" : "The story of Renia Services"}
                 fill
-                unoptimized
                 sizes="(min-width: 1024px) 40vw, 100vw"
-                className="object-cover"
+                className="object-cover object-[50%_45%]"
               />
             </div>
           </div>
@@ -125,10 +148,30 @@ export default function AboutContent() {
               </div>
 
               <Link href="/contact#quote" className="pill-link mt-12 self-start">
-                {about.cta} →
+                {about.cta} →'
               </Link>
             </div>
           </div>
+        </div>
+      </Section>
+
+      {/* Photo strip */}
+      <Section tone="white" spacing="compact">
+        <div className="grid gap-6 sm:grid-cols-3">
+          {[
+            { src: IMG.homeCard, label: isFr ? "Maison" : "Home", alt: isFr ? "Service à domicile Renia" : "Renia home service" },
+            { src: IMG.proCard, label: isFr ? "Entreprise" : "Business", alt: isFr ? "Service professionnel Renia" : "Renia business service" },
+            { src: IMG.airbnbHostSpotless, label: isFr ? "Locations" : "Rentals", alt: isFr ? "Service locations courte durée Renia" : "Renia short-term rental service" },
+          ].map((item) => (
+            <figure key={item.label} className="overflow-hidden rounded-md bg-cream-50">
+              <div className="relative aspect-[4/3]">
+                <Image src={item.src} alt={item.alt} fill sizes="(min-width: 640px) 33vw, 100vw" className="object-cover" />
+              </div>
+              <figcaption className="px-4 py-3 text-center font-heading text-sm font-semibold uppercase tracking-[0.18em] text-green-main">
+                {item.label}
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </Section>
 

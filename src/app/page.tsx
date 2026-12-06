@@ -1,7 +1,9 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import Link from "next/link";
+
+import { IMG } from "@/lib/images";
 
 import Accordion from "@/components/ui/Accordion";
 import Section from "@/components/ui/Section";
@@ -12,13 +14,13 @@ import { useLanguage } from "@/context/LanguageContext";
 import { CONTACT_EMAIL, GOOGLE_REVIEWS_URL } from "@/lib/site";
 
 export default function HomePage() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const showcase = t.showcase;
   const faqPreview = t.faqPage.items.slice(0, 3);
 
   return (
     <main>
-      {/* Hero — original file restored from Git, unchanged. */}
+      {/* Hero â€” original file restored from Git, unchanged. */}
       <PageHero
         image="/images/hero.jpg.png"
         imageClassName="object-[35%_45%]"
@@ -111,13 +113,13 @@ export default function HomePage() {
           <article className="card-soft card-lift overflow-hidden">
             <Link
               href="/renia-home"
-              aria-label={`${showcase.homeCta} — ${showcase.homeTitle}`}
+              aria-label={`${showcase.homeCta} â€” ${showcase.homeTitle}`}
               className="group block cursor-pointer"
             >
               <div className="photo-frame aspect-[4/3]">
                 {/* /public/images/home-card.png */}
                 <Image
-                  src="/images/home-card.png"
+                  src={IMG.homeCard}
                   alt={showcase.homeImageAlt}
                   fill
                   unoptimized
@@ -157,14 +159,14 @@ export default function HomePage() {
           <article className="card-soft card-lift overflow-hidden">
             <Link
               href="/renia-pro"
-              aria-label={`${showcase.proCta} — ${showcase.proTitle}`}
+              aria-label={`${showcase.proCta} â€” ${showcase.proTitle}`}
               className="group block cursor-pointer"
             >
               <div className="photo-frame aspect-[4/3]">
                 {/* /public/images/pro-card.jpg */}
                 <Image
-                  src="/images/pro-card.jpg"
-                  alt={`${showcase.proTitle} — ${showcase.proImageAlt}`}
+                  src={IMG.proCard}
+                  alt={`${showcase.proTitle} â€” ${showcase.proImageAlt}`}
                   fill
                   unoptimized
                   sizes="(min-width: 1024px) 45vw, 100vw"
@@ -210,16 +212,29 @@ export default function HomePage() {
           intro={showcase.centerText}
         />
 
-        <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {t.whyPillars.map((pillar, index) => (
-            <div key={pillar.title} className="card-soft card-lift p-7">
-              <span className="tag">{String(index + 1).padStart(2, "0")}</span>
-              <h3 className="mt-5 type-card-title">{pillar.title}</h3>
-              <p className="mt-2 type-body text-muted">
-                {pillar.body}
-              </p>
+        <div className="mt-12 grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-5">
+            <div className="photo-frame relative aspect-[3/2] overflow-hidden rounded-md bg-cream-50 lg:aspect-[4/5]">
+              <Image
+                src={IMG.whyTeam}
+                alt={language === "fr" ? "Ã‰quipe Renia, nettoyage professionnel" : "Renia team, professional cleaning"}
+                fill
+                sizes="(min-width: 1024px) 40vw, 100vw"
+                className="object-cover object-[50%_40%]"
+              />
             </div>
-          ))}
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2 lg:col-span-7">
+            {t.whyPillars.map((pillar, index) => (
+              <div key={pillar.title} className="card-soft card-lift p-7">
+                <span className="tag">{String(index + 1).padStart(2, "0")}</span>
+                <h3 className="mt-5 type-card-title">{pillar.title}</h3>
+                <p className="mt-2 type-body text-muted">
+                  {pillar.body}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </Section>
 
@@ -231,18 +246,34 @@ export default function HomePage() {
           intro={t.homeHow.intro}
         />
 
-        <ol className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {t.homeHow.steps.map((step, index) => (
-            <li key={step.title} className="card-soft card-lift p-8">
-              <span className="flex h-12 w-12 items-center justify-center rounded-lg bg-green-main text-base font-bold text-white">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <h3 className="mt-6 type-card-title">{step.title}</h3>
-              <p className="mt-3 type-body text-muted">
-                {step.body}
-              </p>
+        <ol className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {t.homeHow.steps.map((step, index) => {
+            const imgs = [IMG.how1, IMG.how2, IMG.how3, IMG.how4];
+            const altsFr = ["Demande de devis","Proposition personnalisÃ©e","Confirmation du service","RÃ©sultat du nettoyage"];
+            const altsEn = ["Quote request","Tailored proposal","Service confirmation","Cleaning result"];
+            return (
+            <li key={step.title} className="card-soft card-lift overflow-hidden">
+              <div className="relative aspect-[4/3] bg-cream-50">
+                <Image
+                  src={imgs[index] || IMG.how1}
+                  alt={language === "fr" ? altsFr[index] : altsEn[index]}
+                  fill
+                  sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
+              <div className="p-7">
+                <span className="flex h-12 w-12 items-center justify-center rounded-lg bg-green-main text-base font-bold text-white">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mt-5 type-card-title">{step.title}</h3>
+                <p className="mt-3 type-body text-muted">
+                  {step.body}
+                </p>
+              </div>
             </li>
-          ))}
+            );
+          })}
         </ol>
       </Section>
 
@@ -261,8 +292,8 @@ export default function HomePage() {
             rel="noreferrer"
             className="btn btn-primary"
           >
-            <span aria-hidden="true" className="text-gold">★</span>
-            {t.reviews.googleLabel} · {t.reviews.googleValue}
+            <span aria-hidden="true" className="text-gold">â˜…</span>
+            {t.reviews.googleLabel} Â· {t.reviews.googleValue}
           </a>
         </div>
 
@@ -271,7 +302,7 @@ export default function HomePage() {
             <figure key={review.name} className="card-soft card-lift flex flex-col p-8">
               <Stars />
               <blockquote className="mt-6 flex-1 type-body text-muted">
-                “{review.quote}”
+                â€œ{review.quote}â€
               </blockquote>
               <figcaption className="mt-7 flex items-center gap-4">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-green-main text-lg font-bold text-white">
