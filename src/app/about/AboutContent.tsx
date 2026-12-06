@@ -74,7 +74,7 @@ export default function AboutContent() {
               </p>
             </div>
             <div className="lg:col-span-7">
-              <div className="relative aspect-[3/2] overflow-hidden rounded-md bg-green-dark/20">
+              <div className="img-blend relative aspect-[3/2] overflow-hidden rounded-md bg-transparent">
                 <Image
                   src={IMG.aboutVision}
                   alt={isFr ? "Vision de Renia Services : un intérieur serein" : "Renia Services' vision: a serene interior"}
@@ -125,7 +125,7 @@ export default function AboutContent() {
               {about.storyTitle}
             </h2>
 
-            <div className="relative mt-10 aspect-[4/3] overflow-hidden rounded-lg bg-green-light">
+            <div className="img-blend relative mt-10 aspect-[4/3] overflow-hidden rounded-lg bg-transparent">
               <Image
                 src={IMG.aboutStory}
                 alt={isFr ? "L'histoire de Renia Services" : "The story of Renia Services"}
@@ -164,7 +164,7 @@ export default function AboutContent() {
             { src: IMG.airbnbHostSpotless, label: isFr ? "Locations" : "Rentals", alt: isFr ? "Service locations courte durée Renia" : "Renia short-term rental service" },
           ].map((item) => (
             <figure key={item.label} className="overflow-hidden rounded-md bg-cream-50">
-              <div className="relative aspect-[4/3]">
+              <div className="img-blend relative aspect-[4/3] bg-transparent">
                 <Image src={item.src} alt={item.alt} fill sizes="(min-width: 640px) 33vw, 100vw" className="object-cover" />
               </div>
               <figcaption className="px-4 py-3 text-center font-heading text-sm font-semibold uppercase tracking-[0.18em] text-green-main">
@@ -185,3 +185,4 @@ export default function AboutContent() {
     </main>
   );
 }
+

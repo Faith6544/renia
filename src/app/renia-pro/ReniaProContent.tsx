@@ -233,7 +233,7 @@ export default function ReniaProContent() {
               { img: IMG.airbnbHostTeam, fr: 'Un interlocuteur unique', en: 'A single contact' },
             ].map((card) => (
               <article key={card.en} className="overflow-hidden rounded-md bg-white/10">
-                <div className="relative aspect-[4/3] bg-green-900/30">
+                <div className="img-blend relative aspect-[4/3] bg-transparent">
                   <Image src={card.img} alt={language === 'fr' ? card.fr : card.en} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
                 </div>
                 <div className="p-5">
@@ -266,4 +266,5 @@ export default function ReniaProContent() {
     </main>
   );
 }
+
 

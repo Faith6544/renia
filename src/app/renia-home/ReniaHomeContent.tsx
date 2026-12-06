@@ -359,7 +359,7 @@ export default function ReniaHomeContent() {
             { src: "/images/bin.jpg", fr: "Poubelles", en: "Bins", frDesc: "Poubelles vidées et sacs remplacés.", enDesc: "Bins emptied and bags replaced." },
           ].map((item) => (
             <article key={item.en} className="overflow-hidden rounded-md">
-              <div className="relative aspect-[4/3] bg-[#EAE7E1]">
+              <div className="img-blend relative aspect-[4/3] bg-transparent">
                 <Image src={item.src} alt={language === "fr" ? item.fr : item.en} fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" className="object-cover" />
               </div>
               <div className="px-1 pt-4 pb-1">
@@ -506,6 +506,7 @@ export default function ReniaHomeContent() {
     </main>
   );
 }
+
 
 
 

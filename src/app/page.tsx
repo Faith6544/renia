@@ -20,7 +20,7 @@ export default function HomePage() {
 
   return (
     <main>
-      {/* Hero â€” original file restored from Git, unchanged. */}
+      {/* Hero — original file restored from Git, unchanged. */}
       <PageHero
         image="/images/hero.jpg.png"
         imageClassName="object-[35%_45%]"
@@ -113,7 +113,7 @@ export default function HomePage() {
           <article className="card-soft card-lift overflow-hidden">
             <Link
               href="/renia-home"
-              aria-label={`${showcase.homeCta} â€” ${showcase.homeTitle}`}
+              aria-label={`${showcase.homeCta} — ${showcase.homeTitle}`}
               className="group block cursor-pointer"
             >
               <div className="photo-frame aspect-[4/3]">
@@ -158,14 +158,14 @@ export default function HomePage() {
           <article className="card-soft card-lift overflow-hidden">
             <Link
               href="/renia-pro"
-              aria-label={`${showcase.proCta} â€” ${showcase.proTitle}`}
+              aria-label={`${showcase.proCta} — ${showcase.proTitle}`}
               className="group block cursor-pointer"
             >
               <div className="photo-frame aspect-[4/3]">
                 {/* /public/images/pro-card.jpg */}
                 <Image
                   src={IMG.proCard}
-                  alt={`${showcase.proTitle} â€” ${showcase.proImageAlt}`}
+                  alt={`${showcase.proTitle} — ${showcase.proImageAlt}`}
                   fill
                   sizes="(min-width: 1024px) 45vw, 100vw"
                   className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
@@ -215,7 +215,7 @@ export default function HomePage() {
             <div className="photo-frame relative aspect-[3/2] overflow-hidden rounded-md bg-cream-50 lg:aspect-[4/5]">
               <Image
                 src={IMG.whyTeam}
-                alt={language === "fr" ? "Ã‰quipe Renia, nettoyage professionnel" : "Renia team, professional cleaning"}
+                alt={language === "fr" ? "Equipe Renia, nettoyage professionnel" : "Renia team, professional cleaning"}
                 fill
                 sizes="(min-width: 1024px) 40vw, 100vw"
                 className="object-cover object-[50%_40%]"
@@ -247,7 +247,7 @@ export default function HomePage() {
         <ol className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {t.homeHow.steps.map((step, index) => {
             const imgs = [IMG.how1, IMG.how2, IMG.how3, IMG.how4];
-            const altsFr = ["Demande de devis","Proposition personnalisÃ©e","Confirmation du service","RÃ©sultat du nettoyage"];
+            const altsFr = ["Demande de devis","Proposition personnalisee","Confirmation du service","Resultat du nettoyage"];
             const altsEn = ["Quote request","Tailored proposal","Service confirmation","Cleaning result"];
             return (
             <li key={step.title} className="card-soft card-lift overflow-hidden">
@@ -290,8 +290,8 @@ export default function HomePage() {
             rel="noreferrer"
             className="btn btn-primary"
           >
-            <span aria-hidden="true" className="text-gold">â˜…</span>
-            {t.reviews.googleLabel} Â· {t.reviews.googleValue}
+            <span aria-hidden="true" className="text-gold">★</span>
+            {t.reviews.googleLabel} · {t.reviews.googleValue}
           </a>
         </div>
 
@@ -300,7 +300,7 @@ export default function HomePage() {
             <figure key={review.name} className="card-soft card-lift flex flex-col p-8">
               <Stars />
               <blockquote className="mt-6 flex-1 type-body text-muted">
-                â€œ{review.quote}â€
+                “{review.quote}”
               </blockquote>
               <figcaption className="mt-7 flex items-center gap-4">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-green-main text-lg font-bold text-white">
