@@ -45,12 +45,14 @@ export default function HomePage() {
               href: "/renia-home",
               discover: t.HomeButton,
               number: "01",
+              quoteHref: "/contact?for=home#quote",
             },
             {
               title: t.Professional,
               href: "/renia-pro",
               discover: t.ProButton,
               number: "02",
+              quoteHref: "/contact?for=pro#quote",
             },
           ].map((item, index) => {
             const colonIndex = item.title.indexOf(":");
@@ -85,7 +87,7 @@ export default function HomePage() {
                     {item.discover}
                   </Link>
                   <Link
-                    href="/contact#quote"
+                    href={item.quoteHref}
                     className="inline-flex min-h-11 items-center justify-center rounded-md bg-green-900 px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-green-700"
                   >
                     {t.QuoteCard}
@@ -146,7 +148,7 @@ export default function HomePage() {
               <Link href="/renia-home" className="btn btn-dark">
                 {showcase.homeCta}
               </Link>
-              <Link href="/contact#quote" className="btn btn-primary">
+              <Link href="/contact?for=home#quote" className="btn btn-primary">
                 {t.QuoteCard}
               </Link>
             </div>
@@ -192,7 +194,7 @@ export default function HomePage() {
               <Link href="/renia-pro" className="btn btn-dark">
                 {showcase.proCta}
               </Link>
-              <Link href="/contact#quote" className="btn btn-primary">
+              <Link href="/contact?for=pro#quote" className="btn btn-primary">
                 {t.QuoteCard}
               </Link>
             </div>

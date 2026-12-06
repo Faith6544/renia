@@ -48,7 +48,7 @@ export default function ReniaProContent() {
         eyebrow={page.eyebrow}
         title={page.title}
         intro={page.intro}
-        primary={{ label: page.heroPrimary, href: "/contact#quote" }}
+        primary={{ label: page.heroPrimary, href: "/contact?for=pro#quote" }}
         secondary={{ label: page.heroSecondary, href: "#sectors" }}
       />
 
@@ -142,7 +142,7 @@ export default function ReniaProContent() {
         </ul>
 
         <div className="mt-8 flex justify-center">
-          <Link href="/contact#quote" className="btn btn-dark">
+          <Link href="/contact?for=pro#quote" className="btn btn-dark">
             {page.heroPrimary}
           </Link>
         </div>
@@ -182,7 +182,7 @@ export default function ReniaProContent() {
                 {page.airbnbBody}
               </p>
 
-              <Link href="/contact#quote" className="btn btn-gold mt-9">
+              <Link href="/contact?for=pro&sector=airbnb#quote" className="btn btn-gold mt-9">
                 {page.airbnbCta}
               </Link>
             </div>
@@ -231,7 +231,7 @@ export default function ReniaProContent() {
         title={page.ctaTitle}
         text={page.ctaText}
         primaryLabel={page.cta}
-        primaryHref="/contact#quote"
+        primaryHref="/contact?for=pro#quote"
       />
 
       {/* Lightbox for sector pictures. */}

@@ -35,9 +35,9 @@ const initialForm: ProFormState = {
   consent: false,
 };
 
-export default function ProForm() {
+export default function ProForm({ initialSectorIndex = -1 }: { initialSectorIndex?: number }) {
   const { t } = useLanguage();
-  const [form, setForm] = useState<ProFormState>(initialForm);
+  const [form, setForm] = useState<ProFormState>({ ...initialForm, sectorIndex: initialSectorIndex });
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
   const [whatsAppUrl, setWhatsAppUrl] = useState("");
   const [emailFailed, setEmailFailed] = useState(false);
