@@ -232,8 +232,6 @@ export default function ReniaProContent() {
         text={page.ctaText}
         primaryLabel={page.cta}
         primaryHref="/contact#quote"
-        secondaryLabel={t.footer.contact}
-        secondaryHref="/contact"
       />
 
       {/* Lightbox for sector pictures. */}

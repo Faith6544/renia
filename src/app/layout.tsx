@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Lato, Montserrat } from "next/font/google";
+import { Figtree } from "next/font/google";
 
 import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
@@ -11,20 +11,12 @@ import {
 
 import "./globals.css";
 
-// Headings + UI: Montserrat. Body copy: Lato. Two families, loaded once.
-const montserrat = Montserrat({
+// One family for all text (headings, body, UI, forms).
+const figtree = Figtree({
   subsets: ["latin", "latin-ext"],
-  variable: "--font-montserrat",
+  variable: "--font-figtree",
   display: "swap",
-  weight: ["600", "700", "800"],
-});
-
-const lato = Lato({
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-lato",
-  display: "swap",
-  // Lato ships 400/700; 600 labels render with the 700 cut.
-  weight: ["400", "700"],
+  weight: ["400", "500", "600", "700"],
 });
 
 // Runs in <head> before the first paint. Only the explicit saved choice under
@@ -59,7 +51,7 @@ export default function RootLayout({
       lang="fr"
       data-language="fr"
       suppressHydrationWarning
-      className={`${montserrat.variable} ${lato.variable}`}
+      className={figtree.variable}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: languageBootstrapScript }} />

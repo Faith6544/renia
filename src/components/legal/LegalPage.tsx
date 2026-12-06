@@ -106,8 +106,8 @@ export default function LegalPage({
                 </a>
                 .
               </p>
-              <Link href="/contact" className="pill-link shrink-0 self-start">
-                Nous contacter →
+              <Link href="/contact#quote" className="pill-link shrink-0 self-start">
+                Demander un devis →
               </Link>
             </div>
           </div>

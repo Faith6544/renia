@@ -21,7 +21,6 @@ export default function GalleryContent() {
         title={gallery.title}
         intro={gallery.intro}
         primary={{ label: gallery.cta, href: "/contact#quote" }}
-        secondary={{ label: t.nav.whyRenia, href: "/#why" }}
       />
 
       <Section tone="cream">

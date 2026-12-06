@@ -31,14 +31,14 @@ export default function HomePage() {
 
       {/* You are */}
       <Section tone="cream">
-        <div className="text-center">
+        <div className="mx-auto max-w-3xl text-center">
           <p className="eyebrow">RENIA SERVICES</p>
           <h2 className="mt-4 text-balance type-section-title text-ink">
             {t.YouAre}
           </h2>
         </div>
 
-        <div className="mt-12 grid gap-12 md:grid-cols-2 md:gap-0">
+        <div className="mx-auto mt-12 grid max-w-6xl gap-10 md:grid-cols-2 md:gap-0">
           {[
             {
               title: t.Individual,
@@ -64,29 +64,29 @@ export default function HomePage() {
                 key={item.number}
                 className={
                   index === 0
-                    ? "md:border-r md:border-line md:pr-10 lg:pr-14"
-                    : "md:pl-10 lg:pl-14"
+                    ? "md:border-r md:border-line md:pr-10 lg:pr-16"
+                    : "md:pl-10 lg:pl-16"
                 }
               >
-                <span className="block type-section-title leading-none text-green-main">
+                <p className="font-heading text-4xl font-semibold leading-none text-green-700 sm:text-5xl">
                   {item.number}
-                </span>
-                <h3 className="mt-5 type-card-title leading-tight text-ink">
+                </p>
+                <h3 className="mt-5 type-card-title text-ink">
                   {heading}
                 </h3>
-                <p className="mt-3 type-lead text-muted">
+                <p className="mt-3 max-w-md type-lead text-muted">
                   {description}
                 </p>
-                <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
+                <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
                   <Link
                     href={item.href}
-                    className="text-base font-semibold text-green-main underline decoration-2 underline-offset-4 transition-colors hover:text-green-dark"
+                    className="text-base font-semibold text-green-700 underline decoration-1 underline-offset-4 transition-colors hover:text-green-900"
                   >
                     {item.discover}
                   </Link>
                   <Link
                     href="/contact#quote"
-                    className="inline-flex min-h-[3.5rem] items-center justify-center rounded-md bg-green-main px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-green-dark"
+                    className="inline-flex min-h-11 items-center justify-center rounded-md bg-green-900 px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-green-700"
                   >
                     {t.QuoteCard}
                   </Link>

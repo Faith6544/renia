@@ -138,8 +138,6 @@ export default function AboutContent() {
         text={about.ctaText}
         primaryLabel={about.cta}
         primaryHref="/contact#quote"
-        secondaryLabel={t.nav.whyRenia}
-        secondaryHref="/#why"
       />
     </main>
   );

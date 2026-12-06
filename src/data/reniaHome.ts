@@ -1,4 +1,4 @@
-import type { Language } from "@/data/dictionary";
+﻿import type { Language } from "@/data/dictionary";
 
 export type ServiceIcon = "cleaning" | "ironing" | "support" | "deep";
 export type BenefitIcon = "trust" | "products" | "flexible" | "local";
@@ -22,13 +22,15 @@ export type ReniaHomeCopy = {
     description: string;
     support: string;
     primary: string;
-    badges: string[];
+    sap: string;
   };
   services: {
     title: string;
     items: ServiceItem[];
   };
   benefits: {
+    titleLead: string;
+    titleAccent: string;
     title: string;
     items: BenefitItem[];
   };
@@ -48,49 +50,51 @@ const en: ReniaHomeCopy = {
     support:
       "Cleaning, ironing and day-to-day support, provided by a trusted team in the Yvelines.",
     primary: "Request a quote",
-    badges: ["Cleaning", "Ironing", "Day-to-day support"],
+    sap: "Approved Personal Services (SAP)",
   },
   services: {
     title: "Our home services",
     items: [
       {
         title: "Regular or one-off cleaning",
-        body: "A clean and pleasant home, at the pace that suits you.",
+        body: "A clean, pleasant home, at your pace.",
         image: "/images/include-kitchen.png",
         icon: "cleaning",
       },
       {
         title: "Ironing",
-        body: "Carefully finished linen, ready to wear.",
+        body: "Clothes cared for and ready to wear.",
         image: "/images/include-ironing.png",
         icon: "ironing",
       },
       {
-        title: "Day-to-day assistance",
-        body: "Kind support for older people (at home, shopping, small errands).",
+        title: "Daily assistance",
+        body: "Kind support for older people (at home, errands, small services).",
         image: "/images/home-card.png",
         icon: "support",
       },
       {
-        title: "Deep cleaning and end of tenancy",
-        body: "A thorough clean for a spotless property (moving in or out, Airbnb).",
+        title: "Deep clean and end-of-tenancy cleaning",
+        body: "A thorough clean for a spotless home (moving in, moving out, Airbnb).",
         image: "/images/deep-clean.jpg",
         icon: "deep",
       },
     ],
   },
   benefits: {
+    titleLead: "RENIA",
+    titleAccent: "HOME",
     title: "Why choose RENIA HOME?",
     items: [
-      { label: "A trusted team", icon: "trust" },
+      { label: "A team you can trust", icon: "trust" },
       { label: "Respectful products", icon: "products" },
       { label: "Flexible services", icon: "flexible" },
       { label: "A local service in the Yvelines", icon: "local" },
     ],
   },
   cta: {
-    title: "Make your everyday life simpler today!",
-    text: "Contact us for a personalised quote with no commitment.",
+    title: "Simplify your daily life today!",
+    text: "Contact us for a personalised, no-obligation quote.",
     button: "Request a quote",
   },
 };
@@ -104,7 +108,7 @@ const fr: ReniaHomeCopy = {
     support:
       "Ménage, repassage et accompagnement du quotidien, réalisés par une équipe de confiance dans les Yvelines.",
     primary: "Demander un devis",
-    badges: ["Ménage", "Repassage", "Assistance"],
+    sap: "Agréé Services à la Personne (SAP)",
   },
   services: {
     title: "Nos services à domicile",
@@ -136,15 +140,14 @@ const fr: ReniaHomeCopy = {
     ],
   },
   benefits: {
+    titleLead: "RENIA",
+    titleAccent: "HOME",
     title: "Pourquoi choisir RENIA HOME ?",
     items: [
       { label: "Une équipe de confiance", icon: "trust" },
       { label: "Des produits respectueux", icon: "products" },
       { label: "Des prestations flexibles", icon: "flexible" },
-      {
-        label: "Un service de proximité dans les Yvelines",
-        icon: "local",
-      },
+      { label: "Un service de proximité dans les Yvelines", icon: "local" },
     ],
   },
   cta: {
