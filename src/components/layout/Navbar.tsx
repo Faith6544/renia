@@ -125,8 +125,8 @@ function NavbarContent({ pathname }: { pathname: string }) {
         >
           <NavLink href="/" label={links.home} pathname={pathname} onClick={() => setMenuOpen(false)} />
           <NavLink href="/renia-home" label={links.reniaHome} pathname={pathname} onClick={() => setMenuOpen(false)} />
+          <NavLink href="/renia-pro" label={links.reniaPro} pathname={pathname} onClick={() => setMenuOpen(false)} />
           <NavLink href="/renia-home#services" label={links.services} pathname={pathname} onClick={() => setMenuOpen(false)} />
-          <NavLink href="/#why" label={links.commitments} pathname={pathname} onClick={() => setMenuOpen(false)} />
           <NavLink href="/contact" label={links.contact} pathname={pathname} onClick={() => setMenuOpen(false)} />
           <QuoteButton
             label={links.quote}

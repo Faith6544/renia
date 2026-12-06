@@ -230,14 +230,45 @@ function BenefitIconSvg({ name, className }: { name: BenefitIcon; className?: st
 export default function ReniaHomeContent() {
   const { language } = useLanguage();
   const page = reniaHomeCopy[language];
-  const heroImage = "/images/hero-home.jpg";
+  // Mirrored so the employee sits in the soft left fade and the sofa keeps the
+  // right side of the composition, matching the client reference.
+  const heroImage = "/images/include-living.png";
 
   return (
     <main>
-      {/* Split hero: text on the left, bright living room on the right. */}
-      <section className="bg-white">
-        <Container className="grid items-center gap-10 py-10 sm:py-14 lg:grid-cols-2 lg:gap-14 lg:py-16">
-          <div className="max-w-xl">
+      {/*
+        Full-bleed hero: one continuous living-room photograph. On desktop the
+        photo runs edge to edge behind the copy and dissolves into white on the
+        left; on smaller screens it becomes a softer band below the copy so the
+        text never sits on a busy part of the room.
+      */}
+      <section className="relative isolate overflow-hidden bg-white">
+        <div className="absolute inset-x-0 bottom-0 top-[54%] lg:inset-0">
+          <Image
+            src={heroImage}
+            alt={getImageAlt(heroImage, language)}
+            fill
+            preload
+            unoptimized
+            sizes="100vw"
+            className="brightness-110 -scale-x-100 object-cover object-[60%_80%]"
+          />
+        </div>
+
+        {/* Smooth white wash: vertical on mobile, left-to-right on desktop. */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,#ffffff_0%,#ffffff_40%,rgba(255,255,255,0.97)_50%,rgba(255,255,255,0.9)_58%,rgba(255,255,255,0.56)_66%,rgba(255,255,255,0.16)_74%,rgba(255,255,255,0)_80%)] lg:bg-[linear-gradient(90deg,#ffffff_0%,#ffffff_14%,rgba(255,255,255,0.97)_22%,rgba(255,255,255,0.92)_30%,rgba(255,255,255,0.85)_36%,rgba(255,255,255,0.75)_42%,rgba(255,255,255,0.6)_48%,rgba(255,255,255,0.4)_54%,rgba(255,255,255,0.18)_60%,rgba(255,255,255,0.04)_65%,rgba(255,255,255,0)_69%)]"
+        />
+
+        {/* On phones the photo forms a band below the copy; feather its left edge too. */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,#ffffff_0%,rgba(255,255,255,0.6)_10%,rgba(255,255,255,0.2)_22%,rgba(255,255,255,0)_36%)] lg:hidden"
+        />
+
+        <Container className="relative z-10 flex min-h-[50rem] w-full items-start py-12 sm:py-14 lg:min-h-[37rem] lg:items-center lg:py-20">
+          <div className="max-w-[28rem]">
             <h1 className="text-balance type-page-title text-renia-green">
               {page.hero.titleLead}{" "}
               <span className="text-renia-gold">{page.hero.titleAccent}</span>
@@ -264,18 +295,6 @@ export default function ReniaHomeContent() {
                 </li>
               ))}
             </ul>
-          </div>
-
-          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-renia-mint sm:aspect-[16/10] lg:aspect-[4/3]">
-            <Image
-              src={heroImage}
-              alt={getImageAlt(heroImage, language)}
-              fill
-              preload
-              unoptimized
-              sizes="(min-width: 1024px) 46vw, 100vw"
-              className="object-cover"
-            />
           </div>
         </Container>
       </section>
