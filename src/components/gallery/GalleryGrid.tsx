@@ -62,6 +62,7 @@ export default function GalleryGrid() {
                   src={item.url}
                   alt={getImageAlt(item.url, language, item.name)}
                   fill
+                  quality={90}
                   sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                   className="object-cover"
                 />

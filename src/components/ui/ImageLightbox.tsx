@@ -217,7 +217,7 @@ export default function ImageLightbox({
                   alt={item.alt}
                   fill
                   sizes="95vw"
-                  quality={85}
+                  quality={90}
                   className="object-contain"
                   priority
                 />

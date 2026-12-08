@@ -5,7 +5,7 @@ import GalleryContent from "./GalleryContent";
 export const metadata: Metadata = {
   title: "Notre galerie — Renia",
   description:
-    "Un aperçu des maisons, bureaux et locations dont Renia prend soin.",
+    "Des images illustrant les prestations de nettoyage à domicile et en locaux professionnels de Renia.",
 };
 
 export default function GalleryPage() {

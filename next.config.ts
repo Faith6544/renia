@@ -8,8 +8,8 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   images: {
-    // Next 16 defaults to [75]; keep it and allow the footer logo's 100.
-    qualities: [75, 100],
+    // Next 16 defaults to [75]; page imagery uses 90 and the footer logo 100.
+    qualities: [75, 90, 100],
   },
   turbopack: {
     rules: {

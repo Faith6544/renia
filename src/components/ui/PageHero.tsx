@@ -21,7 +21,7 @@ type HeroLink = {
 
 type PageHeroProps = {
   image: string;
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   intro: string;
   primary?: HeroLink;
@@ -65,9 +65,11 @@ export default function PageHero({
       <Container
         className={isHome ? HERO_CONTENT_HOME_CLASSES : HERO_CONTENT_CLASSES}
       >
-        <p className="type-label text-gold">
-          {eyebrow}
-        </p>
+        {eyebrow ? (
+          <p className="type-label text-gold">
+            {eyebrow}
+          </p>
+        ) : null}
 
         <h1 className={isHome ? HERO_TITLE_HOME_CLASSES : HERO_TITLE_CLASSES}>
           {title}

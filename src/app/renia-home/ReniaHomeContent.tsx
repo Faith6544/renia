@@ -2,25 +2,19 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
 
-import Container from "@/components/ui/Container";
-import ImageLightbox, { type LightboxItem } from "@/components/ui/ImageLightbox";
+import Accordion from "@/components/ui/Accordion";
+import CtaBand from "@/components/ui/CtaBand";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { useLanguage } from "@/context/LanguageContext";
-import {
-  reniaHomeCopy,
-  type BenefitIcon,
-  type ServiceIcon,
-} from "@/data/reniaHome";
 import { getImageAlt } from "@/lib/imageAlts";
 
 type IconProps = {
   className?: string;
 };
 
-function CleaningIcon({ className }: IconProps) {
+function KitchenIcon({ className }: IconProps) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -32,16 +26,14 @@ function CleaningIcon({ className }: IconProps) {
       className={className}
       aria-hidden="true"
     >
-      <path d="M9 3h5l1 4H8l1-4Z" />
-      <path d="M7 7h9v12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V7Z" />
-      <path d="M16 10h2a2 2 0 0 1 2 2v2" />
-      <path d="M8 11h7" />
-      <path d="M8 15h7" />
+      <rect x="4" y="7" width="16" height="13" rx="2" />
+      <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M4 12h16" />
+      <path d="M9 16h6" />
     </svg>
   );
 }
 
-function IroningIcon({ className }: IconProps) {
+function BathroomIcon({ className }: IconProps) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -53,15 +45,14 @@ function IroningIcon({ className }: IconProps) {
       className={className}
       aria-hidden="true"
     >
-      <path d="M5 15h14l-1.5 5h-11L5 15Z" />
-      <path d="M6 15V9a3 3 0 0 1 3-3h7" />
-      <path d="M8 11h8" />
-      <path d="M18 6h1" />
+      <path d="M4 12h16v3a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-3Z" />
+      <path d="M6 12V6a3 3 0 0 1 6 0" />
+      <path d="M7 20l-1 2M17 20l1 2" />
     </svg>
   );
 }
 
-function SupportIcon({ className }: IconProps) {
+function BedroomIcon({ className }: IconProps) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -73,7 +64,66 @@ function SupportIcon({ className }: IconProps) {
       className={className}
       aria-hidden="true"
     >
-      <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" />
+      <path d="M3 19v-9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v9" />
+      <path d="M3 16h18M7 8V6h10v2" />
+    </svg>
+  );
+}
+
+function LivingIcon({ className }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3" />
+      <path d="M3 13a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4H3v-4Z" />
+      <path d="M5 17v2M19 17v2" />
+    </svg>
+  );
+}
+
+function EntranceIcon({ className }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M5 21V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v17" />
+      <path d="M3 21h18" />
+      <path d="M13 12h.01" />
+    </svg>
+  );
+}
+
+function BinsIcon({ className }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M4 7h16" />
+      <path d="M9 7V5h6v2" />
+      <path d="M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13" />
+      <path d="M10 11v6M14 11v6" />
     </svg>
   );
 }
@@ -93,6 +143,25 @@ function DeepCleanIcon({ className }: IconProps) {
       <path d="m12 3 1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3Z" />
       <path d="m18.5 14 .8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8.8-1.9Z" />
       <path d="m5 16 .7 1.6 1.6.7-1.6.7L5 20.6l-.7-1.6-1.6-.7 1.6-.7L5 16Z" />
+    </svg>
+  );
+}
+
+function IroningIcon({ className }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M5 15h14l-1.5 5h-11L5 15Z" />
+      <path d="M6 15V9a3 3 0 0 1 3-3h7" />
+      <path d="M8 11h8" />
     </svg>
   );
 }
@@ -170,23 +239,6 @@ function LocalIcon({ className }: IconProps) {
   );
 }
 
-function HomeIcon({ className }: IconProps) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-      aria-hidden="true"
-    >
-      <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V10Z" />
-    </svg>
-  );
-}
-
 function CheckIcon({ className }: IconProps) {
   return (
     <svg
@@ -204,20 +256,28 @@ function CheckIcon({ className }: IconProps) {
   );
 }
 
-function ServiceIconSvg({ name, className }: { name: ServiceIcon; className?: string }) {
+function ServiceIcon({ name, className }: { name: string; className?: string }) {
   switch (name) {
-    case "ironing":
-      return <IroningIcon className={className} />;
-    case "support":
-      return <SupportIcon className={className} />;
+    case "kitchen":
+      return <KitchenIcon className={className} />;
+    case "bathroom":
+      return <BathroomIcon className={className} />;
+    case "bedroom":
+      return <BedroomIcon className={className} />;
+    case "living":
+      return <LivingIcon className={className} />;
+    case "entrance":
+      return <EntranceIcon className={className} />;
+    case "bins":
+      return <BinsIcon className={className} />;
     case "deep":
       return <DeepCleanIcon className={className} />;
     default:
-      return <CleaningIcon className={className} />;
+      return <IroningIcon className={className} />;
   }
 }
 
-function BenefitIconSvg({ name, className }: { name: BenefitIcon; className?: string }) {
+function BenefitIcon({ name, className }: { name: string; className?: string }) {
   switch (name) {
     case "products":
       return <LeafIcon className={className} />;
@@ -231,109 +291,80 @@ function BenefitIconSvg({ name, className }: { name: BenefitIcon; className?: st
 }
 
 export default function ReniaHomeContent() {
-  const { language, t } = useLanguage();
-  const page = reniaHomeCopy[language];
+  const { t, language } = useLanguage();
   const home = t.reniaHome;
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
-  // Mirrored so the employee sits in the soft left fade and the sofa keeps the
-  // right side of the composition, matching the client reference.
-  const heroImage = "/images/include-living.webp";
-  const extras: LightboxItem[] = [
-    { src: home.deepImage, alt: getImageAlt(home.deepImage, language), title: home.deepTitle },
-    { src: home.ironImage, alt: getImageAlt(home.ironImage, language), title: home.ironTitle },
-  ];
-  const lightboxLabels = {
-    close: language === "fr" ? "Fermer" : "Close",
-    previous: language === "fr" ? "Image prÃ©cÃ©dente" : "Previous image",
-    next: language === "fr" ? "Image suivante" : "Next image",
-    counter: (current: number, total: number) => `${current} / ${total}`,
-  };
+  const heroImage = "/images/include-living.png";
 
   return (
     <main>
-      {/*
-        Full-bleed hero: one continuous living-room photograph behind the copy.
-        A white-to-transparent wash keeps the left side readable while the sofa
-        stays visible on the right at every screen size (no separate image band).
-      */}
-      <section className="relative isolate overflow-hidden bg-[#DCEBDD]">
-        <div className="absolute inset-0">
-          <Image
-            src={heroImage}
-            alt={getImageAlt(heroImage, language)}
-            fill
-            preload
-            sizes="100vw"
-            className="brightness-110 -scale-x-100 object-cover object-[74%_58%] sm:object-[68%_62%] lg:object-[60%_80%]"
-          />
-        </div>
+      {/* Split hero: no fade, no mirroring; the living-room photo keeps its
+          natural composition so the sofa stays on the left. */}
+      <section className="relative overflow-hidden bg-renia-mint">
+        <div className="mx-auto grid w-full max-w-[80rem] items-center gap-10 px-5 py-12 sm:px-7 sm:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:px-10 lg:py-20">
+          <div className="relative order-2 aspect-[4/3] overflow-hidden rounded-2xl bg-white shadow-[0_18px_50px_rgba(6,77,53,0.12)] lg:order-1 lg:aspect-[5/4]">
+            <Image
+              src={heroImage}
+              alt={getImageAlt(heroImage, language)}
+              fill
+              preload
+              quality={90}
+              sizes="(min-width: 1024px) 52vw, 100vw"
+              className="object-cover object-center"
+            />
+          </div>
 
-        {/* Smooth white wash: fades the left side for text, keeps the right side clear. */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,#DCEBDD_0%,rgba(220,235,221,0.96)_28%,rgba(220,235,221,0.88)_42%,rgba(220,235,221,0.68)_54%,rgba(220,235,221,0.38)_66%,rgba(220,235,221,0.12)_78%,rgba(220,235,221,0)_88%)] sm:bg-[linear-gradient(90deg,#DCEBDD_0%,rgba(220,235,221,0.97)_20%,rgba(220,235,221,0.90)_34%,rgba(220,235,221,0.72)_46%,rgba(220,235,221,0.42)_58%,rgba(220,235,221,0.14)_68%,rgba(220,235,221,0)_76%)] lg:bg-[linear-gradient(90deg,#DCEBDD_0%,#DCEBDD_14%,rgba(220,235,221,0.97)_22%,rgba(220,235,221,0.92)_30%,rgba(220,235,221,0.85)_36%,rgba(220,235,221,0.75)_42%,rgba(220,235,221,0.60)_48%,rgba(220,235,221,0.40)_54%,rgba(220,235,221,0.18)_60%,rgba(220,235,221,0.04)_65%,rgba(220,235,221,0)_69%)]"
-        />
-        {/* Soft top/bottom blend so the photo feels integrated on smaller screens. */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(220,235,221,0.72)_0%,rgba(220,235,221,0.28)_18%,rgba(220,235,221,0.08)_30%,rgba(220,235,221,0)_42%,rgba(220,235,221,0)_72%,rgba(220,235,221,0.18)_100%)] sm:bg-[linear-gradient(180deg,rgba(220,235,221,0.45)_0%,rgba(220,235,221,0.12)_16%,rgba(220,235,221,0)_30%,rgba(220,235,221,0)_78%,rgba(220,235,221,0.12)_100%)] lg:hidden"
-        />
-
-        <Container className="relative z-10 flex min-h-[33rem] w-full items-start py-10 sm:min-h-[34rem] sm:items-center sm:py-14 lg:min-h-[37rem] lg:py-20">
-          <div className="max-w-[18rem] min-[420px]:max-w-[21rem] sm:max-w-[24rem] lg:max-w-[28rem]">
-            <h1 className="text-balance type-page-title text-renia-green">
-              {page.hero.titleLead}{" "}
-              <span className="text-renia-gold">{page.hero.titleAccent}</span>
+          <div className="order-1 max-w-xl lg:order-2">
+            <p className="type-label text-renia-green-soft">{home.eyebrow}</p>
+            <h1 className="mt-4 text-balance type-page-title text-renia-green">
+              {home.title}
             </h1>
-            <p className="mt-4 type-lead text-renia-ink sm:mt-5">
-              {page.hero.description}
-            </p>
-            <p className="mt-3 type-body text-muted">{page.hero.support}</p>
+            <p className="mt-5 type-lead text-renia-ink">{home.intro}</p>
 
-            <div className="mt-6 sm:mt-7">
+            <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link href="/contact?for=home#quote" className="btn btn-primary">
-                {page.hero.primary}
+                {home.heroPrimary}
+              </Link>
+              <Link
+                href="#services"
+                className="group inline-flex min-h-[2.75rem] items-center gap-2 font-heading text-base font-semibold text-renia-green transition-colors hover:text-renia-green-soft"
+              >
+                {home.heroSecondary}
+                <span
+                  aria-hidden="true"
+                  className="transition-transform duration-200 group-hover:translate-x-1"
+                >
+                  →
+                </span>
               </Link>
             </div>
-
-            <ul className="mt-6 flex flex-wrap gap-2 sm:mt-7">
-              {page.hero.badges.map((badge) => (
-                <li
-                  key={badge}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-renia-mint/95 px-3 py-1.5 font-heading text-xs font-semibold text-renia-green shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
-                >
-                  <CheckIcon className="h-3.5 w-3.5 text-renia-green-soft" />
-                  {badge}
-                </li>
-              ))}
-            </ul>
           </div>
-        </Container>
+        </div>
       </section>
 
-      {/* Four home services. */}
+      {/* Eight documented home services. */}
       <Section id="services" tone="white" className="scroll-mt-24">
-        <div className="mx-auto max-w-3xl text-center">
-          <h2 className="text-balance type-section-title text-renia-green">
-            {page.services.title}
-          </h2>
-        </div>
+        <SectionHeading
+          eyebrow={home.eyebrow}
+          title={home.servicesTitle}
+          intro={home.servicesIntro}
+        />
 
-        <div className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 xl:grid-cols-4">
-          {page.services.items.map((item) => (
+        <div className="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2 xl:grid-cols-4">
+          {home.services.map((item) => (
             <article key={item.title} className="flex h-full flex-col">
               <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-renia-mint">
                 <Image
                   src={item.image}
                   alt={getImageAlt(item.image, language)}
                   fill
+                  quality={90}
                   sizes="(min-width: 1280px) 22vw, (min-width: 640px) 45vw, 100vw"
                   className="object-cover"
                 />
               </div>
               <div className="relative flex flex-1 flex-col px-5 pb-5 pt-9">
                 <span className="absolute -top-7 left-5 flex h-14 w-14 items-center justify-center rounded-full bg-renia-green text-white ring-4 ring-white">
-                  <ServiceIconSvg name={item.icon} className="h-6 w-6" />
+                  <ServiceIcon name={item.icon} className="h-6 w-6" />
                 </span>
                 <h3 className="type-card-title text-renia-ink">{item.title}</h3>
                 <p className="mt-2.5 type-body text-muted">{item.body}</p>
@@ -341,54 +372,24 @@ export default function ReniaHomeContent() {
             </article>
           ))}
         </div>
+
+        <p className="mx-auto mt-12 max-w-3xl text-center type-body text-muted">
+          {home.extrasNote}
+        </p>
       </Section>
 
-      {/* What our home cleaning includes */}
-      <Section tone="cream">
-        <SectionHeading
-          eyebrow={language === "fr" ? "Nos prestations" : "Our services"}
-          title={language === "fr" ? "Ce que comprend notre ménage à domicile" : "What our home cleaning includes"}
-        />
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {[
-            { src: "/images/include-kitchen.webp", fr: "Cuisine", en: "Kitchen", frDesc: "Plans de travail, évier et surfaces nettoyés.", enDesc: "Worktops, sink and surfaces cleaned." },
-            { src: "/images/include-bathroom.jpg", fr: "Salle de bain et WC", en: "Bathroom and toilet", frDesc: "Sanitaires désinfectés et surfaces brillantes.", enDesc: "Sanitary ware disinfected and surfaces left sparkling." },
-            { src: "/images/include-bedroom.webp", fr: "Chambres", en: "Bedrooms", frDesc: "Dépoussiérage, lits faits et espace rangé.", enDesc: "Dusting, beds made and space tidied." },
-            { src: "/images/include-living.webp", fr: "Salon", en: "Living room", frDesc: "Surfaces dépoussiérées et espace accueillant.", enDesc: "Surfaces dusted and a welcoming space." },
-            { src: "/images/include-floors.jpg", fr: "Entrée et couloirs", en: "Entrance and corridors", frDesc: "Sols aspirés et lavés pour un passage soigné.", enDesc: "Floors vacuumed and mopped for a neat welcome." },
-            { src: "/images/bin.jpg", fr: "Poubelles", en: "Bins", frDesc: "Poubelles vidées et sacs remplacés.", enDesc: "Bins emptied and bags replaced." },
-          ].map((item) => (
-            <article key={item.en} className="overflow-hidden rounded-md">
-              <div className="img-blend relative aspect-[4/3] bg-transparent">
-                <Image src={item.src} alt={language === "fr" ? item.fr : item.en} fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" className="object-cover" />
-              </div>
-              <div className="px-1 pt-4 pb-1">
-                <h3 className="type-card-title text-renia-ink">{language === "fr" ? item.fr : item.en}</h3>
-                <p className="mt-2 type-body text-muted">{language === "fr" ? item.frDesc : item.enDesc}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-      </Section>
-
-      {/* Commitments band. */}
-      <Section
-        tone="none"
-        spacing="compact"
-        className="bg-renia-mint"
-      >
+      {/* Why choose RENIA HOME */}
+      <Section tone="green" spacing="compact">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,2.15fr)] lg:items-center lg:gap-12">
-          <div>
-            <h2 className="max-w-md text-balance type-section-title text-renia-green">
-              {page.benefits.title}
-            </h2>
-          </div>
+          <h2 className="max-w-md text-balance type-section-title text-renia-green">
+            {home.benefitsTitle}
+          </h2>
 
           <ul className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
-            {page.benefits.items.map((item) => (
+            {home.benefits.map((item) => (
               <li key={item.label} className="flex flex-col gap-3">
                 <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-renia-green-soft">
-                  <BenefitIconSvg name={item.icon} className="h-6 w-6" />
+                  <BenefitIcon name={item.icon} className="h-6 w-6" />
                 </span>
                 <p className="type-body font-semibold leading-snug text-renia-green">
                   {item.label}
@@ -399,115 +400,65 @@ export default function ReniaHomeContent() {
         </div>
       </Section>
 
-
-      {/* Deep clean & ironing (restored). */}
-      <Section tone="green">
-        <SectionHeading eyebrow={home.extrasEyebrow} title={home.extrasTitle} />
-        <div className="mt-12 grid gap-7 lg:grid-cols-2">
-          <article className="card-soft card-lift overflow-hidden">
-            <button
-              type="button"
-              className="photo-frame aspect-[16/9] block w-full cursor-zoom-in"
-              onClick={() => setOpenIndex(0)}
-              aria-label={(language === "fr" ? "Agrandir l'image : " : "Enlarge image: ") + home.deepTitle}
-            >
-              <Image
-                src={home.deepImage}
-                alt={getImageAlt(home.deepImage, language)}
-                fill
-                sizes="(min-width: 1024px) 45vw, 100vw"
-                className="object-cover"
-              />
-            </button>
-            <div className="p-8 sm:p-10">
-              <span className="tag">{home.extrasTitle}</span>
-              <h3 className="mt-5 type-card-title">{home.deepTitle}</h3>
-              <p className="mt-4 type-body text-muted">{home.deepBody}</p>
-              <Link href="/contact?for=home#quote" className="btn btn-dark mt-7">{home.heroPrimary}</Link>
-            </div>
-          </article>
-
-          <article className="card-soft card-lift overflow-hidden">
-            <button
-              type="button"
-              className="photo-frame aspect-[16/9] block w-full cursor-zoom-in"
-              onClick={() => setOpenIndex(1)}
-              aria-label={(language === "fr" ? "Agrandir l'image : " : "Enlarge image: ") + home.ironTitle}
-            >
-              <Image
-                src={home.ironImage}
-                alt={getImageAlt(home.ironImage, language)}
-                fill
-                sizes="(min-width: 1024px) 45vw, 100vw"
-                className="object-cover"
-              />
-            </button>
-            <div className="p-8 sm:p-10">
-              <span className="tag">{home.extrasTitleAddition}</span>
-              <h3 className="mt-5 type-card-title">{home.ironTitle}</h3>
-              <p className="mt-4 type-body text-muted">{home.ironBody}</p>
-              <p className="mt-5 type-body text-muted">{home.extrasBody}</p>
-            </div>
-          </article>
-        </div>
-      </Section>
-      {/* Final green call to action. The footer follows it in the root layout. */}
-      <Section tone="white" spacing="compact">
-        <div className="relative overflow-hidden rounded-2xl bg-renia-green px-6 py-9 text-white sm:px-10 sm:py-11 lg:px-14">
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 220 220"
-            fill="none"
-            className="pointer-events-none absolute -right-12 top-1/2 hidden h-[150%] w-64 -translate-y-1/2 text-renia-gold opacity-25 sm:block"
-          >
-            <path
-              d="M15 210C15 125 80 45 205 25"
-              stroke="currentColor"
-              strokeWidth="2"
-            />
-            <path
-              d="M55 210C55 140 110 80 205 65"
-              stroke="currentColor"
-              strokeWidth="1.5"
-            />
-          </svg>
-
-          <div className="relative z-10 flex flex-col gap-6 lg:flex-row lg:items-center lg:gap-8">
-            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-white/10 text-white ring-1 ring-white/25">
-              <HomeIcon className="h-7 w-7" />
-            </span>
-
-            <div className="max-w-2xl">
-              <h2 className="text-balance type-section-title text-white">
-                {page.cta.title}
+      {/* Personal services and tax credit */}
+      <Section id="sap" tone="white" className="scroll-mt-24">
+        <div className="relative overflow-hidden rounded-2xl bg-renia-green p-8 text-white sm:p-12 lg:p-14">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-12">
+            <div className="lg:col-span-5">
+              <p className="type-label text-renia-gold">{home.sapEyebrow}</p>
+              <h2 className="mt-5 text-balance type-section-title text-white">
+                {home.sapTitle}
               </h2>
-              <p className="mt-2 type-body text-white/85">{page.cta.text}</p>
+              <p className="mt-5 type-body text-white/85">{home.sapBody}</p>
             </div>
 
-            <Link
-              href="/contact?for=home#quote"
-              className="btn bg-renia-gold text-renia-green hover:bg-[#d4a431] lg:ml-auto"
-            >
-              {page.cta.button}
-            </Link>
+            <div className="lg:col-span-7">
+              <ul className="grid gap-4">
+                {home.sapPoints.map((point) => (
+                  <li key={point} className="flex items-start gap-3">
+                    <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/12 text-renia-gold">
+                      <CheckIcon className="h-3.5 w-3.5" />
+                    </span>
+                    <span className="type-body text-white">{point}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-5 type-small text-white/70">{home.sapNote}</p>
+              <Link
+                href="/contact?for=home#quote"
+                className="btn btn-gold mt-7"
+              >
+                {home.heroPrimary}
+              </Link>
+            </div>
           </div>
         </div>
       </Section>
 
-      {openIndex !== null ? (
-        <ImageLightbox
-          items={extras}
-          index={openIndex}
-          labels={lightboxLabels}
-          onClose={() => setOpenIndex(null)}
-          onIndexChange={setOpenIndex}
-        />
-      ) : null}
+      {/* RENIA HOME FAQ */}
+      <Section id="faq" tone="cream" className="scroll-mt-24">
+        <SectionHeading eyebrow={home.faqEyebrow} title={home.faqTitle} />
+
+        <div className="mx-auto mt-12 max-w-3xl">
+          <Accordion items={home.faqs} />
+        </div>
+
+        <div className="mx-auto mt-10 max-w-3xl rounded-lg bg-white p-6 text-center sm:p-8">
+          <p className="type-card-title">{t.faqPage.stillTitle}</p>
+          <p className="mt-3 type-body text-muted">{t.faqPage.stillText}</p>
+          <Link href="/contact?for=home#quote" className="btn btn-primary mt-6">
+            {t.faqPage.stillCta}
+          </Link>
+        </div>
+      </Section>
+
+      <CtaBand
+        eyebrow={home.ctaEyebrow}
+        title={home.ctaTitle}
+        text={home.ctaText}
+        primaryLabel={home.cta}
+        primaryHref="/contact?for=home#quote"
+      />
     </main>
   );
 }
-
-
-
-
-

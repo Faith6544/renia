@@ -8,108 +8,152 @@ export type BilingualAlt = Record<Language, string>;
  */
 export const IMAGE_ALTS: Record<string, BilingualAlt> = {
   "/images/hero.jpg.png": {
-    en: "Bright, clean living space maintained by Renia Services",
-    fr: "Espace de vie propre et lumineux entretenu par Renia Services",
+    en: "Bright, clean living space",
+    fr: "Espace de vie propre et lumineux",
   },
   "/images/hero-home.jpg": {
-    en: "Bright, clean living space maintained by Renia Services",
-    fr: "Espace de vie propre et lumineux entretenu par Renia Services",
+    en: "Bright, clean living space",
+    fr: "Espace de vie propre et lumineux",
   },
   "/images/hero-pro.webp": {
-    en: "Professional space being cleaned by a RENIA Services employee",
-    fr: "Espace professionnel nettoyé par une employée RENIA Services",
+    en: "Clean, modern professional workspace",
+    fr: "Espace professionnel propre et moderne",
+  },
+  "/images/hero-pro.png": {
+    en: "Clean, modern professional workspace",
+    fr: "Espace professionnel propre et moderne",
   },
   "/images/home-card.webp": {
-    en: "RENIA Services employee with a client in a clean, bright home",
-    fr: "Employée RENIA Services avec une cliente dans un intérieur propre et lumineux",
+    en: "Bright, tidy home interior",
+    fr: "Intérieur de maison propre et lumineux",
+  },
+  "/images/home-card.png": {
+    en: "Bright, tidy home interior",
+    fr: "Intérieur de maison propre et lumineux",
   },
   "/images/pro-card.jpg": {
-    en: "Clean professional premises maintained by Renia Services",
-    fr: "Locaux professionnels propres entretenus par Renia Services",
+    en: "Clean professional premises",
+    fr: "Locaux professionnels propres",
   },
   "/images/include-kitchen.webp": {
-    en: "RENIA Services employee cleaning a bright kitchen",
-    fr: "Employée RENIA Services nettoyant une cuisine lumineuse",
+    en: "Clean, bright kitchen",
+    fr: "Cuisine propre et lumineuse",
+  },
+  "/images/include-kitchen.png": {
+    en: "Clean, bright kitchen",
+    fr: "Cuisine propre et lumineuse",
   },
   "/images/include-bathroom.jpg": {
-    en: "Clean bathroom and toilet maintained by Renia Services",
-    fr: "Salle de bain et WC propres entretenus par Renia Services",
+    en: "Clean bathroom and toilet",
+    fr: "Salle de bain et WC propres",
   },
   "/images/include-living.webp": {
-    en: "RENIA Services employee caring for a bright living room",
-    fr: "Employée RENIA Services prenant soin d'un salon lumineux",
+    en: "Bright living room",
+    fr: "Salon lumineux",
+  },
+  "/images/include-living.png": {
+    en: "Bright living room",
+    fr: "Salon lumineux",
   },
   "/images/include-bedroom.webp": {
-    en: "RENIA Services employee preparing a neat bedroom",
-    fr: "Employée RENIA Services préparant une chambre soignée",
+    en: "Neat bedroom",
+    fr: "Chambre soignée",
+  },
+  "/images/include-bedroom.png": {
+    en: "Neat bedroom",
+    fr: "Chambre soignée",
   },
   "/images/include-floors.jpg": {
-    en: "Clean floors and hallway maintained by Renia Services",
-    fr: "Sols et couloir propres entretenus par Renia Services",
+    en: "Clean floors and hallway",
+    fr: "Sols et couloir propres",
   },
   "/images/bin.jpg": {
     en: "Emptying the bin",
     fr: "Vidage de la poubelle",
   },
   "/images/include-ironing.webp": {
-    en: "RENIA employee folding laundry with a client",
-    fr: "Employée RENIA pliant du linge avec une cliente",
+    en: "Folded laundry at home",
+    fr: "Linge plié à domicile",
+  },
+  "/images/include-ironing.png": {
+    en: "Folded laundry at home",
+    fr: "Linge plié à domicile",
   },
   "/images/deep-clean.jpg": {
-    en: "Thorough deep cleaning carried out by Renia Services",
-    fr: "Nettoyage approfondi réalisé par Renia Services",
+    en: "Thorough deep cleaning",
+    fr: "Nettoyage approfondi",
   },
   "/images/pro-offices.webp": {
-    en: "RENIA Services employee cleaning a modern office",
-    fr: "Employée RENIA Services nettoyant un bureau moderne",
+    en: "Clean, modern office workspace",
+    fr: "Bureau propre et moderne",
+  },
+  "/images/pro-offices.png": {
+    en: "Clean, modern office workspace",
+    fr: "Bureau propre et moderne",
   },
   "/images/pro-practices.webp": {
-    en: "RENIA Services employee cleaning a professional practice",
-    fr: "Employée RENIA Services nettoyant un cabinet professionnel",
+    en: "Clean medical practice",
+    fr: "Cabinet médical propre",
+  },
+  "/images/pro-practices.png": {
+    en: "Clean medical practice",
+    fr: "Cabinet médical propre",
   },
   "/images/pro-shops.jpg": {
-    en: "Clean shop premises maintained by Renia Services",
-    fr: "Commerce propre entretenu par Renia Services",
+    en: "Clean shop premises",
+    fr: "Commerce propre",
+  },
+  "/images/shop.png": {
+    en: "Clean shop premises",
+    fr: "Commerce propre",
   },
   "/images/pro-property-managers.webp": {
-    en: "RENIA Services employee maintaining a building common area for property managers",
-    fr: "Employée RENIA Services entretenant les parties communes d'un immeuble pour un syndic",
+    en: "Clean building common area",
+    fr: "Parties communes d'immeuble propres",
+  },
+  "/images/pro-property-managers.png": {
+    en: "Clean building common area",
+    fr: "Parties communes d'immeuble propres",
   },
   "/images/pro-airbnb.jpg": {
-    en: "Short-term rental property prepared by Renia Services",
-    fr: "Logement de location courte durée préparé par Renia Services",
+    en: "Comfortable short-term rental interior",
+    fr: "Intérieur de location courte durée confortable",
+  },
+  "/images/rent.jpg": {
+    en: "Comfortable short-term rental interior",
+    fr: "Intérieur de location courte durée confortable",
   },
   "/images/about.webp": {
-    en: "Home interior maintained by Renia Services",
-    fr: "Intérieur de maison entretenu par Renia Services",
+    en: "Home interior",
+    fr: "Intérieur de maison",
   },
   "/images/about-hero.jpg": {
-    en: "Renia Services team ready to help with a smile",
-    fr: "Équipe Renia Services souriante et prête à vous accompagner",
+    en: "Bright, welcoming interior",
+    fr: "Intérieur lumineux et accueillant",
   },
   "/images/about-mission.jpg": {
-    en: "Renia Services employee delivering careful home cleaning",
-    fr: "Employée Renia Services réalisant un nettoyage soigné à domicile",
+    en: "Careful home cleaning",
+    fr: "Nettoyage soigné à domicile",
   },
   "/images/about-vision.jpg": {
-    en: "Bright, serene home reflecting Renia Services' vision of well-being",
-    fr: "Intérieur lumineux et serein illustrant la vision de bien-être de Renia Services",
+    en: "Bright, serene home interior",
+    fr: "Intérieur de maison lumineux et serein",
   },
   "/images/about-story.jpg": {
-    en: "Renia Services founder and team member in a welcoming home",
-    fr: "Fondatrice et membre de l'équipe Renia Services dans un intérieur accueillant",
+    en: "Welcoming home interior",
+    fr: "Intérieur accueillant",
   },
   "/images/contact-hero.jpg": {
-    en: "Friendly Renia Services contact person ready to answer your request",
-    fr: "Conseillère Renia Services souriante, prête à répondre à votre demande",
+    en: "Welcoming interior",
+    fr: "Intérieur accueillant",
   },
   "/images/contact-whatsapp.jpg": {
-    en: "Contact Renia Services easily on WhatsApp",
-    fr: "Contactez facilement Renia Services sur WhatsApp",
+    en: "Messaging app on a smartphone",
+    fr: "Application de messagerie sur un smartphone",
   },
   "/images/why-team.jpg": {
-    en: "Trusted Renia Services cleaning team",
-    fr: "Équipe de nettoyage Renia Services de confiance",
+    en: "Cleaning team at work",
+    fr: "Équipe de nettoyage au travail",
   },
   "/images/how-1-request.jpg": {
     en: "Customer sending a cleaning quote request",
@@ -148,20 +192,20 @@ export const IMAGE_ALTS: Record<string, BilingualAlt> = {
     fr: "Suivi qualité après une prestation de nettoyage professionnel",
   },
   "/images/airbnb-hero.jpg": {
-    en: "Airbnb property prepared and ready for guests",
-    fr: "Logement Airbnb préparé et prêt à accueillir les voyageurs",
+    en: "Short-term rental interior ready for guests",
+    fr: "Intérieur de location courte durée prêt à accueillir les voyageurs",
   },
   "/images/airbnb-host-spotless.jpg": {
-    en: "Spotless short-term rental for arriving guests",
-    fr: "Logement de location courte durée impeccable pour l'arrivée des voyageurs",
+    en: "Spotless short-term rental interior",
+    fr: "Intérieur de location courte durée impeccable",
   },
   "/images/airbnb-host-timeslots.jpg": {
-    en: "Flexible turnover cleaning between guest stays",
-    fr: "Nettoyage de rotation flexible entre deux séjours",
+    en: "Short-term rental interior between stays",
+    fr: "Intérieur de location courte durée entre deux séjours",
   },
   "/images/airbnb-host-team.jpg": {
-    en: "Dedicated Renia team for short-term rental hosts",
-    fr: "Équipe Renia dédiée aux hôtes de locations courte durée",
+    en: "Comfortable short-term rental interior",
+    fr: "Intérieur de location courte durée confortable",
   },
   "/images/logo.png": {
     en: "Renia Services",

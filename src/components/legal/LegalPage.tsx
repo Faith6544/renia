@@ -9,6 +9,8 @@ import Link from "next/link";
 type LegalSection = {
   title: string;
   paragraphs: string[];
+  /** Optional stable anchor, used by footer links such as /#cookies. */
+  id?: string;
 };
 
 type LegalPageProps = {
@@ -58,7 +60,7 @@ export default function LegalPage({
                 {sections.map((section, index) => (
                   <li key={section.title}>
                     <a
-                      href={`#section-${index + 1}`}
+                      href={`#${section.id ?? `section-${index + 1}`}`}
                       className="inline-flex items-start gap-3 font-semibold text-ink transition-colors hover:text-green-main"
                     >
                       <span className="font-heading text-sm leading-6 text-gold">
@@ -76,7 +78,7 @@ export default function LegalPage({
             {sections.map((section, index) => (
               <article
                 key={section.title}
-                id={`section-${index + 1}`}
+                id={section.id ?? `section-${index + 1}`}
                 className="scroll-mt-28 rounded-lg bg-white p-7 sm:p-10"
               >
                 <div className="flex items-baseline gap-4">

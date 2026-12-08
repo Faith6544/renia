@@ -1,22 +1,25 @@
 ﻿/**
  * Hardcoded image paths (real extensions). Single source of truth for pages.
  * No scanning, no manifest, no dynamic name building.
+ *
+ * High-resolution originals are used wherever they exist so the site keeps the
+ * best possible quality on large screens.
  */
 export const IMG = {
   // core / already-live
   heroHome: "/images/hero-home.jpg",
-  heroPro: "/images/hero-pro.webp",
+  heroPro: "/images/hero-pro.png",
   heroHomeJpg: "/images/hero.jpg.png", // main home hero (do not touch usage)
-  homeCard: "/images/home-card.webp",
+  homeCard: "/images/home-card.png",
   proCard: "/images/pro-card.jpg",
 
   // Renia Home
-  includeKitchen: "/images/include-kitchen.webp",
+  includeKitchen: "/images/include-kitchen.png",
   includeBathroom: "/images/include-bathroom.jpg",
-  includeLiving: "/images/include-living.webp",
-  includeBedroom: "/images/include-bedroom.webp",
+  includeLiving: "/images/include-living.png",
+  includeBedroom: "/images/include-bedroom.png",
   includeFloors: "/images/include-floors.jpg",
-  includeIroning: "/images/include-ironing.webp",
+  includeIroning: "/images/include-ironing.png",
   deepClean: "/images/deep-clean.jpg",
   bin: "/images/bin.jpg",
 
@@ -26,11 +29,11 @@ export const IMG = {
   method2: "/images/method-2-proposal.jpg",
   method3: "/images/method-3-service.jpg",
   method4: "/images/method-4-followup.jpg",
-  proOffices: "/images/pro-offices.webp",
-  proPractices: "/images/pro-practices.webp",
-  proShops: "/images/pro-shops.jpg",
-  proPropertyManagers: "/images/pro-property-managers.webp",
-  proAirbnb: "/images/pro-airbnb.jpg",
+  proOffices: "/images/pro-offices.png",
+  proPractices: "/images/pro-practices.png",
+  proShops: "/images/shop.png",
+  proPropertyManagers: "/images/pro-property-managers.png",
+  proAirbnb: "/images/rent.jpg",
 
   // Airbnb
   airbnbHero: "/images/airbnb-hero.jpg",

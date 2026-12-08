@@ -14,7 +14,7 @@ export default function CgvPage() {
       eyebrow="Cadre contractuel"
       title="Conditions générales de vente"
       intro="Les conditions applicables aux prestations de nettoyage proposées par RENIA SERVICES aux particuliers et aux professionnels."
-      updated="Dernière mise à jour : novembre 2026"
+      updated="Dernière mise à jour : décembre 2026"
       sections={[
         {
           title: "Objet et champ d'application",

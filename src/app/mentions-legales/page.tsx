@@ -14,13 +14,13 @@ export default function MentionsLegalesPage() {
       eyebrow="Informations légales"
       title="Mentions légales"
       intro="Les informations relatives à l'édition et à l'exploitation du site Renia Services."
-      updated="Dernière mise à jour : novembre 2026"
+      updated="Dernière mise à jour : décembre 2026"
       sections={[
         {
           title: "Éditeur du site",
           paragraphs: [
             "Le site reniaservices.fr est édité par RENIA SERVICES, entreprise de nettoyage résidentiel et professionnel.",
-            "Contact : 06 14 38 36 56 — contact@reniaservices.fr.",
+            "Contact : +33 6 14 38 36 56 — contact@reniaservices.fr.",
           ],
         },
         {
@@ -33,7 +33,7 @@ export default function MentionsLegalesPage() {
         {
           title: "Hébergement",
           paragraphs: [
-            "Le site est hébergé par un prestataire technique situé dans l'Union européenne. Les coordonnées complètes de l'hébergeur peuvent être obtenues sur simple demande à contact@reniaservices.fr.",
+            "Le site est hébergé par un prestataire technique. Les coordonnées complètes de l'hébergeur peuvent être obtenues sur simple demande à contact@reniaservices.fr.",
           ],
         },
         {

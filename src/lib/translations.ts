@@ -2,7 +2,7 @@ import { CONTACT_EMAIL, CONTACT_PHONE_DISPLAY } from "@/lib/site";
 
 /**
  * Approved site copy — single source of truth.
- * All UI overrides are applied here; FR is the default language.
+ * All content follows docs/RENIA-SERVICES-website-content.docx.
  */
 const en = {
   // Common
@@ -12,7 +12,6 @@ const en = {
   menuReniaHome: "RENIA HOME",
   menuReniaPro: "RENIA PRO",
   menuAbout: "About",
-  menuWhyRenia: "Why Renia",
   menuContact: "Contact",
   footerDescription: `RENIA SERVICES, residential and professional cleaning. Service area: Yvelines (78). ${CONTACT_PHONE_DISPLAY} · ${CONTACT_EMAIL}.`,
   footerLinks: [
@@ -31,36 +30,39 @@ const en = {
   HeroTitle:
     "Your trusted partner for the upkeep of your living and working spaces.",
   HeroText:
-    "Professional cleaning services tailored to your needs, for individuals and businesses.",
+    "Professional cleaning services tailored to your needs, for individuals and businesses across the Yvelines.",
   HeroButtonPrimary: "Get a free quote",
+  HeroButtonSecondary: "Discover our services",
   YouAre: "You are:",
-  Individual: "Individual: RENIA HOME · Home cleaning",
-  Professional: "Professional: RENIA PRO · Premises and offices",
   AreasTitle: "One contact, two areas of expertise",
   AreasSubtitle: "Choose the service that fits your situation.",
+  individualLabel: "Individual",
+  individualService: "Home cleaning",
+  homeAreaText:
+    "Home cleaning · regular upkeep · one-off cleaning · deep cleaning · ironing.",
+  professionalLabel: "Professional",
+  professionalService: "Premises and offices",
+  proAreaText:
+    "Offices · shops and practices · property managers (syndics) · Airbnb and short-term rentals · business premises · tailor-made solutions.",
   HomeTitle: "RENIA HOME",
-  HomeText:
-    "home cleaning · regular upkeep · one-off cleaning · deep cleaning · ironing.",
-  HomeButton: "Discover RENIA HOME →",
   ProTitle: "RENIA PRO",
-  ProText:
-    "offices · shops and practices · property managers (syndics) · Airbnb and short-term rentals · business premises · tailor-made solutions.",
-  ProButton: "Discover RENIA PRO →",
-  QuoteCard: "Request a Quote",
-  WhyTitle: "Why choose RENIA",
-  Why1: "Eco-friendly products: eco-friendly products available as an option, on request.",
-  Why2: "Professionalism and reliability: organised, supervised teams.",
-  Why3: "Personalised service: services adapted to your needs.",
-  Why4: "Flexibility: solutions adapted to your pace and constraints.",
-  Why5: "Proximity: a local company, close to its customers.",
-  HowTitle: "How it works",
-  How1: "Request your quote: describe your need.",
-  How2: "Assessment: RENIA reviews your request.",
-  How3: "Proposal: you receive a tailored proposal.",
-  How4: "Scheduling: the service is scheduled.",
-  How5: "Service: the RENIA team comes to you.",
-  How6: "Follow-up: quality and your satisfaction are followed up.",
+  HomeButton: "Discover RENIA HOME",
+  ProButton: "Discover RENIA PRO",
+  QuoteCard: "Request a quote",
 
+  sap: {
+    eyebrow: "Tax advantage",
+    title: "Personal services (SAP)",
+    points: [
+      "50% tax credit* subject to eligibility conditions.",
+      "Avance immédiate for eligible customers.",
+    ],
+    cta: "Learn more",
+    note: "*Applies to eligible personal-service work, under current regulations. The avance immédiate is offered only where RENIA SERVICES holds the required Urssaf authorisation.",
+  },
+
+  whyEyebrow: "Our commitments",
+  whyTitle: "Why choose RENIA",
   whyPillars: [
     {
       title: "Eco-friendly products",
@@ -85,56 +87,31 @@ const en = {
   ],
 
   homeHow: {
-    eyebrow: "How it works",
-    title: "From first message to a space that feels cared for.",
-    intro:
-      "Four simple steps, one dedicated contact, and no obligation until everything feels right.",
+    title: "How it works",
     steps: [
       {
         title: "Request a quote",
-        body: "Tell us about your space, your needs and the frequency you have in mind.",
+        body: "Describe your need.",
       },
       {
-        title: "Receive a proposal",
-        body: "We review your request and send a clear, tailored quote.",
+        title: "Assessment",
+        body: "RENIA reviews your request.",
       },
       {
-        title: "Confirm your request",
-        body: "Choose your date and time. We confirm the details with you.",
+        title: "Proposal",
+        body: "You receive a tailored proposal.",
       },
       {
-        title: "Enjoy your space",
-        body: "Our team takes care of everything, then we follow up on quality.",
-      },
-    ],
-  },
-
-  reviews: {
-    eyebrow: "Customer reviews",
-    title: "Cared-for spaces, happy clients.",
-    intro: "A selection of feedback from homes and businesses we look after.",
-    googleLabel: "Google Reviews",
-    googleValue: "5.0",
-    googleNote:
-      "Read our latest reviews and share your experience on Google.",
-    items: [
-      {
-        name: "Claire M.",
-        meta: "RENIA HOME",
-        quote:
-          "The team is punctual, discreet and incredibly thorough. My home has never felt so calm and cared for.",
+        title: "Scheduling",
+        body: "The service is scheduled.",
       },
       {
-        name: "Thomas L.",
-        meta: "RENIA PRO",
-        quote:
-          "Clear quote, reliable schedule and a spotless office every week. Exactly what a growing team needs.",
+        title: "Service",
+        body: "The RENIA team comes to you.",
       },
       {
-        name: "Sophie R.",
-        meta: "Short-term rentals",
-        quote:
-          "Fast, meticulous turnarounds between guests. The photo report gives me complete peace of mind.",
+        title: "Follow-up",
+        body: "Quality and your satisfaction are followed up.",
       },
     ],
   },
@@ -143,7 +120,7 @@ const en = {
     eyebrow: "Good to know",
     title: "Frequently asked questions.",
     intro:
-      "Everything you need to know about our services and the way we work. If your question is not here, we are one message away.",
+      "Everything you need to know about our services and the way we work. If your question is not here, contact us.",
     items: [
       {
         question: "How do I ask for a quote?",
@@ -161,19 +138,19 @@ const en = {
           "Yes, we offer eco-friendly cleaning products as an option. Mention it in your quote request.",
       },
       {
-        question: "Do I need to be present during the visit?",
-        answer:
-          "[To complete: client presence, key handover, access to the home.]",
-      },
-      {
-        question: "What if I need to cancel or postpone a visit?",
-        answer:
-          "[To complete according to the terms of sale: notice period, cancellation conditions.]",
-      },
-      {
         question: "Which towns do you cover?",
         answer:
-          "We work in Ablis, Rambouillet, Versailles and Saint-Quentin. Your town is not named? Ask us, we look at every situation.",
+          "We work in the Yvelines, notably Ablis, Rambouillet, Versailles and Saint-Quentin-en-Yvelines. Your town is not named? Ask us, we look at every situation.",
+      },
+      {
+        question: "Do you also work with businesses?",
+        answer:
+          "Yes. RENIA PRO cleans offices, practices, shops, co-ownership common areas and short-term rentals, and works with property managers.",
+      },
+      {
+        question: "What are personal services (SAP)?",
+        answer:
+          "Personal services are services provided at your home to make daily life easier, such as cleaning, housekeeping or ironing. RENIA HOME offers them within the French personal services framework.",
       },
     ],
     seeAll: "See all FAQs",
@@ -186,18 +163,16 @@ const en = {
   about: {
     eyebrow: "About us",
     title: "About RENIA SERVICES",
-    intro: "A local cleaning company serving individuals and businesses.",
+    intro:
+      "A local cleaning company serving individuals and businesses in the Yvelines.",
     missionEyebrow: "Our mission",
     mission:
       "To look after your living and working spaces with care, so that you find healthy, serene and naturally welcoming places.",
-    valuesEyebrow: "What guides us",
     valuesTitle: "Our values",
-    valuesIntro:
-      "Every visit is built on the same simple principles, whether we are looking after a family home or a business premises.",
     values: [
       {
         title: "Reliability",
-        body: "We keep our promises and our schedules.",
+        body: "We keep our commitments and our schedules.",
       },
       {
         title: "Professionalism",
@@ -205,7 +180,7 @@ const en = {
       },
       {
         title: "Proximity",
-        body: "A local company.",
+        body: "A local company, in the Yvelines.",
       },
       {
         title: "Respect",
@@ -217,90 +192,52 @@ const en = {
       },
     ],
     visionEyebrow: "Our vision",
-    visionTitle: "A recognised local cleaning company.",
     visionBody:
       "In the medium term, RENIA SERVICES aims to become a recognised player in the cleaning sector in its local area, thanks to the quality of its services, customer loyalty and gradual growth in its activity.",
-    storyEyebrow: "Our story",
-    storyTitle: "Our story",
-    storyBody:
-      "RENIA SERVICES is a cleaning company based in the Yvelines. With RENIA HOME, we look after individuals. With RENIA PRO, we look after businesses.\n\nOur aim is simple: that you find healthy, serene and naturally welcoming places, at home and in your premises. We work with organised, supervised teams, and we adapt each service to your needs.",
-    storyNote: "RENIA SERVICES",
-    brandsEyebrow: "One brand, two areas of expertise",
-    brandsTitle: "One brand, two areas of expertise",
-    brands: [
-      {
-        title: "RENIA HOME",
-        body: "home cleaning and services for individuals.",
-      },
-      {
-        title: "RENIA PRO",
-        body: "cleaning of offices, practices, shops, property managers and short-term rentals.",
-      },
-    ],
-    ctaEyebrow: "Let’s work together",
+    brandEyebrow: "Our services",
+    brandTitle: "One brand, two areas of expertise",
+    brandHomeTitle: "RENIA HOME",
+    brandHomeBody:
+      "Home cleaning and services for individuals, within the personal services framework.",
+    brandProTitle: "RENIA PRO",
+    brandProBody:
+      "Cleaning for offices, practices, shops, property managers and short-term rentals.",
+    ctaEyebrow: "Your project",
     ctaTitle: "Let’s work together.",
-    ctaText: "Get a quote.",
+    ctaText: "Tell us what you need and we will get back to you.",
     cta: "Get a quote",
   },
 
   contact: {
     eyebrow: "Get in touch",
     title: "Contact",
-    intro:
-      "A question, a quote request or a specific need? Write to us. We reply within one business day.",
-    detailsEyebrow: "Contact information",
-    detailsTitle: "We are close by.",
+    intro: "A question, a quote request or a specific need? Write to us.",
+    detailsEyebrow: "Practical information",
+    detailsTitle: "Contact information",
     areaLabel: "Service area",
     areaValue: "Yvelines (78)",
     phoneLabel: "Phone",
     phoneValue: CONTACT_PHONE_DISPLAY,
     emailLabel: "Email",
     emailValue: CONTACT_EMAIL,
-    hoursLabel: "Opening hours",
-    hoursValue: "Monday – Saturday · 8am – 6pm",
     whatsappTitle: "Prefer WhatsApp?",
     whatsappText:
-      "Send us a message directly. It is the quickest way to reach us and to share photos of your space.",
+      "Send us a message on WhatsApp and we will reply as soon as possible.",
     whatsappButton: "Message us on WhatsApp",
-    whatsappPrefill:
-      "Hello Renia Services, I would like more information about your cleaning services.",
-    floatingWhatsapp: "WhatsApp us",
     formEyebrow: "Write us",
     formTitle: "Tell us about your project.",
     formIntro:
-      "Fill in the form and send us your message. We reply within one business day.",
-    form: {
-      name: "Name",
-      namePlaceholder: "Your full name",
-      email: "Email",
-      emailPlaceholder: "you@example.com",
-      phone: "Phone",
-      phonePlaceholder: "+33 6 00 00 00 00",
-      subject: "Subject",
-      subjectPlaceholder: "Quote request, question, partnership…",
-      message: "Message",
-      messagePlaceholder:
-        "Tell us about your space, its size and how often you would like us to visit.",
-      required: "Required fields",
-      submit: "Send",
-      successTitle: "Message sent",
-      successBody:
-        "Thank you — your email has been sent to the RENIA team. We will reply within one business day.",
-      whatsappStep:
-        "We will also notify you on WhatsApp as soon as your request is received.",
-      error:
-        "We could not send your email. Please try again or contact us directly.",
-    },
+      "Fill in the form and send us your request. We review it and come back with a tailored proposal.",
   },
 
   recruitment: {
     eyebrow: "Recruitment",
     title: "Join the RENIA team.",
     intro:
-      "We are recruiting cleaning staff, for work in private homes (RENIA HOME) and business premises (RENIA PRO).",
+      "We are recruiting cleaning staff in the Yvelines, for work in private homes (RENIA HOME) and business premises (RENIA PRO).",
     lookingTitle: "What we are looking for",
     looking:
-      "a taste for careful work and attention to detail; punctuality and reliability; good relations with customers; respect for instructions and the equipment entrusted to you.",
+      "A taste for careful work and attention to detail; punctuality and reliability; good relations with customers; respect for instructions and the equipment entrusted to you.",
     cta: "Apply",
   },
 
@@ -319,184 +256,209 @@ const en = {
     phoneError: "Please enter a valid French phone number",
     email: "Email",
     emailPlaceholder: "jane@example.com",
+    emailError: "Please enter a valid email address.",
     postalCode: "Postal code",
     postalCodePlaceholder: "78000",
     postalCodeError: "Please enter a valid 5-digit French postal code",
-    city: "City",
+    city: "Town",
     cityPlaceholder: "Versailles",
-    propertyDetails: "What is your property type?",
-    apartment: "Apartment",
-    house: "House",
-    surfaceArea: "What is the surface area?",
-    surfacePlaceholder: "70",
-    bathrooms: "How many bathrooms/shower rooms?",
-    bathroomsPlaceholder: "2",
     yourNeeds: "Your needs",
-    serviceType: "Service type",
-    services: [
-      "Regular cleaning",
-      "One-off cleaning",
-      "Ironing",
-      "Deep cleaning",
-      "Other",
-    ],
+    organisationSection: "Organisation",
+    premisesSection: "Premises",
+    availabilitySection: "Frequency and availability",
+    usefulSection: "Useful information",
+    serviceType: "Type of service",
+    services: ["Home cleaning", "Ironing", "Deep cleaning", "Other"],
     frequency: "Frequency",
     frequencies: [
       "Once",
       "Every week",
       "Every two weeks",
-      "Every three weeks",
       "Once a month",
       "I don't know yet",
     ],
     comments: "Comments or additional information",
     commentsPlaceholder: "Anything useful (size, access, pets, frequency)…",
-    ironing: "Ironing",
-    ironingLabel: "I would also like an ironing service",
-    startDate: "Preferred start date",
-    hours: "Possible hours",
-    hoursPlaceholder: "E.g. after 6pm, before 8am",
-    siteVisit: "Site visit",
-    siteVisitLabel: "I would like a site visit",
-    specialNeeds: "Special needs",
-    specialNeedsPlaceholder: "Anything useful (access, constraints, expectations)…",
-    ackTitle: "Acknowledgement",
-    ackText: "I have read and agree to the privacy policy.",
-    submitBtn: "Submit my request",
+    ironingLabel: "I would also like ironing",
+    taxAdvantage: "Tax advantage (optional)",
+    taxAdvantages: [
+      "Tax credit",
+      "Avance immédiate",
+      "I don't know",
+      "Not concerned",
+    ],
+    sapNote:
+      "Personal services: the 50% tax credit and the avance immédiate apply subject to eligibility conditions. We explain this in our proposal.",
+    homeServiceOther: "Please specify your need",
+    ackTitle: "Consent",
+    ackText:
+      "I agree that RENIA SERVICES uses this information to reply to my quote request.",
+    submitBtn: "Get my free quote",
+    submitProBtn: "Request a professional quote",
     organisationName: "Organisation name",
     organisationPlaceholder: "Company name",
     sector: "Sector",
     sectors: [
       "Offices",
-      "Shops",
-      "Practices",
-      "Property managers",
-      "Airbnb and short-term rentals",
+      "Shop",
+      "Medical or paramedical practice",
+      "Legal or accounting practice",
+      "Property manager",
+      "Airbnb / short-term rental",
       "Other",
     ],
+    sectorOther: "Please specify your sector",
+    sectorOtherPlaceholder: "Your sector",
     role: "Role",
     rolePlaceholder: "Manager",
     address: "Address",
     addressPlaceholder: "12 Rose Street",
+    surfaceArea: "Approximate surface area (m²)",
+    surfacePlaceholder: "120",
+    proServices: [
+      "Regular cleaning",
+      "Preparing a property between stays (Airbnb)",
+      "One-off cleaning",
+      "Restoration or end-of-works cleaning",
+      "Window cleaning",
+      "Other or tailor-made",
+    ],
+    serviceOther: "Please specify the service",
+    serviceOtherPlaceholder: "Your need",
+    proFrequencies: [
+      "One-off",
+      "Weekly",
+      "Several times a week",
+      "Monthly",
+      "To be agreed",
+    ],
+    startDate: "Preferred start date (optional)",
+    hours: "Possible service hours",
+    hoursPlaceholder: "E.g. before 8am, after 6pm",
+    siteVisit: "Site visit",
+    siteVisitLabel: "I would like a site visit",
+    specialNeeds: "Special needs (optional)",
+    specialNeedsPlaceholder: "Anything useful (access, constraints, expectations)…",
     requiredError: "Please complete all required fields.",
-    emailError: "Please enter a valid email address.",
-    consentError: "Please acknowledge the privacy policy.",
+    consentError: "Please confirm your consent.",
     surfaceError: "Please enter a valid surface area.",
-    bathroomsError: "Please enter a valid number of bathrooms.",
     choiceTitle: "You are:",
     choiceHome: "Individual (RENIA HOME)",
     choicePro: "Professional (RENIA PRO)",
     free: "The quote is free and with no commitment.",
     confirmation:
       "Thank you, your request has been received. The RENIA team is looking at your need and will come back with a tailored proposal.",
+    yes: "Yes",
+    no: "No",
+    requestHome: "RENIA HOME quote request",
+    requestPro: "RENIA PRO quote request",
+    whatsappButton: "Send on WhatsApp",
+    whatsappNote: "You can send your request to us on WhatsApp.",
+    emailFailed:
+      "Your request could not be sent by email. Send it on WhatsApp so we can process it.",
     send: "Send",
     sending: "Sending…",
     error:
-      "We could not save your request. Please try again or contact us directly.",
-    whatsapp: {
-      homeTemplate: `Good day ma,
-
-My name is {fullName}. You can also reach me by email at {email} or on {phone}.
-
-I am inquiring about a RENIA HOME service: {serviceType}, for my {propertyType} in {city} ({postalCode}).
-
-My request details:
-- Surface area: {surface} m²
-- Bathrooms / shower rooms: {bathrooms}
-- Frequency: {frequency}
-{ironingLine}
-{commentsLine}
-
-Thank you, and have a good day.`,
-      homeIroningLine: "- Ironing: yes",
-      homeCommentsLine: "- Comments: {comments}",
-      proTemplate: `Good day ma,
-
-My name is {fullName}{role}, from {organisationName} ({sector}). You can also reach me by email at {email} or on {phone}.
-
-I am inquiring about a RENIA PRO service: {serviceType}, for our premises at {address}, {postalCode} {city}.
-
-My request details:
-- Approximate surface area: {surface} m²
-- Frequency: {frequency}
-{startDateLine}
-{hoursLine}
-{siteVisitLine}
-{specialNeedsLine}
-
-Thank you, and have a good day.`,
-      proRole: ", {role}",
-      proStartDateLine: "- Preferred start date: {startDate}",
-      proHoursLine: "- Possible hours: {hours}",
-      proSiteVisitLine: "- Site visit: {siteVisit}",
-      proSpecialNeedsLine: "- Special needs: {specialNeeds}",
-      yes: "yes",
-      no: "no",
-      button: "Open WhatsApp",
-      step: "Last step: tap Send in WhatsApp to deliver your request.",
-      emailFailed:
-        "The email could not be sent, but you can still send your request via WhatsApp.",
-    },
+      "We could not send your request. Please try again or contact us directly.",
   },
 
   reniaHome: {
     eyebrow: "RENIA HOME",
     title: "What our home cleaning includes",
-    intro: "A clear room-by-room list, so you know exactly what to expect.",
-    heroPrimary: "Get a quote",
-    heroSecondary: "See what is included",
-    includedEyebrow: "Room by room",
-    includedTitle: "What our home cleaning includes",
-    includedIntro:
+    intro:
+      "Regular or one-off cleaning, room by room, plus deep cleaning and ironing.",
+    heroPrimary: "Request a quote",
+    heroSecondary: "See our services",
+    servicesTitle: "Our services",
+    servicesIntro:
       "A clear room-by-room list, so you know exactly what to expect.",
-    rooms: [
+    services: [
       {
         title: "Kitchen",
-        body: "worktop, sink, outside of cabinets and appliances, hob, floors.",
+        body: "Worktop, sink, outside of cabinets and appliances, hob and floors.",
         image: "/images/include-kitchen.png",
+        icon: "kitchen" as const,
       },
       {
         title: "Bathroom and toilet",
-        body: "basin, shower or bath, mirrors, sanitary ware, tiles, floors.",
+        body: "Basin, shower or bath, mirrors, sanitary ware, tiles and floors.",
         image: "/images/include-bathroom.jpg",
+        icon: "bathroom" as const,
       },
       {
         title: "Bedrooms",
-        body: "dusting, surfaces and furniture, floors, airing the bed if agreed.",
+        body: "Dusting, surfaces and furniture, floors, and airing the bed if agreed.",
         image: "/images/include-bedroom.png",
+        icon: "bedroom" as const,
       },
       {
         title: "Living room and living areas",
-        body: "dusting, surfaces, accessible sofas and furniture, floors.",
+        body: "Dusting, surfaces, accessible sofas and furniture, and floors.",
         image: "/images/include-living.png",
+        icon: "living" as const,
       },
       {
         title: "Entrance and corridors",
-        body: "floors, accessible skirting boards, handles and switches.",
+        body: "Floors, accessible skirting boards, handles and switches.",
         image: "/images/include-floors.jpg",
+        icon: "entrance" as const,
       },
       {
         title: "Bins",
-        body: "emptying the bins and putting in a clean bag.",
+        body: "Emptying the bins and putting in a clean bag.",
         image: "/images/bin.jpg",
+        icon: "bins" as const,
+      },
+      {
+        title: "Deep cleaning",
+        body: "A more thorough clean adapted to your home, including areas that are hard to reach during routine cleaning. Quoted separately after a conversation with you.",
+        image: "/images/deep-clean.jpg",
+        icon: "deep" as const,
+      },
+      {
+        title: "Ironing",
+        body: "Your laundry ironed with care, at your home. Add ironing to your cleaning by ticking the box in your quote request and giving the approximate amount in the comments.",
+        image: "/images/include-ironing.png",
+        icon: "ironing" as const,
       },
     ],
-    extrasEyebrow: "Beyond the routine",
-    extrasTitle: "Deep clean & ironing",
-    deepTitle: "For a deep clean",
-    deepBody:
-      "a more thorough clean adapted to your home; areas that are hard to reach during routine cleaning; a priced service, quoted separately after a conversation with you.",
-    deepImage: "/images/deep-clean.jpg",
-    extrasTitleAddition: "What you can ask for in addition",
-    extrasBody:
-      "ironing; eco-friendly cleaning products, offered as an option; a special request, to be specified in your quote.",
-    ironTitle: "Ironing",
-    ironBody:
-      "Your laundry ironed with care, at your home. Add ironing to your cleaning by ticking the box in your quote request, and give the approximate amount in the comments.",
-    ironImage: "/images/include-ironing.png",
-    faqEyebrow: "RENIA HOME FAQ",
+    extrasNote:
+      "You can also ask for eco-friendly cleaning products, offered as an option, or a special request to be specified in your quote.",
+    sapEyebrow: "Tax advantage",
+    sapTitle: "Personal services and tax credit",
+    sapBody:
+      "RENIA HOME offers home cleaning and ironing within the French personal services (services à la personne) framework.",
+    sapPoints: [
+      "50% tax credit*: home cleaning and ironing may qualify for the personal-services tax credit, subject to eligibility conditions.",
+      "Avance immédiate: for eligible customers, the tax credit is deducted straight away, without waiting for the income tax return.",
+    ],
+    sapNote:
+      "*Depending on your situation and current regulations, up to an annual ceiling. We tell you what applies in your quote. The avance immédiate is offered only where RENIA SERVICES holds the required Urssaf authorisation.",
+    benefitsTitle: "Why choose RENIA HOME?",
+    benefits: [
+      { label: "Organised, supervised teams", icon: "trust" as const },
+      { label: "Eco-friendly products, optional on request", icon: "products" as const },
+      { label: "A frequency that suits you", icon: "flexible" as const },
+      { label: "A local company in the Yvelines", icon: "local" as const },
+    ],
+    faqEyebrow: "Good to know",
     faqTitle: "RENIA HOME FAQ",
     faqs: [
+      {
+        question: "What are personal services (SAP)?",
+        answer:
+          "They are services provided at your home to make daily life easier, such as cleaning, housekeeping or ironing. RENIA HOME offers them within the French personal services (services à la personne) framework.",
+      },
+      {
+        question: "Can I benefit from the 50% tax credit?",
+        answer:
+          "The tax credit equals 50% of the eligible expenses you have actually paid, up to an annual ceiling. It depends on your situation and the type of service: not every service is eligible. We tell you what applies to your request in our proposal, and we give you the documents you need for your income tax return.",
+      },
+      {
+        question: "What is the avance immédiate?",
+        answer:
+          "It is a free, optional service: the tax credit is deducted immediately instead of waiting for your income tax return the following year. You then only pay the part that remains your responsibility. It is for eligible customers, who must register for the service. The avance immédiate is offered only where RENIA SERVICES holds the required Urssaf authorisation; we confirm this in your proposal.",
+      },
       {
         question: "How do I ask for a quote?",
         answer:
@@ -513,194 +475,181 @@ Thank you, and have a good day.`,
           "Yes, we offer eco-friendly cleaning products as an option. Mention it in your quote request.",
       },
       {
-        question: "Do I need to be present during the visit?",
-        answer:
-          "[To complete: client presence, key handover, access to the home.]",
-      },
-      {
-        question: "What if I need to cancel or postpone a visit?",
-        answer:
-          "[To complete according to the terms of sale: notice period, cancellation conditions.]",
-      },
-      {
         question: "Which towns do you cover?",
         answer:
-          "We work in Ablis, Rambouillet, Versailles and Saint-Quentin. Your town is not named? Ask us, we look at every situation.",
+          "We work in the Yvelines, notably Ablis, Rambouillet, Versailles and Saint-Quentin-en-Yvelines. Your town is not named? Ask us, we look at every situation.",
       },
     ],
-    ctaEyebrow: "Ready when you are",
+    ctaEyebrow: "Your project",
     ctaTitle: "Ready to ask for your quote?",
-    ctaText: "Get a quote.",
+    ctaText: "Tell us about your home and your needs.",
     cta: "Get a quote",
   },
 
   reniaPro: {
-    eyebrow: "RENIA PRO",
     title: "RENIA PRO: cleaning for your business premises.",
     intro:
-      "Offices, practices, shops, property managers, short-term rentals: a service adapted to each place.",
+      "Offices, practices, shops, co-ownerships and short-term rentals: a service adapted to each place. We also work with property managers.",
     heroPrimary: "Request a professional quote",
-    heroSecondary: "Professional services",
+    heroSecondary: "Our sectors",
     sectorsEyebrow: "Professional services",
-    sectorsTitle: "A team that understands your environment.",
-    sectorsIntro:
-      "Offices, practices, shops, property managers, short-term rentals: a service adapted to each place.",
+    sectorsTitle: "Our sectors",
     sectors: [
       {
         title: "Offices",
-        body: "regular cleaning of your workspaces, according to your hours.",
+        body: "Regular cleaning of your workspaces, according to your hours.",
         image: "/images/pro-offices.png",
       },
       {
-        title: "Medical, legal and accounting practices",
-        body: "a discreet service adapted to the constraints of your activity.",
+        title: "Medical practices",
+        body: "A discreet service adapted to the constraints of your medical practice.",
         image: "/images/pro-practices.png",
       },
       {
+        title: "Legal and accounting practices",
+        body: "A discreet service adapted to the constraints of your legal or accounting practice.",
+        image: "",
+      },
+      {
         title: "Shops",
-        body: "clean premises to welcome your customers.",
-        image: "/images/pro-shops.jpg",
+        body: "Clean premises to welcome your customers.",
+        image: "/images/shop.png",
       },
       {
         title: "Property managers (syndics) and co-ownerships",
-        body: "cleaning of common areas, at a rhythm agreed with you.",
+        body: "Cleaning of common areas, at a frequency agreed with you.",
         image: "/images/pro-property-managers.png",
       },
       {
         title: "Airbnb and short-term rentals",
-        body: "preparing properties between stays (link to the dedicated page).",
-        image: "/images/pro-airbnb.jpg",
+        body: "Preparing properties between stays.",
+        image: "/images/rent.jpg",
+        href: "/renia-pro/airbnb",
       },
       {
         title: "Other business premises",
-        body: "a tailor-made solution according to your need.",
-        // No new photo was supplied for this card.
+        body: "A tailor-made solution to suit your needs.",
         image: "",
       },
     ],
-    tailorEyebrow: "A tailor-made solution",
+    tailorEyebrow: "Our approach",
     tailorTitle: "A tailor-made solution",
     tailorBody:
-      "adapted frequency (one-off, weekly, several times a week); adapted hours (before opening, during the day or after closing); a site visit to prepare a precise quote; an identified contact for follow-up.",
-    tailorBullet1: "adapted frequency (one-off, weekly, several times a week)",
-    tailorBullet2:
-      "adapted hours (before opening, during the day or after closing)",
-    tailorBullet3: "a site visit to prepare a precise quote",
-    tailorBullet4: "an identified contact for follow-up",
+      "We adapt the frequency, the hours and the scope of the service to your premises and your constraints.",
+    tailorBullets: [
+      "A frequency that suits you: one-off, weekly or several times a week.",
+      "Hours that fit your activity: before opening, during the day or after closing.",
+      "A site visit to prepare a precise quote.",
+      "A single contact for follow-up.",
+    ],
     methodEyebrow: "Our method",
-    methodTitle: "Our method",
+    methodTitle: "From first contact to follow-up",
     methodSteps: [
-      { title: "Visit and assessment", body: "Visit and assessment." },
+      {
+        title: "Visit and assessment",
+        body: "We visit your premises and assess your needs.",
+      },
       {
         title: "Proposal",
-        body: "a tailored quote, with no commitment.",
+        body: "You receive a tailored quote, with no commitment.",
       },
       {
         title: "Service",
-        body: "Service according to the agreed schedule.",
+        body: "We carry out the service according to the agreed schedule.",
       },
       {
         title: "Follow-up",
-        body: "we stay available to adjust the service.",
+        body: "We stay available to adjust the service.",
       },
     ],
-    airbnbEyebrow: "Airbnb and short-term rentals",
-    airbnbTitle:
-      "Airbnb and short-term rentals: properties ready for your next guests.",
-    airbnbBody:
-      "RENIA PRO prepares your property between stays, so every arrival goes well.",
-    airbnbBullet1:
-      "A spotless property: careful preparation between each departure and arrival.",
-    airbnbBullet2:
-      "Suitable time slots: we organise around your departure and arrival times.",
-    airbnbBullet3:
-      "A single contact: a local team that you can easily reach.",
-    airbnbServicesTitle: "Our services",
-    airbnbServices: [
-      "preparing the property between stays",
-      "restoring it before a first rental",
-      "regular cleaning according to your booking rhythm",
-      "a tailor-made solution for your property",
-    ],
-    airbnbHowTitle: "How it works",
-    airbnbHow: [
-      "You describe your property.",
-      "We study your need (a visit may be offered).",
-      "You receive a proposal.",
-      "We come between each stay.",
-    ],
-    airbnbCta: "Request a quote",
-    ctaEyebrow: "Let’s talk",
+    ctaEyebrow: "Your project",
     ctaTitle: "Let’s talk about your premises.",
-    ctaText: "Request a professional quote.",
+    ctaText: "Tell us about your premises, your hours and your constraints.",
     cta: "Request a professional quote",
-  },
-
-  showcase: {
-    eyebrow: "Two services, one standard",
-    title: "Care for your home and your business.",
-    intro:
-      "RENIA HOME looks after private homes, RENIA PRO supports businesses. The same attention to detail, whatever the space.",
-    homeTitle: "RENIA HOME",
-    homeSubtitle: "Home cleaning",
-    homeImageAlt: "RENIA Services employee with a client in a clean, bright home",
-    homeServicesTitle: "Home services",
-    homeServices: [
-      "Home cleaning",
-      "Regular upkeep",
-      "One-off cleaning",
-      "Deep cleaning",
-      "Ironing",
-    ],
-    homeCta: "Discover RENIA HOME",
-    centerEyebrow: "Why Renia",
-    centerTitle: "Why choose RENIA",
-    centerText:
-      "A trained, supervised team that treats your space as if it were their own.",
-    centerImageAlt: "A clean, bright interior",
-    engagements: [
-      { title: "Eco-friendly", body: "Products offered as an option." },
-      { title: "Quality", body: "A clear checklist on every visit." },
-      { title: "Trained team", body: "Organised, supervised teams." },
-      { title: "Flexibility", body: "Schedules built around you." },
-    ],
-    proTitle: "RENIA PRO",
-    proSubtitle: "Professional cleaning",
-    proImageAlt: "A bright, clean professional office",
-    proSectorsTitle: "Professional services",
-    proSectors: [
-      "Offices",
-      "Practices",
-      "Shops",
-      "Property managers",
-      "Airbnb and short-term rentals",
-      "Business premises",
-    ],
-    proCta: "Discover RENIA PRO",
-  },
-
-  contactCard: {
-    eyebrow: "Renia Services",
-    title: "Let’s stay in touch",
-    phoneLabel: "Phone",
-    emailLabel: "Email",
-    websiteLabel: "Website",
-    website: "reniaservices.fr",
-    qrLabel: "Scan the QR code to save our details.",
-    qrPlaceholder: "QR code coming soon",
-    tagline: "Healthy, serene and naturally welcoming spaces.",
-    signature: "RENIA SERVICES",
-    cta: "Contact us",
+    airbnbPage: {
+      eyebrow: "Airbnb and short-term rentals",
+      title:
+        "Airbnb and short-term rentals: properties ready for your next guests.",
+      intro:
+        "RENIA PRO prepares your property between stays, so every arrival goes well.",
+      primary: "Request an Airbnb quote",
+      secondary: "Back to RENIA PRO",
+      hostEyebrow: "For hosts",
+      hostTitle: "What matters to a host",
+      hostItems: [
+        {
+          title: "A spotless property",
+          body: "Careful preparation between each departure and arrival.",
+          image: "/images/airbnb-host-spotless.jpg",
+        },
+        {
+          title: "Suitable time slots",
+          body: "We organise around your departure and arrival times.",
+          image: "/images/airbnb-host-timeslots.jpg",
+        },
+        {
+          title: "A single contact",
+          body: "A local team in the Yvelines that you can easily reach.",
+          image: "/images/airbnb-host-team.jpg",
+        },
+      ],
+      servicesTitle: "Our services",
+      services: [
+        "Preparing the property between stays.",
+        "Restoring it before a first rental.",
+        "Regular cleaning according to your booking rhythm.",
+        "A tailor-made solution for your property.",
+      ],
+      howTitle: "How it works",
+      howSteps: [
+        "You describe your property.",
+        "We study your need (a visit may be offered).",
+        "You receive a proposal.",
+        "We come between each stay.",
+      ],
+      formEyebrow: "Airbnb quote",
+      formTitle: "Request a quote for your property.",
+      formIntro:
+        "Tell us about your property and your booking rhythm. We review your request and come back with a tailored proposal.",
+      propertyTown: "Town of the property",
+      propertyTownPlaceholder: "Versailles",
+      propertyCount: "Number of properties",
+      propertyCounts: ["1", "2 to 3", "4 or more"],
+      propertySize: "Property size",
+      propertySizes: [
+        "Studio",
+        "2 rooms",
+        "3 rooms",
+        "4 rooms or more",
+        "House",
+      ],
+      propertyFrequency: "Frequency",
+      propertyFrequencies: [
+        "Between each stay",
+        "Weekly",
+        "One-off",
+        "To be agreed",
+      ],
+      platform: "Platform (optional)",
+      platforms: ["Airbnb", "Booking", "Several", "Other"],
+      notesPlaceholder:
+        "Arrival and departure times, access to the property, linen…",
+      submit: "Get my Airbnb quote",
+      requestLabel: "Airbnb quote request",
+      ctaEyebrow: "Your next arrival",
+      ctaTitle: "Let’s prepare your property.",
+      ctaText: "Tell us about your property and your booking rhythm.",
+      cta: "Request an Airbnb quote",
+    },
   },
 
   gallery: {
-    eyebrow: "Recent work",
-    title: "Our gallery.",
-    intro: "A look at the homes, offices and rentals we care for.",
-    recentTitle: "Recent work",
-    recentIntro: "A glimpse of the spaces we look after.",
-    viewAll: "View full gallery",
-    empty: "Fresh photos and videos are on their way.",
+    eyebrow: "Our services",
+    title: "Gallery.",
+    intro: "Images illustrating our home and professional cleaning services.",
+    recentTitle: "Our services in pictures",
+    viewAll: "View the gallery",
+    empty: "New photos and videos are on their way.",
     close: "Close",
     previous: "Previous",
     next: "Next",
@@ -711,10 +660,8 @@ Thank you, and have a good day.`,
     ctaText:
       "Tell us about your space and we will suggest the right service, clearly and without obligation.",
     cta: "Request a quote",
-    setup:
-      "The gallery will appear once media is uploaded.",
+    setup: "The gallery will appear once media is uploaded.",
   },
-
 };
 
 const fr: typeof en = {
@@ -725,7 +672,6 @@ const fr: typeof en = {
   menuReniaHome: "RENIA HOME",
   menuReniaPro: "RENIA PRO",
   menuAbout: "À propos",
-  menuWhyRenia: "Pourquoi Renia",
   menuContact: "Contact",
   footerDescription: `RENIA SERVICES, nettoyage résidentiel et professionnel. Zone d’intervention : Yvelines (78). ${CONTACT_PHONE_DISPLAY} · ${CONTACT_EMAIL}.`,
   footerLinks: [
@@ -744,38 +690,39 @@ const fr: typeof en = {
   HeroTitle:
     "Votre partenaire de confiance pour l’entretien de vos espaces de vie et de travail.",
   HeroText:
-    "Des prestations de nettoyage professionnelles, adaptées à vos besoins, pour les particuliers comme pour les professionnels.",
+    "Des prestations de nettoyage professionnelles, adaptées à vos besoins, pour les particuliers comme pour les professionnels des Yvelines.",
   HeroButtonPrimary: "Obtenir un devis gratuit",
+  HeroButtonSecondary: "Découvrir nos services",
   YouAre: "Vous êtes :",
-  Individual: "Particulier : RENIA HOME · Ménage à domicile",
-  Professional: "Professionnel : RENIA PRO · Locaux et bureaux",
   AreasTitle: "Un seul interlocuteur, deux savoir-faire",
   AreasSubtitle: "Choisissez le service qui correspond à votre situation.",
+  individualLabel: "Particulier",
+  individualService: "Ménage à domicile",
+  homeAreaText:
+    "Ménage à domicile · entretien régulier · entretien ponctuel · grand nettoyage · repassage.",
+  professionalLabel: "Professionnel",
+  professionalService: "Locaux et bureaux",
+  proAreaText:
+    "Bureaux · commerces et cabinets · syndics · Airbnb et locations courte durée · locaux professionnels · solutions sur mesure.",
   HomeTitle: "RENIA HOME",
-  HomeText:
-    "Ménage à domicile · Entretien régulier · Entretien ponctuel · Grand nettoyage · Repassage.",
-  HomeButton: "Découvrir RENIA HOME →",
   ProTitle: "RENIA PRO",
-  ProText:
-    "Bureaux · Commerces et cabinets · Syndics · Airbnb et locations courte durée · Locaux professionnels · Solutions sur mesure.",
-  ProButton: "Découvrir RENIA PRO →",
+  HomeButton: "Découvrir RENIA HOME",
+  ProButton: "Découvrir RENIA PRO",
   QuoteCard: "Demander un devis",
-  WhyTitle: "Pourquoi choisir RENIA",
-  Why1:
-    "Produits écologiques : des produits écologiques disponibles en option, sur demande.",
-  Why2:
-    "Professionnalisme et fiabilité : des équipes organisées et encadrées.",
-  Why3: "Service personnalisé : des prestations adaptées à vos besoins.",
-  Why4: "Flexibilité : des solutions adaptées à votre rythme et à vos contraintes.",
-  Why5: "Proximité : une entreprise locale, proche de ses clients.",
-  HowTitle: "Comment ça marche",
-  How1: "Demandez votre devis : présentez votre besoin.",
-  How2: "Évaluation : RENIA analyse votre demande.",
-  How3: "Proposition : vous recevez une proposition adaptée.",
-  How4: "Planification : la prestation est programmée.",
-  How5: "Intervention : l’équipe RENIA intervient.",
-  How6: "Suivi : la qualité et votre satisfaction sont suivies.",
 
+  sap: {
+    eyebrow: "Avantage fiscal",
+    title: "Services à la personne (SAP)",
+    points: [
+      "50 % de crédit d’impôt* sous conditions d’éligibilité.",
+      "Avance immédiate pour les clients éligibles.",
+    ],
+    cta: "En savoir plus",
+    note: "*Applicable aux prestations de services à la personne éligibles, selon la réglementation en vigueur. L’avance immédiate est proposée uniquement si RENIA SERVICES dispose de l’habilitation Urssaf requise.",
+  },
+
+  whyEyebrow: "Nos engagements",
+  whyTitle: "Pourquoi choisir RENIA",
   whyPillars: [
     {
       title: "Produits écologiques",
@@ -800,56 +747,31 @@ const fr: typeof en = {
   ],
 
   homeHow: {
-    eyebrow: "Comment ça marche",
-    title: "Du premier message à un espace qui se sent entretenu.",
-    intro:
-      "Quatre étapes simples, un interlocuteur dédié, et aucun engagement tant que tout ne vous convient pas.",
+    title: "Comment ça marche",
     steps: [
       {
-        title: "Demandez un devis",
-        body: "Parlez-nous de votre espace, de vos besoins et de la fréquence souhaitée.",
+        title: "Demandez votre devis",
+        body: "Présentez votre besoin.",
       },
       {
-        title: "Recevez une proposition",
-        body: "Nous étudions votre demande et vous envoyons un devis clair et adapté.",
+        title: "Évaluation",
+        body: "RENIA analyse votre demande.",
       },
       {
-        title: "Confirmez votre demande",
-        body: "Choisissez votre date et votre horaire. Nous confirmons les détails avec vous.",
+        title: "Proposition",
+        body: "Vous recevez une proposition adaptée.",
       },
       {
-        title: "Profitez de votre espace",
-        body: "Notre équipe s’occupe de tout, puis nous faisons un suivi qualité.",
-      },
-    ],
-  },
-
-  reviews: {
-    eyebrow: "Avis clients",
-    title: "Des espaces entretenus, des clients sereins.",
-    intro: "Une sélection de retours de particuliers et de professionnels.",
-    googleLabel: "Avis Google",
-    googleValue: "5,0",
-    googleNote:
-      "Retrouvez nos derniers avis et partagez votre expérience sur Google.",
-    items: [
-      {
-        name: "Claire M.",
-        meta: "RENIA HOME",
-        quote:
-          "L’équipe est ponctuelle, discrète et extrêmement minutieuse. Ma maison n’a jamais été aussi sereine et soignée.",
+        title: "Planification",
+        body: "La prestation est programmée.",
       },
       {
-        name: "Thomas L.",
-        meta: "RENIA PRO",
-        quote:
-          "Devis clair, planning fiable et bureaux impeccables chaque semaine. Exactement ce dont une équipe qui grandit a besoin.",
+        title: "Intervention",
+        body: "L’équipe RENIA intervient.",
       },
       {
-        name: "Sophie R.",
-        meta: "Locations courte durée",
-        quote:
-          "Des remises en état rapides et minutieuses entre deux voyageurs. Le reportage photo me donne une tranquillité totale.",
+        title: "Suivi",
+        body: "La qualité et votre satisfaction sont suivies.",
       },
     ],
   },
@@ -858,7 +780,7 @@ const fr: typeof en = {
     eyebrow: "Bon à savoir",
     title: "Questions fréquentes.",
     intro:
-      "Tout ce qu’il faut savoir sur nos prestations et notre façon de travailler. Si votre question n’est pas ici, nous sommes à un message de vous.",
+      "Tout ce qu’il faut savoir sur nos prestations et notre façon de travailler. Si votre question n’est pas ici, contactez-nous.",
     items: [
       {
         question: "Comment demander un devis ?",
@@ -876,19 +798,19 @@ const fr: typeof en = {
           "Oui, nous proposons des produits d’entretien écologiques en option. Précisez-le dans votre demande de devis.",
       },
       {
-        question: "Dois-je être présent pendant l’intervention ?",
-        answer:
-          "[À compléter : présence du client, remise des clés, accès au logement.]",
-      },
-      {
-        question: "Que se passe-t-il si je dois annuler ou reporter une intervention ?",
-        answer:
-          "[À compléter selon les CGV : délai de prévenance, conditions d’annulation.]",
-      },
-      {
         question: "Dans quelles communes intervenez-vous ?",
         answer:
-          "Nous intervenons à Ablis, Rambouillet, Versailles et Saint-Quentin. Votre commune n’est pas citée ? Demandez-nous, nous étudions chaque situation.",
+          "Nous intervenons dans les Yvelines, notamment à Ablis, Rambouillet, Versailles et Saint-Quentin-en-Yvelines. Votre commune n’est pas citée ? Demandez-nous, nous étudions chaque situation.",
+      },
+      {
+        question: "Travaillez-vous aussi avec les professionnels ?",
+        answer:
+          "Oui. RENIA PRO nettoie les bureaux, cabinets, commerces, les parties communes de copropriétés et les locations courte durée, et travaille avec les syndics.",
+      },
+      {
+        question: "Qu’est-ce que les services à la personne (SAP) ?",
+        answer:
+          "Ce sont des services rendus à votre domicile pour faciliter votre quotidien, comme le ménage, l’entretien de la maison ou le repassage. RENIA HOME les propose dans le cadre du dispositif français des services à la personne.",
       },
     ],
     seeAll: "Voir toutes les questions",
@@ -902,14 +824,11 @@ const fr: typeof en = {
     eyebrow: "À propos",
     title: "À propos de RENIA SERVICES",
     intro:
-      "Une entreprise de nettoyage locale, au service des particuliers et des professionnels.",
+      "Une entreprise de nettoyage locale, au service des particuliers et des professionnels des Yvelines.",
     missionEyebrow: "Notre mission",
     mission:
       "Entretenir vos espaces de vie et de travail avec sérieux, pour que vous retrouviez des lieux sains, sereins et naturellement accueillants.",
-    valuesEyebrow: "Ce qui nous guide",
     valuesTitle: "Nos valeurs",
-    valuesIntro:
-      "Chaque intervention repose sur les mêmes principes simples, que nous entretenions une maison familiale ou des locaux professionnels.",
     values: [
       {
         title: "Fiabilité",
@@ -921,7 +840,7 @@ const fr: typeof en = {
       },
       {
         title: "Proximité",
-        body: "Une entreprise locale.",
+        body: "Une entreprise locale, dans les Yvelines.",
       },
       {
         title: "Respect",
@@ -933,29 +852,19 @@ const fr: typeof en = {
       },
     ],
     visionEyebrow: "Notre vision",
-    visionTitle: "Un acteur reconnu du nettoyage.",
     visionBody:
       "À moyen terme, RENIA SERVICES ambitionne de devenir un acteur reconnu du secteur du nettoyage sur son territoire d’implantation, grâce à la qualité de ses prestations, à la fidélisation de sa clientèle et à une croissance progressive de son activité.",
-    storyEyebrow: "Notre histoire",
-    storyTitle: "Notre histoire",
-    storyBody:
-      "RENIA SERVICES est une entreprise de nettoyage installée dans les Yvelines. Avec RENIA HOME, nous accompagnons les particuliers. Avec RENIA PRO, nous accompagnons les professionnels.\n\nNotre objectif est simple : que vous retrouviez des lieux sains, sereins et naturellement accueillants, chez vous comme dans vos locaux. Nous travaillons avec des équipes organisées et encadrées, et nous adaptons chaque prestation à votre besoin.",
-    storyNote: "RENIA SERVICES",
-    brandsEyebrow: "Une marque, deux savoir-faire",
-    brandsTitle: "Une marque, deux savoir-faire",
-    brands: [
-      {
-        title: "RENIA HOME",
-        body: "ménage et services à domicile pour les particuliers.",
-      },
-      {
-        title: "RENIA PRO",
-        body: "nettoyage de bureaux, cabinets, commerces, syndics et locations courte durée.",
-      },
-    ],
-    ctaEyebrow: "Travaillons ensemble",
+    brandEyebrow: "Nos services",
+    brandTitle: "Une marque, deux savoir-faire",
+    brandHomeTitle: "RENIA HOME",
+    brandHomeBody:
+      "Ménage et services à domicile pour les particuliers, dans le cadre des services à la personne.",
+    brandProTitle: "RENIA PRO",
+    brandProBody:
+      "Nettoyage de bureaux, cabinets, commerces, syndics et locations courte durée.",
+    ctaEyebrow: "Votre projet",
     ctaTitle: "Travaillons ensemble.",
-    ctaText: "Obtenir un devis.",
+    ctaText: "Décrivez-nous votre besoin et nous reviendrons vers vous.",
     cta: "Obtenir un devis",
   },
 
@@ -963,60 +872,33 @@ const fr: typeof en = {
     eyebrow: "Nous contacter",
     title: "Contact",
     intro:
-      "Une question, une demande de devis ou un besoin particulier ? Écrivez-nous. Nous répondons sous un jour ouvré.",
-    detailsEyebrow: "Coordonnées",
-    detailsTitle: "Nous sommes proches de vous.",
+      "Une question, une demande de devis ou un besoin particulier ? Écrivez-nous.",
+    detailsEyebrow: "Informations pratiques",
+    detailsTitle: "Coordonnées",
     areaLabel: "Zone d’intervention",
     areaValue: "Yvelines (78)",
     phoneLabel: "Téléphone",
     phoneValue: CONTACT_PHONE_DISPLAY,
     emailLabel: "Email",
     emailValue: CONTACT_EMAIL,
-    hoursLabel: "Horaires",
-    hoursValue: "Lundi – Samedi · 8h – 18h",
     whatsappTitle: "Vous préférez WhatsApp ?",
     whatsappText:
-      "Envoyez-nous un message directement. C’est le moyen le plus rapide de nous joindre et de partager des photos de votre espace.",
-    whatsappButton: "Nous écrire sur WhatsApp",
-    whatsappPrefill:
-      "Bonjour Renia Services, je souhaiterais obtenir plus d’informations sur vos prestations de nettoyage.",
-    floatingWhatsapp: "WhatsApp",
+      "Envoyez-nous un message sur WhatsApp et nous vous répondrons dans les meilleurs délais.",
+    whatsappButton: "Écrivez-nous sur WhatsApp",
     formEyebrow: "Écrivez-nous",
     formTitle: "Parlez-nous de votre projet.",
     formIntro:
-      "Remplissez le formulaire et envoyez-nous votre message. Nous répondons sous un jour ouvré.",
-    form: {
-      name: "Nom",
-      namePlaceholder: "Votre nom complet",
-      email: "Email",
-      emailPlaceholder: "vous@exemple.com",
-      phone: "Téléphone",
-      phonePlaceholder: "+33 6 00 00 00 00",
-      subject: "Objet",
-      subjectPlaceholder: "Demande de devis, question, partenariat…",
-      message: "Message",
-      messagePlaceholder:
-        "Parlez-nous de votre espace, de sa surface et de la fréquence de vos visites souhaitées.",
-      required: "Champs obligatoires",
-      submit: "Envoyer",
-      successTitle: "Message envoyé",
-      successBody:
-        "Merci — votre email a bien été transmis à l’équipe RENIA. Nous vous répondons sous un jour ouvré.",
-      whatsappStep:
-        "Nous vous préviendrons également sur WhatsApp dès réception de votre demande.",
-      error:
-        "Impossible d’envoyer votre email. Veuillez réessayer ou nous contacter directement.",
-    },
+      "Remplissez le formulaire et envoyez-nous votre demande. Nous l’étudions et revenons vers vous avec une proposition adaptée.",
   },
 
   recruitment: {
     eyebrow: "Recrutement",
     title: "Rejoignez l’équipe RENIA.",
     intro:
-      "Nous recrutons des agents d’entretien, pour des interventions chez des particuliers (RENIA HOME) et dans des locaux professionnels (RENIA PRO).",
+      "Nous recrutons des agents d’entretien dans les Yvelines, pour des interventions chez des particuliers (RENIA HOME) et dans des locaux professionnels (RENIA PRO).",
     lookingTitle: "Ce que nous recherchons",
     looking:
-      "le goût du travail soigné et le souci du détail ; de la ponctualité et de la fiabilité ; un bon relationnel avec les clients ; le respect des consignes et du matériel confié.",
+      "Le goût du travail soigné et le souci du détail ; de la ponctualité et de la fiabilité ; un bon relationnel avec les clients ; le respect des consignes et du matériel confié.",
     cta: "Postuler",
   },
 
@@ -1033,190 +915,224 @@ const fr: typeof en = {
     phone: "Numéro de téléphone",
     phonePlaceholder: "06 12 34 56 78",
     phoneError:
-      "Veuillez saisir un numéro de téléphone français valide (ex. 06 14 38 36 56 ou +33 6 14 38 36 56)",
+      "Veuillez saisir un numéro de téléphone français valide (ex. 06 14 38 36 56 ou +33 6 14 38 36 56).",
     email: "Email",
     emailPlaceholder: "marie@exemple.fr",
+    emailError: "Veuillez saisir une adresse email valide.",
     postalCode: "Code postal",
     postalCodePlaceholder: "78000",
     postalCodeError:
-      "Veuillez saisir un code postal français valide à 5 chiffres (ex. 78000)",
+      "Veuillez saisir un code postal français valide à 5 chiffres (ex. 78000).",
     city: "Commune",
     cityPlaceholder: "Versailles",
-    propertyDetails: "Quel est le type de votre logement ?",
-    apartment: "Appartement",
-    house: "Maison",
-    surfaceArea: "Quelle est sa superficie ?",
-    surfacePlaceholder: "70",
-    bathrooms: "Combien de salles de bains et salles d'eau possède-t-il ?",
-    bathroomsPlaceholder: "2",
-    yourNeeds: "Votre besoins",
+    yourNeeds: "Vos besoins",
+    organisationSection: "Organisation",
+    premisesSection: "Locaux",
+    availabilitySection: "Fréquence et disponibilités",
+    usefulSection: "Informations utiles",
     serviceType: "Type de service",
     services: [
-      "Ménage régulier",
-      "Ménage ponctuel",
+      "Ménage à domicile",
       "Repassage",
       "Grand nettoyage",
       "Autre",
     ],
     frequency: "Fréquence",
     frequencies: [
-      "une seule fois",
-      "chaque semaine",
-      "toutes les deux semaines",
-      "Toutes les trois semaines",
+      "Une seule fois",
+      "Chaque semaine",
+      "Toutes les deux semaines",
       "Une fois par mois",
       "Je ne sais pas encore",
     ],
     comments: "Commentaires ou informations complémentaires",
-    commentsPlaceholder: "Précisions utiles (accès, animaux, fréquence)…",
-    ironing: "Repassage",
-    ironingLabel: "Je souhaite également un service de repassage",
-    startDate: "Date de démarrage souhaitée",
-    hours: "Horaires possibles",
-    hoursPlaceholder: "Ex. après 18h, avant 8h",
-    siteVisit: "Visite sur site",
-    siteVisitLabel: "Je souhaite une visite sur site",
-    specialNeeds: "Besoins particuliers",
-    specialNeedsPlaceholder: "Précisions utiles (accès, contraintes, attentes)…",
-    ackTitle: "Prise de connaissance de la politique de confidentialité",
+    commentsPlaceholder: "Précisions utiles (surface, accès, animaux, fréquence)…",
+    ironingLabel: "Je souhaite aussi du repassage",
+    taxAdvantage: "Avantage fiscal (facultatif)",
+    taxAdvantages: [
+      "Crédit d’impôt",
+      "Avance immédiate",
+      "Je ne sais pas",
+      "Non concerné",
+    ],
+    sapNote:
+      "Services à la personne : le crédit d’impôt de 50 % et l’avance immédiate s’appliquent sous conditions d’éligibilité. Nous vous l’expliquons dans notre proposition.",
+    homeServiceOther: "Précisez votre besoin",
+    ackTitle: "Consentement",
     ackText:
-      "J'ai pris connaissance de la politique de confidentialité de RENIA SERVICES relative au traitement de mes données personnelles dans le cadre de ma demande de devis.",
-    submitBtn: "Envoyer ma demande",
+      "J’accepte que RENIA SERVICES utilise ces informations pour répondre à ma demande de devis.",
+    submitBtn: "Obtenir mon devis gratuit",
+    submitProBtn: "Demander un devis professionnel",
     organisationName: "Nom de l’organisation",
     organisationPlaceholder: "Nom de l’entreprise",
     sector: "Secteur",
     sectors: [
       "Bureaux",
-      "Commerces",
-      "Cabinets",
-      "Syndics",
-      "Airbnb et locations courte durée",
+      "Commerce",
+      "Cabinet médical ou paramédical",
+      "Cabinet juridique ou comptable",
+      "Syndic",
+      "Airbnb / location courte durée",
       "Autre",
     ],
+    sectorOther: "Précisez votre secteur",
+    sectorOtherPlaceholder: "Votre secteur",
     role: "Fonction",
     rolePlaceholder: "Gérante",
     address: "Adresse",
     addressPlaceholder: "12 rue des Lilas",
+    surfaceArea: "Surface approximative (m²)",
+    surfacePlaceholder: "120",
+    proServices: [
+      "Entretien régulier",
+      "Préparation de logement entre deux séjours (Airbnb)",
+      "Nettoyage ponctuel",
+      "Remise en état ou fin de chantier",
+      "Vitrerie",
+      "Autre ou sur mesure",
+    ],
+    serviceOther: "Précisez la prestation",
+    serviceOtherPlaceholder: "Votre besoin",
+    proFrequencies: [
+      "Ponctuel",
+      "Chaque semaine",
+      "Plusieurs fois par semaine",
+      "Chaque mois",
+      "À définir ensemble",
+    ],
+    startDate: "Date de démarrage souhaitée (facultatif)",
+    hours: "Horaires d’intervention possibles",
+    hoursPlaceholder: "Ex. avant 8h, après 18h",
+    siteVisit: "Visite sur site",
+    siteVisitLabel: "Je souhaite une visite sur site",
+    specialNeeds: "Besoins particuliers (facultatif)",
+    specialNeedsPlaceholder: "Précisions utiles (accès, contraintes, attentes)…",
     requiredError: "Veuillez remplir tous les champs obligatoires.",
-    emailError: "Veuillez saisir une adresse email valide.",
-    consentError:
-      "Veuillez confirmer avoir pris connaissance de la politique de confidentialité.",
+    consentError: "Veuillez confirmer votre consentement.",
     surfaceError: "Veuillez saisir une superficie valide.",
-    bathroomsError: "Veuillez saisir un nombre valide de salles d'eau.",
     choiceTitle: "Vous êtes :",
     choiceHome: "Particulier (RENIA HOME)",
     choicePro: "Professionnel (RENIA PRO)",
     free: "Le devis est gratuit et sans engagement.",
     confirmation:
       "Merci, votre demande est bien reçue. L’équipe RENIA étudie votre besoin et revient vers vous avec une proposition adaptée.",
+    yes: "Oui",
+    no: "Non",
+    requestHome: "Demande de devis RENIA HOME",
+    requestPro: "Demande de devis RENIA PRO",
+    whatsappButton: "Envoyer sur WhatsApp",
+    whatsappNote: "Vous pouvez nous envoyer votre demande sur WhatsApp.",
+    emailFailed:
+      "Votre demande n’a pas pu être envoyée par email. Transmettez-la sur WhatsApp afin que nous puissions la traiter.",
     send: "Envoyer",
     sending: "Envoi…",
     error:
-      "Impossible d’enregistrer votre demande. Veuillez réessayer ou nous contacter directement.",
-    whatsapp: {
-      homeTemplate: `Bonjour Madame,
-
-Je m'appelle {fullName}. Vous pouvez aussi me joindre par e-mail à {email} ou au {phone}.
-
-Je vous contacte au sujet d'un service RENIA HOME : {serviceType}, pour mon {propertyType} à {city} ({postalCode}).
-
-Détails de ma demande :
-- Surface : {surface} m²
-- Salles de bain / douche : {bathrooms}
-- Fréquence : {frequency}
-{ironingLine}
-{commentsLine}
-
-Merci d'avance, et bonne journée.`,
-      homeIroningLine: "- Repassage : oui",
-      homeCommentsLine: "- Commentaires : {comments}",
-      proTemplate: `Bonjour Madame,
-
-Je m'appelle {fullName}{role}, de {organisationName} ({sector}). Vous pouvez aussi me joindre par e-mail à {email} ou au {phone}.
-
-Je vous contacte au sujet d'un service RENIA PRO : {serviceType}, pour nos locaux situés {address}, {postalCode} {city}.
-
-Détails de ma demande :
-- Surface approximative : {surface} m²
-- Fréquence : {frequency}
-{startDateLine}
-{hoursLine}
-{siteVisitLine}
-{specialNeedsLine}
-
-Merci d'avance, et bonne journée.`,
-      proRole: ", {role}",
-      proStartDateLine: "- Date de démarrage souhaitée : {startDate}",
-      proHoursLine: "- Horaires possibles : {hours}",
-      proSiteVisitLine: "- Visite sur site : {siteVisit}",
-      proSpecialNeedsLine: "- Besoins particuliers : {specialNeeds}",
-      yes: "oui",
-      no: "non",
-      button: "Ouvrir WhatsApp",
-      step: "Dernière étape : appuyez sur Envoyer dans WhatsApp pour transmettre votre demande.",
-      emailFailed:
-        "L'e-mail n'a pas pu être envoyé, mais vous pouvez tout de même envoyer votre demande via WhatsApp.",
-    },
+      "Impossible d’envoyer votre demande. Veuillez réessayer ou nous contacter directement.",
   },
 
   reniaHome: {
     eyebrow: "RENIA HOME",
     title: "Ce que comprend notre ménage à domicile",
-    intro: "Une liste claire, pièce par pièce, pour savoir exactement à quoi vous attendre.",
-    heroPrimary: "Obtenir un devis",
-    heroSecondary: "Voir ce qui est inclus",
-    includedEyebrow: "Pièce par pièce",
-    includedTitle: "Ce que comprend notre ménage à domicile",
-    includedIntro:
+    intro:
+      "Un entretien régulier ou ponctuel, pièce par pièce, ainsi que le grand nettoyage et le repassage.",
+    heroPrimary: "Demander un devis",
+    heroSecondary: "Voir nos services",
+    servicesTitle: "Nos services",
+    servicesIntro:
       "Une liste claire, pièce par pièce, pour savoir exactement à quoi vous attendre.",
-    rooms: [
+    services: [
       {
         title: "Cuisine",
-        body: "plan de travail, évier, extérieur des meubles et de l’électroménager, plaques de cuisson, sols.",
+        body: "Plan de travail, évier, extérieur des meubles et de l’électroménager, plaques de cuisson et sols.",
         image: "/images/include-kitchen.png",
+        icon: "kitchen" as const,
       },
       {
         title: "Salle de bain et WC",
-        body: "lavabo, douche ou baignoire, miroirs, sanitaires, carrelage, sols.",
+        body: "Lavabo, douche ou baignoire, miroirs, sanitaires, carrelage et sols.",
         image: "/images/include-bathroom.jpg",
+        icon: "bathroom" as const,
       },
       {
         title: "Chambres",
-        body: "dépoussiérage, surfaces et meubles, sols, aération du lit si convenu.",
+        body: "Dépoussiérage, surfaces et meubles, sols, et aération du lit si convenu.",
         image: "/images/include-bedroom.png",
+        icon: "bedroom" as const,
       },
       {
         title: "Séjour et pièces de vie",
-        body: "dépoussiérage, surfaces, canapés et meubles accessibles, sols.",
+        body: "Dépoussiérage, surfaces, canapés et meubles accessibles, et sols.",
         image: "/images/include-living.png",
+        icon: "living" as const,
       },
       {
         title: "Entrée et couloirs",
-        body: "sols, plinthes accessibles, poignées et interrupteurs.",
+        body: "Sols, plinthes accessibles, poignées et interrupteurs.",
         image: "/images/include-floors.jpg",
+        icon: "entrance" as const,
       },
       {
         title: "Poubelles",
-        body: "vidage des poubelles et remise en place d’un sac propre.",
+        body: "Vidage des poubelles et remise en place d’un sac propre.",
         image: "/images/bin.jpg",
+        icon: "bins" as const,
+      },
+      {
+        title: "Grand nettoyage",
+        body: "Un nettoyage plus approfondi adapté à votre logement, y compris les zones peu accessibles lors d’un entretien courant. Prestation chiffrée à part, après échange avec vous.",
+        image: "/images/deep-clean.jpg",
+        icon: "deep" as const,
+      },
+      {
+        title: "Repassage",
+        body: "Votre linge repassé avec soin, chez vous. Ajoutez le repassage à votre ménage en cochant la case dans votre demande de devis et en précisant la quantité approximative dans les commentaires.",
+        image: "/images/include-ironing.png",
+        icon: "ironing" as const,
       },
     ],
-    extrasEyebrow: "Au-delà de la routine",
-    extrasTitle: "Grand nettoyage & repassage",
-    deepTitle: "Pour un grand nettoyage",
-    deepBody:
-      "un nettoyage plus approfondi adapté à votre logement ; les zones peu accessibles lors d’un entretien courant ; une prestation chiffrée à part, après échange avec vous.",
-    deepImage: "/images/deep-clean.jpg",
-    extrasTitleAddition: "Ce que vous pouvez nous demander en plus",
-    extrasBody:
-      "repassage ; produits d’entretien écologiques, proposés en option ; une demande particulière, à préciser dans votre devis.",
-    ironTitle: "Repassage",
-    ironBody:
-      "Votre linge repassé avec soin, chez vous. Ajoutez le repassage à votre ménage en cochant la case dans votre demande de devis, et précisez la quantité approximative dans les commentaires.",
-    ironImage: "/images/include-ironing.png",
-    faqEyebrow: "FAQ RENIA HOME",
+    extrasNote:
+      "Vous pouvez aussi demander des produits d’entretien écologiques, proposés en option, ou une demande particulière à préciser dans votre devis.",
+    sapEyebrow: "Avantage fiscal",
+    sapTitle: "Services à la personne et crédit d’impôt",
+    sapBody:
+      "RENIA HOME propose le ménage et le repassage à domicile dans le cadre du dispositif français des services à la personne.",
+    sapPoints: [
+      "50 % de crédit d’impôt* : le ménage et le repassage à domicile peuvent ouvrir droit au crédit d’impôt des services à la personne, sous conditions d’éligibilité.",
+      "Avance immédiate : pour les clients éligibles, le crédit d’impôt est déduit tout de suite, sans attendre la déclaration de revenus.",
+    ],
+    sapNote:
+      "*Selon votre situation et la réglementation en vigueur, dans la limite d’un plafond annuel. Nous vous indiquons ce qui s’applique dans votre devis. L’avance immédiate est proposée uniquement si RENIA SERVICES dispose de l’habilitation Urssaf requise.",
+    benefitsTitle: "Pourquoi choisir RENIA HOME ?",
+    benefits: [
+      { label: "Des équipes organisées et encadrées", icon: "trust" as const },
+      {
+        label: "Des produits écologiques, en option sur demande",
+        icon: "products" as const,
+      },
+      { label: "Une fréquence qui vous convient", icon: "flexible" as const },
+      {
+        label: "Une entreprise locale dans les Yvelines",
+        icon: "local" as const,
+      },
+    ],
+    faqEyebrow: "Bon à savoir",
     faqTitle: "FAQ RENIA HOME",
     faqs: [
+      {
+        question: "Qu’est-ce que les services à la personne (SAP) ?",
+        answer:
+          "Ce sont des services rendus à votre domicile pour faciliter votre quotidien, comme le ménage, l’entretien de la maison ou le repassage. RENIA HOME les propose dans le cadre du dispositif français des services à la personne.",
+      },
+      {
+        question: "Puis-je bénéficier du crédit d’impôt de 50 % ?",
+        answer:
+          "Le crédit d’impôt est égal à 50 % des dépenses éligibles que vous avez réellement supportées, dans la limite d’un plafond annuel. Il dépend de votre situation et de la nature de la prestation : tous les services ne sont pas éligibles. Nous vous indiquons ce qui s’applique à votre demande dans notre proposition, et nous vous remettons les justificatifs nécessaires à votre déclaration de revenus.",
+      },
+      {
+        question: "Qu’est-ce que l’avance immédiate ?",
+        answer:
+          "C’est un service gratuit et facultatif : le crédit d’impôt est déduit tout de suite, au lieu d’attendre votre déclaration de revenus l’année suivante. Vous ne payez alors que la part restant à votre charge. Il s’adresse aux clients éligibles, qui doivent s’inscrire au service. L’avance immédiate est proposée uniquement si RENIA SERVICES dispose de l’habilitation Urssaf requise ; nous vous le confirmons dans notre proposition.",
+      },
       {
         question: "Comment demander un devis ?",
         answer:
@@ -1233,192 +1149,181 @@ Merci d'avance, et bonne journée.`,
           "Oui, nous proposons des produits d’entretien écologiques en option. Précisez-le dans votre demande de devis.",
       },
       {
-        question: "Dois-je être présent pendant l’intervention ?",
-        answer:
-          "[À compléter : présence du client, remise des clés, accès au logement.]",
-      },
-      {
-        question: "Que se passe-t-il si je dois annuler ou reporter une intervention ?",
-        answer:
-          "[À compléter selon les CGV : délai de prévenance, conditions d’annulation.]",
-      },
-      {
         question: "Dans quelles communes intervenez-vous ?",
         answer:
-          "Nous intervenons à Ablis, Rambouillet, Versailles et Saint-Quentin. Votre commune n’est pas citée ? Demandez-nous, nous étudions chaque situation.",
+          "Nous intervenons dans les Yvelines, notamment à Ablis, Rambouillet, Versailles et Saint-Quentin-en-Yvelines. Votre commune n’est pas citée ? Demandez-nous, nous étudions chaque situation.",
       },
     ],
-    ctaEyebrow: "Prêts quand vous l’êtes",
+    ctaEyebrow: "Votre projet",
     ctaTitle: "Prêt à demander votre devis ?",
-    ctaText: "Obtenir un devis.",
+    ctaText: "Décrivez-nous votre logement et vos besoins.",
     cta: "Obtenir un devis",
   },
 
   reniaPro: {
-    eyebrow: "RENIA PRO",
     title: "RENIA PRO : le nettoyage de vos locaux professionnels.",
     intro:
-      "Bureaux, cabinets, commerces, syndics, locations courte durée : une prestation adaptée à chaque lieu.",
+      "Bureaux, cabinets, commerces, copropriétés et locations courte durée : une prestation adaptée à chaque lieu. Nous travaillons également avec les syndics.",
     heroPrimary: "Demander un devis professionnel",
-    heroSecondary: "Prestations professionnelles",
+    heroSecondary: "Nos secteurs",
     sectorsEyebrow: "Prestations professionnelles",
-    sectorsTitle: "Une équipe qui comprend votre environnement.",
-    sectorsIntro:
-      "Bureaux, cabinets, commerces, syndics, locations courte durée : une prestation adaptée à chaque lieu.",
+    sectorsTitle: "Nos secteurs",
     sectors: [
       {
         title: "Bureaux",
-        body: "entretien régulier de vos espaces de travail, selon vos horaires.",
+        body: "Entretien régulier de vos espaces de travail, selon vos horaires.",
         image: "/images/pro-offices.png",
       },
       {
-        title: "Cabinets médicaux, juridiques et comptables",
-        body: "une intervention discrète, adaptée aux contraintes de votre activité.",
+        title: "Cabinets médicaux",
+        body: "Une intervention discrète, adaptée aux contraintes de votre cabinet médical.",
         image: "/images/pro-practices.png",
       },
       {
+        title: "Cabinets juridiques et comptables",
+        body: "Une intervention discrète, adaptée aux contraintes de votre cabinet juridique ou comptable.",
+        image: "",
+      },
+      {
         title: "Commerces",
-        body: "des locaux propres pour accueillir vos clients.",
-        image: "/images/pro-shops.jpg",
+        body: "Des locaux propres pour accueillir vos clients.",
+        image: "/images/shop.png",
       },
       {
         title: "Syndics et copropriétés",
-        body: "entretien des parties communes, selon un rythme convenu avec vous.",
+        body: "Entretien des parties communes, selon un rythme convenu avec vous.",
         image: "/images/pro-property-managers.png",
       },
       {
         title: "Airbnb et locations courte durée",
-        body: "préparation des logements entre deux séjours (lien vers la page dédiée).",
-        image: "/images/pro-airbnb.jpg",
+        body: "Préparation des logements entre deux séjours.",
+        image: "/images/rent.jpg",
+        href: "/renia-pro/airbnb",
       },
       {
         title: "Autres locaux professionnels",
-        body: "une solution sur mesure selon votre besoin.",
-        // Aucune nouvelle photo n’a été fournie pour cette carte.
+        body: "Une solution sur mesure adaptée à votre besoin.",
         image: "",
       },
     ],
-    tailorEyebrow: "Une solution sur mesure",
+    tailorEyebrow: "Notre approche",
     tailorTitle: "Une solution sur mesure",
     tailorBody:
-      "fréquence adaptée (ponctuelle, hebdomadaire, plusieurs fois par semaine) ; horaires adaptés (avant l’ouverture, en journée ou après la fermeture) ; visite sur site pour établir un devis précis ; un interlocuteur identifié pour le suivi.",
-    tailorBullet1: "fréquence adaptée (ponctuelle, hebdomadaire, plusieurs fois par semaine)",
-    tailorBullet2: "horaires adaptés (avant l’ouverture, en journée ou après la fermeture)",
-    tailorBullet3: "visite sur site pour établir un devis précis",
-    tailorBullet4: "un interlocuteur identifié pour le suivi",
+      "Nous adaptons la fréquence, les horaires et le périmètre de la prestation à vos locaux et à vos contraintes.",
+    tailorBullets: [
+      "Une fréquence adaptée : ponctuelle, hebdomadaire ou plusieurs fois par semaine.",
+      "Des horaires adaptés à votre activité : avant l’ouverture, en journée ou après la fermeture.",
+      "Une visite sur site pour établir un devis précis.",
+      "Un interlocuteur unique pour le suivi.",
+    ],
     methodEyebrow: "Notre méthode",
-    methodTitle: "Notre méthode",
+    methodTitle: "Du premier contact au suivi",
     methodSteps: [
-      { title: "Visite et évaluation", body: "Visite et évaluation." },
+      {
+        title: "Visite et évaluation",
+        body: "Nous visitons vos locaux et évaluons vos besoins.",
+      },
       {
         title: "Proposition",
-        body: "un devis adapté, sans engagement.",
+        body: "Vous recevez un devis adapté, sans engagement.",
       },
       {
         title: "Intervention",
-        body: "Intervention selon le planning convenu.",
+        body: "Nous réalisons la prestation selon le planning convenu.",
       },
       {
         title: "Suivi",
-        body: "nous restons à votre écoute pour ajuster la prestation.",
+        body: "Nous restons à votre écoute pour ajuster la prestation.",
       },
     ],
-    airbnbEyebrow: "Airbnb et locations courte durée",
-    airbnbTitle:
-      "Airbnb et locations courte durée : des logements prêts pour vos prochains voyageurs.",
-    airbnbBody:
-      "RENIA PRO prépare votre logement entre deux séjours, pour que chaque arrivée se passe bien.",
-    airbnbBullet1:
-      "Un logement impeccable : une préparation soignée entre chaque départ et chaque arrivée.",
-    airbnbBullet2:
-      "Des créneaux adaptés : nous nous organisons autour de vos horaires de départ et d’arrivée.",
-    airbnbBullet3:
-      "Un interlocuteur unique : une équipe locale que vous pouvez joindre facilement.",
-    airbnbServicesTitle: "Nos prestations",
-    airbnbServices: [
-      "préparation du logement entre deux séjours",
-      "remise en état avant une première mise en location",
-      "entretien régulier selon votre rythme de réservations",
-      "solution sur mesure selon votre logement",
-    ],
-    airbnbHowTitle: "Comment ça marche",
-    airbnbHow: [
-      "Vous décrivez votre logement.",
-      "Nous étudions votre besoin (une visite peut être proposée).",
-      "Vous recevez une proposition.",
-      "Nous intervenons entre chaque séjour.",
-    ],
-    airbnbCta: "Demander un devis",
-    ctaEyebrow: "Parlons de vos locaux",
+    ctaEyebrow: "Votre projet",
     ctaTitle: "Parlons de vos locaux.",
-    ctaText: "Demander un devis professionnel.",
+    ctaText: "Décrivez-nous vos locaux, vos horaires et vos contraintes.",
     cta: "Demander un devis professionnel",
-  },
-
-  showcase: {
-    eyebrow: "Deux services, une même exigence",
-    title: "Le soin de votre maison et de votre entreprise.",
-    intro:
-      "RENIA HOME s’occupe des particuliers, RENIA PRO accompagne les professionnels. La même attention au détail, quel que soit l’espace.",
-    homeTitle: "RENIA HOME",
-    homeSubtitle: "Ménage à domicile",
-    homeImageAlt: "Employée RENIA Services avec une cliente dans un intérieur propre et lumineux",
-    homeServicesTitle: "Prestations maison",
-    homeServices: [
-      "Ménage à domicile",
-      "Entretien régulier",
-      "Entretien ponctuel",
-      "Grand nettoyage",
-      "Repassage",
-    ],
-    homeCta: "Découvrir RENIA HOME",
-    centerEyebrow: "Pourquoi Renia",
-    centerTitle: "Pourquoi choisir RENIA",
-    centerText:
-      "Une équipe formée et encadrée qui prend soin de votre espace comme du sien.",
-    centerImageAlt: "Un intérieur propre et lumineux",
-    engagements: [
-      { title: "Écologique", body: "Des produits proposés en option." },
-      { title: "Qualité", body: "Une checklist claire à chaque visite." },
-      { title: "Équipe formée", body: "Des équipes organisées et encadrées." },
-      { title: "Flexibilité", body: "Des horaires adaptés à votre rythme." },
-    ],
-    proTitle: "RENIA PRO",
-    proSubtitle: "Nettoyage professionnel",
-    proImageAlt: "Un bureau professionnel lumineux et propre",
-    proSectorsTitle: "Prestations professionnelles",
-    proSectors: [
-      "Bureaux",
-      "Cabinets",
-      "Commerces",
-      "Syndics",
-      "Airbnb et locations courte durée",
-      "Locaux professionnels",
-    ],
-    proCta: "Découvrir RENIA PRO",
-  },
-
-  contactCard: {
-    eyebrow: "Renia Services",
-    title: "Restons en contact",
-    phoneLabel: "Téléphone",
-    emailLabel: "Email",
-    websiteLabel: "Site web",
-    website: "reniaservices.fr",
-    qrLabel: "Scannez le QR code pour enregistrer nos coordonnées.",
-    qrPlaceholder: "QR code bientôt disponible",
-    tagline: "Des espaces sains, sereins et naturellement accueillants.",
-    signature: "RENIA SERVICES",
-    cta: "Nous contacter",
+    airbnbPage: {
+      eyebrow: "Airbnb et locations courte durée",
+      title:
+        "Airbnb et locations courte durée : des logements prêts pour vos prochains voyageurs.",
+      intro:
+        "RENIA PRO prépare votre logement entre deux séjours, pour que chaque arrivée se passe bien.",
+      primary: "Demander un devis Airbnb",
+      secondary: "Retour à RENIA PRO",
+      hostEyebrow: "Pour les hôtes",
+      hostTitle: "Ce qui compte pour un hôte",
+      hostItems: [
+        {
+          title: "Un logement impeccable",
+          body: "Une préparation soignée entre chaque départ et chaque arrivée.",
+          image: "/images/airbnb-host-spotless.jpg",
+        },
+        {
+          title: "Des créneaux adaptés",
+          body: "Nous nous organisons autour de vos horaires de départ et d’arrivée.",
+          image: "/images/airbnb-host-timeslots.jpg",
+        },
+        {
+          title: "Un interlocuteur unique",
+          body: "Une équipe locale, dans les Yvelines, que vous pouvez joindre facilement.",
+          image: "/images/airbnb-host-team.jpg",
+        },
+      ],
+      servicesTitle: "Nos prestations",
+      services: [
+        "Préparation du logement entre deux séjours.",
+        "Remise en état avant une première mise en location.",
+        "Entretien régulier selon votre rythme de réservations.",
+        "Solution sur mesure selon votre logement.",
+      ],
+      howTitle: "Comment ça marche",
+      howSteps: [
+        "Vous décrivez votre logement.",
+        "Nous étudions votre besoin (une visite peut être proposée).",
+        "Vous recevez une proposition.",
+        "Nous intervenons entre chaque séjour.",
+      ],
+      formEyebrow: "Devis Airbnb",
+      formTitle: "Demandez un devis pour votre logement.",
+      formIntro:
+        "Décrivez-nous votre logement et votre rythme de réservations. Nous étudions votre demande et revenons vers vous avec une proposition adaptée.",
+      propertyTown: "Commune du logement",
+      propertyTownPlaceholder: "Versailles",
+      propertyCount: "Nombre de logements",
+      propertyCounts: ["1", "2 à 3", "4 ou plus"],
+      propertySize: "Taille du logement",
+      propertySizes: [
+        "Studio",
+        "2 pièces",
+        "3 pièces",
+        "4 pièces ou plus",
+        "Maison",
+      ],
+      propertyFrequency: "Fréquence",
+      propertyFrequencies: [
+        "Entre chaque séjour",
+        "Chaque semaine",
+        "Ponctuel",
+        "À définir ensemble",
+      ],
+      platform: "Plateforme (facultatif)",
+      platforms: ["Airbnb", "Booking", "Plusieurs", "Autre"],
+      notesPlaceholder:
+        "Horaires d’arrivée et de départ, accès au logement, linge…",
+      submit: "Obtenir mon devis Airbnb",
+      requestLabel: "Demande de devis Airbnb",
+      ctaEyebrow: "Votre prochaine arrivée",
+      ctaTitle: "Préparons votre logement.",
+      ctaText: "Décrivez-nous votre logement et votre rythme de réservations.",
+      cta: "Demander un devis Airbnb",
+    },
   },
 
   gallery: {
-    eyebrow: "Nos réalisations",
-    title: "Notre galerie.",
-    intro: "Un aperçu des maisons, bureaux et locations dont nous prenons soin.",
-    recentTitle: "Nos réalisations",
-    recentIntro: "Un aperçu des espaces que nous entretenons.",
-    viewAll: "Voir toute la galerie",
+    eyebrow: "Nos prestations",
+    title: "Galerie.",
+    intro:
+      "Des images qui illustrent nos prestations de nettoyage à domicile et en locaux professionnels.",
+    recentTitle: "Nos prestations en images",
+    viewAll: "Voir la galerie",
     empty: "De nouvelles photos et vidéos arrivent bientôt.",
     close: "Fermer",
     previous: "Précédent",
@@ -1430,10 +1335,8 @@ Merci d'avance, et bonne journée.`,
     ctaText:
       "Parlez-nous de votre espace et nous vous proposerons la prestation adaptée, clairement et sans engagement.",
     cta: "Demander un devis",
-    setup:
-      "La galerie apparaîtra dès que des médias seront ajoutés.",
+    setup: "La galerie apparaîtra dès que des médias seront ajoutés.",
   },
-
 };
 
 export type Translation = typeof en;

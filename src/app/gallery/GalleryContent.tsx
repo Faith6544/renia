@@ -24,11 +24,7 @@ export default function GalleryContent() {
       />
 
       <Section tone="cream">
-        <SectionHeading
-          eyebrow={gallery.eyebrow}
-          title={gallery.recentTitle}
-          intro={gallery.recentIntro}
-        />
+        <SectionHeading eyebrow={gallery.eyebrow} title={gallery.recentTitle} />
         <div className="mt-12 lg:mt-16">
           <GalleryGrid />
         </div>

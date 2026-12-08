@@ -3,10 +3,8 @@
 import Link from "next/link";
 
 import Accordion from "@/components/ui/Accordion";
-import CtaBand from "@/components/ui/CtaBand";
 import PageHero from "@/components/ui/PageHero";
 import Section from "@/components/ui/Section";
-import SectionHeading from "@/components/ui/SectionHeading";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function FaqContent() {
@@ -25,14 +23,10 @@ export default function FaqContent() {
         primary={{ label: t.nav.contact, href: "/contact" }}
       />
 
-      <Section tone="green" className="scroll-mt-24">
-        <SectionHeading
-          eyebrow={page.eyebrow}
-          title={page.title}
-          intro={page.intro}
-        />
+      <Section tone="green" className="scroll-mt-24" aria-label={page.title}>
+        <h2 className="sr-only">{page.title}</h2>
 
-        <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4">
             {/* Blends into the green section: no box, only the text and button. */}
             <div className="bg-green-light p-8 text-ink sm:p-10">
@@ -56,14 +50,6 @@ export default function FaqContent() {
           </div>
         </div>
       </Section>
-
-      <CtaBand
-        eyebrow={page.eyebrow}
-        title={page.stillTitle}
-        text={page.stillText}
-        primaryLabel={page.stillCta}
-        primaryHref="/contact#quote"
-      />
     </main>
   );
 }

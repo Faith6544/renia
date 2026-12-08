@@ -14,7 +14,7 @@ export default function PolitiqueDeConfidentialitePage() {
       eyebrow="Vos données"
       title="Politique de confidentialité"
       intro="Nous collectons le strict nécessaire pour répondre à vos demandes et organiser nos prestations. Voici comment vos données sont utilisées et protégées."
-      updated="Dernière mise à jour : novembre 2026"
+      updated="Dernière mise à jour : décembre 2026"
       sections={[
         {
           title: "Données collectées",
@@ -47,7 +47,7 @@ export default function PolitiqueDeConfidentialitePage() {
         {
           title: "Destinataires des données",
           paragraphs: [
-            "Vos données sont accessibles aux personnes habilitées de RENIA SERVICES et, le cas échéant, à nos prestataires techniques (hébergement, base de données, messagerie) agissant pour notre compte et présentant des garanties de sécurité.",
+            "Vos données sont accessibles aux personnes habilitées de RENIA SERVICES et, le cas échéant, à nos prestataires techniques (hébergement et messagerie électronique) agissant pour notre compte et présentant des garanties de sécurité.",
             "Aucune donnée n'est transmise à des tiers à des fins commerciales.",
           ],
         },
@@ -59,10 +59,11 @@ export default function PolitiqueDeConfidentialitePage() {
           ],
         },
         {
-          title: "Cookies et stockage local",
+          id: "cookies",
+          title: "Cookies et stockage de session",
           paragraphs: [
-            "Le site n'utilise pas de cookies publicitaires. Un stockage local est utilisé uniquement pour mémoriser votre choix de langue (anglais ou français) sur votre appareil.",
-            "Vous pouvez supprimer ce stockage à tout moment via les paramètres de votre navigateur.",
+            "Le site n'utilise pas de cookies publicitaires. Un stockage de session est utilisé uniquement pour mémoriser votre choix de langue (anglais ou français) pendant votre visite ; il est effacé à la fermeture de l'onglet.",
+            "Vous pouvez également supprimer ce stockage à tout moment via les paramètres de votre navigateur.",
           ],
         },
         {

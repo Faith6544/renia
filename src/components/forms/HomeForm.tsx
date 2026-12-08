@@ -21,13 +21,12 @@ const initialForm: HomeFormState = {
   email: "",
   postalCode: "",
   city: "",
-  propertyType: "",
-  surfaceArea: "",
-  bathrooms: "",
   serviceIndex: -1,
+  serviceOther: "",
   frequencyIndex: -1,
   comments: "",
   ironing: false,
+  taxAdvantageIndex: -1,
   consent: false,
 };
 
@@ -45,6 +44,8 @@ export default function HomeForm() {
     setForm((current) => ({ ...current, [field]: value }));
   };
 
+  const serviceIsOther = form.serviceIndex === t.forms.services.length - 1;
+
   const handleSend = async () => {
     const requiredFieldsComplete =
       form.fullName.trim() &&
@@ -52,11 +53,9 @@ export default function HomeForm() {
       form.email.trim() &&
       form.postalCode.trim() &&
       form.city.trim() &&
-      form.propertyType &&
-      form.surfaceArea.trim() &&
-      form.bathrooms.trim() &&
       form.serviceIndex >= 0 &&
-      form.frequencyIndex >= 0;
+      form.frequencyIndex >= 0 &&
+      (!serviceIsOther || form.serviceOther.trim());
 
     if (!requiredFieldsComplete) {
       alert(t.forms.requiredError);
@@ -75,16 +74,6 @@ export default function HomeForm() {
 
     if (!EMAIL_REGEX.test(form.email.trim())) {
       alert(t.forms.emailError);
-      return;
-    }
-
-    if (Number(form.surfaceArea) <= 0) {
-      alert(t.forms.surfaceError);
-      return;
-    }
-
-    if (Number(form.bathrooms) <= 0) {
-      alert(t.forms.bathroomsError);
       return;
     }
 
@@ -108,7 +97,7 @@ export default function HomeForm() {
           name: submittedForm.fullName.trim(),
           email: submittedForm.email.trim(),
           phone: submittedForm.phone.trim(),
-          subject: `${t.forms.formTitle} - RENIA HOME`,
+          subject: t.forms.requestHome,
           message,
         }),
       });
@@ -122,19 +111,15 @@ export default function HomeForm() {
     setEmailFailed(!emailSent);
     setWhatsAppUrl(url);
     setStatus("sent");
-
-    window.setTimeout(() => {
-      window.location.href = url;
-    }, 80);
   };
 
   return (
     <form
       noValidate
       onSubmit={(event) => event.preventDefault()}
-      className={`min-w-0`}
+      className="min-w-0"
     >
-      <fieldset className={`border-0 p-0`}>
+      <fieldset className="border-0 p-0">
         <legend className="eyebrow mb-5">{t.forms.contactDetails}</legend>
 
         <div className="grid gap-6 sm:grid-cols-2">
@@ -150,7 +135,7 @@ export default function HomeForm() {
               required
               value={form.fullName}
               onChange={(event) => updateField("fullName", event.target.value)}
-              className={`field-input`}
+              className="field-input"
               placeholder={t.forms.namePlaceholder}
             />
           </div>
@@ -168,7 +153,7 @@ export default function HomeForm() {
               required
               value={form.phone}
               onChange={(event) => updateField("phone", event.target.value)}
-              className={`field-input`}
+              className="field-input"
               placeholder={t.forms.phonePlaceholder}
             />
           </div>
@@ -185,7 +170,7 @@ export default function HomeForm() {
               required
               value={form.email}
               onChange={(event) => updateField("email", event.target.value)}
-              className={`field-input`}
+              className="field-input"
               placeholder={t.forms.emailPlaceholder}
             />
           </div>
@@ -206,12 +191,12 @@ export default function HomeForm() {
               onChange={(event) =>
                 updateField("postalCode", event.target.value.replace(/\D/g, ""))
               }
-              className={`field-input`}
+              className="field-input"
               placeholder={t.forms.postalCodePlaceholder}
             />
           </div>
 
-          <div>
+          <div className="sm:col-span-2">
             <label htmlFor="home-city" className="field-label">
               {t.forms.city} <span className="font-semibold text-ink">*</span>
             </label>
@@ -223,81 +208,14 @@ export default function HomeForm() {
               required
               value={form.city}
               onChange={(event) => updateField("city", event.target.value)}
-              className={`field-input`}
+              className="field-input"
               placeholder={t.forms.cityPlaceholder}
             />
           </div>
         </div>
       </fieldset>
 
-      <fieldset className={`mt-10 border-0 p-0`}>
-        <legend className="eyebrow mb-5">{t.forms.propertyDetails}</legend>
-
-        <div className={`grid gap-4 sm:grid-cols-2`}>
-          {(["apartment", "house"] as const).map((value) => (
-            <label
-              key={value}
-              className={`card-soft card-lift flex cursor-pointer items-center gap-4 p-5 ${
-                form.propertyType === value ? "ring-2 ring-green-main" : ""
-              }`}
-            >
-              <input
-                type="radio"
-                name="propertyType"
-                value={value}
-                checked={form.propertyType === value}
-                onChange={() => updateField("propertyType", value)}
-                className={`h-5 w-5 accent-brand`}
-              />
-              <span className="text-base font-bold text-ink">
-                {value === "apartment" ? t.forms.apartment : t.forms.house}
-              </span>
-            </label>
-          ))}
-        </div>
-
-        <div className="mt-6 grid gap-6 sm:grid-cols-2">
-          <div>
-            <label htmlFor="home-surface" className="field-label">
-              {t.forms.surfaceArea} <span className="font-semibold text-ink">*</span>
-            </label>
-            <input
-              id="home-surface"
-              name="surfaceArea"
-              type="number"
-              inputMode="numeric"
-              min="1"
-              step="1"
-              required
-              value={form.surfaceArea}
-              onChange={(event) => updateField("surfaceArea", event.target.value)}
-              className={`field-input`}
-              placeholder={t.forms.surfacePlaceholder}
-            />
-          </div>
-
-          <div>
-            <label htmlFor="home-bathrooms" className="field-label">
-              {t.forms.bathrooms} <span className="font-semibold text-ink">*</span>
-            </label>
-            <input
-              id="home-bathrooms"
-              name="bathrooms"
-              type="number"
-              inputMode="numeric"
-              min="1"
-              step="1"
-              required
-              value={form.bathrooms}
-              onChange={(event) => updateField("bathrooms", event.target.value)}
-              className={`field-input`}
-              placeholder={t.forms.bathroomsPlaceholder}
-            />
-          </div>
-        </div>
-      </fieldset>
-
-      <fieldset className={`mt-10 border-0 p-0`}>
+      <fieldset className="mt-10 border-0 p-0">
         <legend className="eyebrow mb-5">{t.forms.yourNeeds}</legend>
 
         <div className="grid gap-6 sm:grid-cols-2">
@@ -351,6 +269,27 @@ export default function HomeForm() {
             </select>
           </div>
 
+          {serviceIsOther ? (
+            <div className="sm:col-span-2">
+              <label htmlFor="home-service-other" className="field-label">
+                {t.forms.homeServiceOther}{" "}
+                <span className="font-semibold text-ink">*</span>
+              </label>
+              <input
+                id="home-service-other"
+                name="serviceOther"
+                type="text"
+                required
+                value={form.serviceOther}
+                onChange={(event) =>
+                  updateField("serviceOther", event.target.value)
+                }
+                className="field-input"
+                placeholder={t.forms.homeServiceOther}
+              />
+            </div>
+          ) : null}
+
           <div className="sm:col-span-2">
             <label className="flex cursor-pointer items-start gap-4">
               <input
@@ -368,6 +307,28 @@ export default function HomeForm() {
             </label>
           </div>
 
+          <div>
+            <label htmlFor="home-tax-advantage" className="field-label">
+              {t.forms.taxAdvantage}
+            </label>
+            <select
+              id="home-tax-advantage"
+              name="taxAdvantage"
+              value={form.taxAdvantageIndex}
+              onChange={(event) =>
+                updateField("taxAdvantageIndex", Number(event.target.value))
+              }
+              className={`field-input cursor-pointer ${form.taxAdvantageIndex < 0 ? "text-muted" : "text-ink"}`}
+            >
+              <option value="-1">{t.forms.taxAdvantage}</option>
+              {t.forms.taxAdvantages.map((advantage, index) => (
+                <option key={advantage} value={index}>
+                  {advantage}
+                </option>
+              ))}
+            </select>
+          </div>
+
           <div className="sm:col-span-2">
             <label htmlFor="home-comments" className="field-label">
               {t.forms.comments}
@@ -378,22 +339,26 @@ export default function HomeForm() {
               rows={5}
               value={form.comments}
               onChange={(event) => updateField("comments", event.target.value)}
-              className={`field-input resize-none`}
+              className="field-input resize-none"
               placeholder={t.forms.commentsPlaceholder}
             />
           </div>
         </div>
+
+        <p className="mt-6 rounded-lg bg-white/70 p-4 type-small leading-relaxed text-muted">
+          {t.forms.sapNote}
+        </p>
       </fieldset>
 
-      <div className={`mt-10 rounded-lg bg-green-light p-6`}>
+      <div className="mt-10 rounded-lg bg-green-light p-6">
         <h3 className="text-lg font-bold">{t.forms.ackTitle}</h3>
-        <label className={`mt-4 flex cursor-pointer items-start gap-4`}>
+        <label className="mt-4 flex cursor-pointer items-start gap-4">
           <input
             type="checkbox"
             name="consent"
             checked={form.consent}
             onChange={(event) => updateField("consent", event.target.checked)}
-            className={`mt-1 h-5 w-5 shrink-0 accent-brand`}
+            className="mt-1 h-5 w-5 shrink-0 accent-brand"
           />
           <span className="text-base font-semibold leading-relaxed text-ink">
             {t.forms.ackText}
@@ -404,7 +369,7 @@ export default function HomeForm() {
           type="button"
           onClick={handleSend}
           disabled={status === "sending"}
-          className={`btn btn-primary mt-6 w-full cursor-pointer justify-center text-center disabled:bg-line disabled:text-muted disabled:cursor-not-allowed sm:w-auto`}
+          className="btn btn-primary mt-6 w-full cursor-pointer justify-center text-center disabled:cursor-not-allowed disabled:bg-line disabled:text-muted sm:w-auto"
         >
           {status === "sending" ? t.forms.sending : t.forms.submitBtn}
         </button>
@@ -414,22 +379,23 @@ export default function HomeForm() {
             role="status"
             className="mt-5 rounded-lg border border-green-main/25 bg-white p-5"
           >
-            <p className="text-base font-semibold text-green-main">
-              {t.forms.confirmation}
+            <p
+              className={`text-base font-semibold ${
+                emailFailed ? "text-ink" : "text-green-main"
+              }`}
+            >
+              {emailFailed ? t.forms.emailFailed : t.forms.confirmation}
             </p>
-            {emailFailed ? (
-              <p className="mt-2 text-sm font-semibold text-red-700">
-                {t.forms.whatsapp.emailFailed}
-              </p>
-            ) : null}
             <a
               href={whatsAppUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="btn btn-primary mt-4 flex w-full cursor-pointer justify-center text-center sm:w-auto"
             >
-              {t.forms.whatsapp.button}
+              {t.forms.whatsappButton}
             </a>
             <p className="mt-3 text-sm font-semibold leading-relaxed text-ink">
-              {t.forms.whatsapp.step}
+              {t.forms.whatsappNote}
             </p>
           </div>
         ) : null}
