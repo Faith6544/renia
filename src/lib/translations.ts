@@ -476,7 +476,7 @@ const en = {
     title: "RENIA PRO: cleaning for your business premises.",
     intro:
       "Offices, practices, shops, co-ownerships and short-term rentals: a service adapted to each place. We also work with property managers.",
-    heroPrimary: "Request a professional quote",
+    heroPrimary: "Request a quote",
     heroSecondary: "Our sectors",
     sectorsEyebrow: "Professional services",
     sectorsTitle: "Our sectors",
@@ -499,7 +499,7 @@ const en = {
       {
         title: "Shops",
         body: "Clean premises to welcome your customers.",
-        image: "/images/shop.png",
+        image: "/images/shop.jpg",
       },
       {
         title: "Property managers (syndics) and co-ownerships",
@@ -1136,7 +1136,7 @@ const fr: typeof en = {
     title: "RENIA PRO : le nettoyage de vos locaux professionnels.",
     intro:
       "Bureaux, cabinets, commerces, copropriétés et locations courte durée : une prestation adaptée à chaque lieu. Nous travaillons également avec les syndics.",
-    heroPrimary: "Demander un devis professionnel",
+    heroPrimary: "Demander un devis",
     heroSecondary: "Nos secteurs",
     sectorsEyebrow: "Prestations professionnelles",
     sectorsTitle: "Nos secteurs",
@@ -1159,7 +1159,7 @@ const fr: typeof en = {
       {
         title: "Commerces",
         body: "Des locaux propres pour accueillir vos clients.",
-        image: "/images/shop.png",
+        image: "/images/shop.jpg",
       },
       {
         title: "Syndics et copropriétés",

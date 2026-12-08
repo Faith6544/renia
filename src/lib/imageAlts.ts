@@ -107,6 +107,10 @@ export const IMAGE_ALTS: Record<string, BilingualAlt> = {
     en: "Clean shop premises",
     fr: "Commerce propre",
   },
+  "/images/shop.jpg": {
+    en: "Clean shop premises",
+    fr: "Commerce propre",
+  },
   "/images/pro-property-managers.webp": {
     en: "Clean building common area",
     fr: "Parties communes d'immeuble propres",

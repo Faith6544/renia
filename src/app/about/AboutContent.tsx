@@ -25,25 +25,33 @@ export default function AboutContent() {
         }}
       />
 
-      {/* Mission */}
+      {/* Mission & Vision */}
       <Section tone="cream">
-        <div className="mx-auto max-w-4xl text-center">
-          <p className="eyebrow">{about.missionEyebrow}</p>
-          <p className="mx-auto mt-6 max-w-3xl text-balance font-heading text-[length:var(--text-h2)] font-bold leading-[1.25] tracking-[-0.01em] text-ink">
-            {about.mission}
-          </p>
-        </div>
-      </Section>
+        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-gold/15 text-gold-600">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6" aria-hidden="true">
+                <path d="M12 21s-7-4.35-7-10.2a4.2 4.2 0 0 1 7-2.9 4.2 4.2 0 0 1 7 2.9C19 16.65 12 21 12 21Z" />
+              </svg>
+            </span>
+            <p className="eyebrow mt-6">{about.missionEyebrow}</p>
+            <p className="mt-5 max-w-xl text-balance font-heading text-[length:var(--text-h2)] font-bold leading-[1.25] tracking-[-0.01em] text-ink">
+              {about.mission}
+            </p>
+          </div>
 
-      {/* Vision */}
-      <Section tone="cream" spacing="compact">
-        <div className="overflow-hidden rounded-lg bg-green-main p-8 text-white sm:p-12 lg:p-16">
-          <p className="font-heading text-xs font-bold uppercase tracking-[0.3em] text-gold sm:text-sm">
-            {about.visionEyebrow}
-          </p>
-          <p className="mt-6 max-w-4xl text-balance font-heading text-[length:var(--text-h3)] font-semibold leading-relaxed text-white sm:text-xl">
-            {about.visionBody}
-          </p>
+          <div>
+            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-green-main/10 text-green-main">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6" aria-hidden="true">
+                <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z" />
+                <circle cx="12" cy="12" r="2.7" />
+              </svg>
+            </span>
+            <p className="eyebrow mt-6">{about.visionEyebrow}</p>
+            <p className="mt-5 max-w-xl type-lead leading-relaxed text-muted">
+              {about.visionBody}
+            </p>
+          </div>
         </div>
       </Section>
 
@@ -66,11 +74,8 @@ export default function AboutContent() {
               "M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0 1 12 16.5a17.92 17.92 0 0 1-8.716-2.247m0 0A9.015 9.015 0 0 1 3 12c0-1.605.42-3.113 1.157-4.418",
             ];
             return (
-              <article
-                key={value.title}
-                className="flex flex-col rounded-lg bg-cream px-6 py-7"
-              >
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-gold">
+              <article key={value.title} className="flex flex-col">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-green-main/10 text-gold">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6" aria-hidden="true">
                     <path d={icons[index] ?? icons[0]} />
                   </svg>

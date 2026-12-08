@@ -103,7 +103,7 @@ export default function HomePage() {
                   : "md:pl-10 lg:pl-16"
               }
             >
-              <span className={`flex h-14 w-14 items-center justify-center rounded-full ${index === 0 ? "bg-gold/15 text-gold-600" : "bg-green-50 text-green-900"}`}>
+              <span className={`flex h-16 w-16 items-center justify-center rounded-full ${index === 0 ? "bg-gold/15 text-gold-600" : "bg-green-main/10 text-green-900"}`}>
                 {area.icon}
               </span>
 
@@ -156,14 +156,8 @@ export default function HomePage() {
 
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
           {t.whyPillars.map((pillar) => (
-            <div
-              key={pillar.title}
-              className="flex h-full flex-col rounded-lg bg-white p-6"
-            >
-              <span
-                aria-hidden="true"
-                className="h-1 w-10 rounded-full bg-gold"
-              />
+            <div key={pillar.title} className="flex h-full flex-col border-t border-gold/40 pt-5">
+              <span aria-hidden="true" className="h-1.5 w-10 rounded-full bg-gold" />
               <h3 className="mt-5 type-card-title text-ink">{pillar.title}</h3>
               <p className="mt-3 type-body text-muted">{pillar.body}</p>
             </div>
@@ -200,13 +194,23 @@ export default function HomePage() {
           <h2 className="mt-4 text-balance type-section-title text-ink">{t.testimonials.title}</h2>
           <p className="mx-auto mt-5 max-w-2xl type-body text-muted">{t.testimonials.note}</p>
         </div>
-        <div className="mt-12 grid gap-10 lg:grid-cols-3 lg:gap-12">
+        <div className="mt-12 grid gap-8 lg:grid-cols-3">
           {t.testimonials.items.map((item) => (
-            <figure key={item.context} className="border-t border-gold/40 pt-6">
-              <blockquote className="type-body leading-relaxed text-ink">“{item.quote}”</blockquote>
-              <figcaption className="mt-5">
-                <p className="font-heading text-sm font-semibold text-green-main">{item.name}</p>
-                <p className="mt-1 text-sm text-muted">{item.context}</p>
+            <figure key={item.context} className="flex flex-col border-t border-gold/40 pt-6">
+              <div className="flex gap-1 text-gold" aria-hidden="true">
+                {[0, 1, 2, 3, 4].map((i) => (
+                  <svg key={i} viewBox="0 0 20 20" fill="currentColor" className="h-4 w-4"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292Z" /></svg>
+                ))}
+              </div>
+              <blockquote className="mt-5 flex-1 type-body leading-relaxed text-muted">“{item.quote}”</blockquote>
+              <figcaption className="mt-7 flex items-center gap-4">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-green-main text-lg font-bold text-white">
+                  {item.name.charAt(0)}
+                </span>
+                <span className="min-w-0">
+                  <span className="block type-body font-semibold leading-tight text-ink">{item.name}</span>
+                  <span className="mt-1 block type-label text-green-main">{item.context}</span>
+                </span>
               </figcaption>
             </figure>
           ))}
