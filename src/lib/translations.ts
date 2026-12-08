@@ -105,14 +105,19 @@ const en = {
     ],
   },
 
+  preFooterCta: {
+    title: "Ready to Experience a Cleaner Space?",
+    text: "At RENIA CLEANING SERVICES, we offer tailored solutions to meet your cleaning needs, ensuring satisfaction and cleanliness every step of the way.",
+    button: "Request a quote",
+  },
   testimonials: {
     eyebrow: "Customer feedback",
     title: "What our customers say",
     note: "Sample testimonials shown as placeholders until verified customer reviews are available.",
     items: [
-      { quote: "A reliable team and a home that feels genuinely cared for after every visit.", name: "Sample customer", context: "RENIA HOME" },
-      { quote: "Clear communication, flexible scheduling and premises that are always ready to welcome people.", name: "Sample customer", context: "RENIA PRO" },
-      { quote: "Professional, discreet and easy to work with from the first request.", name: "Sample customer", context: "Yvelines (78)" },
+      { quote: "A reliable team and a home that feels genuinely cared for after every visit.", name: "Claire M. (sample)", context: "RENIA HOME" },
+      { quote: "Clear communication, flexible scheduling and premises that are always ready to welcome people.", name: "Julien R. (sample)", context: "RENIA PRO" },
+      { quote: "Professional, discreet and easy to work with from the first request.", name: "Sophie L. (sample)", context: "Yvelines (78)" },
     ],
   },
   faqPage: {
@@ -214,7 +219,7 @@ const en = {
     detailsEyebrow: "Practical information",
     detailsTitle: "Contact information",
     areaLabel: "Service area",
-    areaValue: "Yvelines (78)",
+    areaValue: "Yvelines (78) — including Ablis, Rambouillet, Versailles and Saint-Quentin-en-Yvelines.",
     phoneLabel: "Phone",
     phoneValue: CONTACT_PHONE_DISPLAY,
     emailLabel: "Email",
@@ -751,14 +756,19 @@ const fr: typeof en = {
     ],
   },
 
+  preFooterCta: {
+    title: "Prêt à profiter d’un espace plus propre ?",
+    text: "Chez RENIA CLEANING SERVICES, nous proposons des solutions adaptées à vos besoins de nettoyage, pour vous offrir satisfaction et propreté à chaque étape.",
+    button: "Demander un devis",
+  },
   testimonials: {
     eyebrow: "Avis clients",
     title: "Ce que disent nos clients",
     note: "Exemples de t?moignages affich?s ? titre indicatif, en attendant de vrais avis clients v?rifi?s.",
     items: [
-      { quote: "Une ?quipe fiable et un int?rieur vraiment agr?able ? retrouver apr?s chaque passage.", name: "Exemple de client", context: "RENIA HOME" },
-      { quote: "Une communication claire, des horaires adapt?s et des locaux toujours pr?ts ? accueillir.", name: "Exemple de client", context: "RENIA PRO" },
-      { quote: "Un service professionnel, discret et simple ? organiser d?s la premi?re demande.", name: "Exemple de client", context: "Yvelines (78)" },
+      { quote: "Une ?quipe fiable et un int?rieur vraiment agr?able ? retrouver apr?s chaque passage.", name: "Claire M. (exemple)", context: "RENIA HOME" },
+      { quote: "Une communication claire, des horaires adapt?s et des locaux toujours pr?ts ? accueillir.", name: "Julien R. (exemple)", context: "RENIA PRO" },
+      { quote: "Un service professionnel, discret et simple ? organiser d?s la premi?re demande.", name: "Sophie L. (exemple)", context: "Yvelines (78)" },
     ],
   },
   faqPage: {
@@ -861,7 +871,7 @@ const fr: typeof en = {
     detailsEyebrow: "Informations pratiques",
     detailsTitle: "Coordonnées",
     areaLabel: "Zone d’intervention",
-    areaValue: "Yvelines (78)",
+    areaValue: "Yvelines (78) — notamment Ablis, Rambouillet, Versailles et Saint-Quentin-en-Yvelines.",
     phoneLabel: "Téléphone",
     phoneValue: CONTACT_PHONE_DISPLAY,
     emailLabel: "Email",
