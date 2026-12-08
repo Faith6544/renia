@@ -359,7 +359,7 @@ const en = {
 
   reniaHome: {
     eyebrow: "RENIA HOME",
-    title: "Home cleaning, adapted to your daily life.",
+    title: "RENIA HOME",
     intro:
       "Regular upkeep, one-off cleaning, deep cleaning and ironing for homes across the Yvelines, with a service organised around your needs and your routine.",
     heroPrimary: "Request a quote",

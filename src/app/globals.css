@@ -441,7 +441,7 @@
 
   .site-header-inner {
     display: flex;
-    min-height: 4.5rem;
+    min-height: 5.5rem;
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;

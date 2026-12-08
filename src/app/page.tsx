@@ -57,7 +57,7 @@ export default function HomePage() {
       href: "/renia-home",
       discover: t.HomeButton,
       quoteHref: "/contact?for=home#quote",
-      icon: <HomeIcon className="h-10 w-10 sm:h-11 sm:w-11" />,
+      icon: <HomeIcon className="h-12 w-12 sm:h-14 sm:w-14" />,
     },
     {
       title: t.ProTitle,
@@ -67,7 +67,7 @@ export default function HomePage() {
       href: "/renia-pro",
       discover: t.ProButton,
       quoteHref: "/contact?for=pro#quote",
-      icon: <BuildingIcon className="h-10 w-10 sm:h-11 sm:w-11" />,
+      icon: <BuildingIcon className="h-12 w-12 sm:h-14 sm:w-14" />,
     },
   ];
 
@@ -103,7 +103,7 @@ export default function HomePage() {
                   : "md:pl-10 lg:pl-16"
               }
             >
-              <span className="flex h-20 w-20 items-center justify-center rounded-full bg-green-main text-gold ring-2 ring-gold/30 sm:h-24 sm:w-24">
+              <span className="flex h-24 w-24 items-center justify-center rounded-full border-2 border-gold bg-white text-gold sm:h-28 sm:w-28">
                 {area.icon}
               </span>
 
@@ -237,15 +237,15 @@ export default function HomePage() {
       </Section>
 
       {/* Final CTA (pre-footer section) */}
-      <Section tone="dark">
+      <Section tone="cream">
         <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
-          <h2 className="max-w-3xl text-balance type-section-title text-white">
+          <h2 className="max-w-3xl text-balance type-section-title text-ink">
             {t.preFooterCta.title}
           </h2>
-          <p className="mt-6 max-w-2xl type-lead text-white/85">
+          <p className="mt-6 max-w-2xl type-lead text-muted">
             {t.preFooterCta.text}
           </p>
-          <Link href="/contact#quote" className="btn btn-gold mt-10">
+          <Link href="/contact#quote" className="btn btn-primary mt-10">
             {t.preFooterCta.button}
           </Link>
         </div>

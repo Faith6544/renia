@@ -107,9 +107,9 @@ function NavbarContent({ pathname }: { pathname: string }) {
             <Image
               src="/images/logo.png"
               alt={getImageAlt("/images/logo.png", language)}
-              height={56}
-              width={56}
-              className="h-12 w-auto object-contain sm:h-14"
+              height={80}
+              width={80}
+              className="h-16 w-auto object-contain sm:h-20"
               preload
             />
           </span>
