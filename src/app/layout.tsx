@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Figtree } from "next/font/google";
+import { Manrope } from "next/font/google";
 
 import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
@@ -13,11 +13,11 @@ import {
 import "./globals.css";
 
 // One family for all text (headings, body, UI, forms).
-const figtree = Figtree({
+const manrope = Manrope({
   subsets: ["latin", "latin-ext"],
   variable: "--font-figtree",
   display: "swap",
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
 // Runs before first paint: clear old saved language keys, then apply only the
@@ -50,7 +50,7 @@ export default function RootLayout({
       lang="fr"
       data-lang="fr"
       suppressHydrationWarning
-      className={figtree.variable}
+      className={manrope.variable}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: languageBootstrapScript }} />

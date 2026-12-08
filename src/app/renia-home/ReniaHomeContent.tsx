@@ -282,10 +282,11 @@ export default function ReniaHomeContent() {
   return (
     <main>
       {/*
-        Full-bleed hero: one continuous living-room photograph behind the copy.
-        The image is displayed normally, with no fading or gradient overlay.
+        Full-bleed hero: same visual treatment as the other main page heroes.
+        Green tint overlay for readability; image flipped horizontally so the
+        sofa appears on the right and the woman on the left.
       */}
-      <section className="relative overflow-hidden bg-[#DCEBDD]">
+      <section className="relative isolate overflow-hidden bg-[#DCEBDD]">
         <div className="absolute inset-0">
           <Image
             src={heroImage}
@@ -294,17 +295,19 @@ export default function ReniaHomeContent() {
             preload
             quality={90}
             sizes="100vw"
-            className="object-cover object-[74%_58%] sm:object-[68%_62%] lg:object-[60%_80%]"
+            className="-scale-x-100 object-cover object-[74%_58%] sm:object-[68%_62%] lg:object-[60%_80%]"
           />
         </div>
+        <div className="pointer-events-none absolute inset-0 bg-green-main/35" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-green-dark/45 via-green-main/25 to-green-main/5" />
 
         <div className="relative z-10 mx-auto flex min-h-[33rem] w-full max-w-[80rem] items-start px-5 py-10 sm:min-h-[34rem] sm:items-center sm:px-7 sm:py-14 lg:min-h-[37rem] lg:px-10 lg:py-20">
-          <div className="max-w-[18rem] min-[420px]:max-w-[21rem] sm:max-w-[24rem] lg:max-w-[28rem]">
-            <p className="type-label text-renia-green-soft">{home.eyebrow}</p>
-            <h1 className="mt-4 text-balance type-page-title text-renia-green">
+          <div className="max-w-[18rem] min-[420px]:max-w-[21rem] sm:max-w-[24rem] lg:max-w-[30rem]">
+            <p className="type-label text-gold-soft">{home.eyebrow}</p>
+            <h1 className="mt-4 text-balance type-page-title text-white">
               {home.title}
             </h1>
-            <p className="mt-5 type-lead text-renia-ink">{home.intro}</p>
+            <p className="mt-5 type-lead text-white/90">{home.intro}</p>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link href="/contact?for=home#quote" className="btn btn-primary">
@@ -312,7 +315,7 @@ export default function ReniaHomeContent() {
               </Link>
               <Link
                 href="#services"
-                className="group inline-flex min-h-[2.75rem] items-center gap-2 font-heading text-base font-semibold text-renia-green transition-colors hover:text-renia-green-soft"
+                className="group inline-flex min-h-[2.75rem] items-center gap-2 font-heading text-base font-semibold text-white/90 transition-colors hover:text-white"
               >
                 {home.heroSecondary}
                 <span
@@ -383,6 +386,43 @@ export default function ReniaHomeContent() {
               </li>
             ))}
           </ul>
+        </div>
+      </Section>
+      {/* Home assessment */}
+      <Section tone="white" className="scroll-mt-24">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-14">
+          <div className="lg:col-span-5">
+            <p className="eyebrow">{home.assessmentEyebrow}</p>
+            <h2 className="mt-4 text-balance type-section-title text-renia-green">
+              {home.assessmentTitle}
+            </h2>
+            <p className="mt-4 type-lead text-renia-ink">{home.assessmentIntro}</p>
+            <p className="mt-5 type-body text-muted">{home.assessmentBody}</p>
+            <p className="mt-8 type-body text-renia-green">
+              <span className="font-semibold">{home.assessmentCommitmentLabel}</span>{" "}
+              {home.assessmentCommitment}
+            </p>
+            <Link href="/contact?for=home#quote" className="btn btn-primary mt-8">
+              {home.assessmentCta}
+            </Link>
+          </div>
+
+          <div className="lg:col-span-7">
+            <div className="rounded-2xl bg-renia-mint p-7 sm:p-9">
+              <ul className="space-y-5">
+                {home.assessmentBullets.map((item) => (
+                  <li key={item} className="flex items-start gap-4">
+                    <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white text-gold">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
+                        <path d="m5 12 4 4L19 6" />
+                      </svg>
+                    </span>
+                    <span className="type-body text-renia-ink">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
       </Section>
 {/* RENIA HOME FAQ */}

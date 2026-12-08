@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
@@ -80,84 +79,66 @@ export default function ContactContent() {
         primary={{ label: page.formEyebrow, href: "#quote" }}
       />
 
-      {/* Contact details: room image, WhatsApp and direct information. */}
+      {/* Contact details and WhatsApp. */}
       <Section id="whatsapp" tone="cream" className="scroll-mt-20">
         <SectionHeading
           eyebrow={page.detailsEyebrow}
           title={page.detailsTitle}
         />
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-5">
-            <div className="h-full overflow-hidden rounded-lg bg-white">
-              <div className="relative aspect-[4/3] bg-cream-50">
-                <Image
-                  src={IMG.contactWhatsapp}
-                  alt={
-                    language === "fr"
-                      ? "Contacter RENIA SERVICES sur WhatsApp"
-                      : "Contact RENIA SERVICES on WhatsApp"
-                  }
-                  fill
-                  quality={90}
-                  sizes="(min-width: 1024px) 35vw, 100vw"
-                  className="object-cover"
-                />
-              </div>
-              <div className="p-7 sm:p-9">
-                <p className="font-heading text-[1.125rem] font-semibold text-ink">
-                  {page.whatsappTitle}
-                </p>
-                <p className="mt-4 type-body text-muted">
-                  {page.whatsappText}
-                </p>
-                <a
-                  href={whatsappHref}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn btn-dark mt-6 inline-flex items-center gap-2"
-                >
-                  <WhatsAppIcon />
-                  {page.whatsappButton}
-                </a>
-              </div>
-            </div>
+        <div className="mt-12 grid gap-6 lg:grid-cols-3">
+          <div className="rounded-lg bg-white p-7 sm:p-8">
+            <p className="font-heading text-[0.8125rem] font-semibold uppercase tracking-[0.08em] text-muted">
+              {page.areaLabel}
+            </p>
+            <p className="mt-3 text-base font-medium leading-snug text-ink">
+              {page.areaValue}
+            </p>
           </div>
 
-          <div className="lg:col-span-7">
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="rounded-lg bg-white p-7 sm:p-8">
-                <p className="font-heading text-[0.8125rem] font-semibold uppercase tracking-[0.08em] text-muted">
-                  {page.areaLabel}
-                </p>
-                <p className="mt-3 text-base font-medium leading-snug text-ink">
-                  {page.areaValue}
-                </p>
-              </div>
+          <div className="rounded-lg bg-white p-7 sm:p-8">
+            <p className="font-heading text-[0.8125rem] font-semibold uppercase tracking-[0.08em] text-muted">
+              {page.phoneLabel}
+            </p>
+            <a
+              href={`tel:${CONTACT_PHONE}`}
+              className="mt-3 block text-base font-medium leading-snug text-ink transition-colors hover:text-green-main"
+            >
+              {page.phoneValue}
+            </a>
+          </div>
 
-              <div className="rounded-lg bg-white p-7 sm:p-8">
-                <p className="font-heading text-[0.8125rem] font-semibold uppercase tracking-[0.08em] text-muted">
-                  {page.phoneLabel}
-                </p>
-                <a
-                  href={`tel:${CONTACT_PHONE}`}
-                  className="mt-3 block text-base font-medium leading-snug text-ink transition-colors hover:text-green-main"
-                >
-                  {page.phoneValue}
-                </a>
-              </div>
+          <div className="rounded-lg bg-white p-7 sm:p-8">
+            <p className="font-heading text-[0.8125rem] font-semibold uppercase tracking-[0.08em] text-muted">
+              {page.emailLabel}
+            </p>
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="mt-3 block break-all text-base font-medium leading-snug text-ink transition-colors hover:text-green-main"
+            >
+              {page.emailValue}
+            </a>
+          </div>
 
-              <div className="rounded-lg bg-white p-7 sm:col-span-2 sm:p-8">
-                <p className="font-heading text-[0.8125rem] font-semibold uppercase tracking-[0.08em] text-muted">
-                  {page.emailLabel}
+          <div className="rounded-lg bg-green-main p-7 text-white sm:p-8 lg:col-span-3">
+            <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+              <div className="max-w-2xl">
+                <p className="font-heading text-[1.125rem] font-semibold text-white">
+                  {page.whatsappTitle}
                 </p>
-                <a
-                  href={`mailto:${CONTACT_EMAIL}`}
-                  className="mt-3 block break-all text-base font-medium leading-snug text-ink transition-colors hover:text-green-main"
-                >
-                  {page.emailValue}
-                </a>
+                <p className="mt-3 type-body text-white/85">
+                  {page.whatsappText}
+                </p>
               </div>
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-gold inline-flex shrink-0 items-center gap-2 self-start"
+              >
+                <WhatsAppIcon />
+                {page.whatsappButton}
+              </a>
             </div>
           </div>
         </div>

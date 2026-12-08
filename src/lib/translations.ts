@@ -404,6 +404,22 @@ const en = {
     ],
     extrasNote:
       "You can also ask for eco-friendly cleaning products, offered as an option, or a special request to be specified in your quote.",
+    assessmentEyebrow: "Home assessment",
+    assessmentTitle: "A home assessment tailored to your needs",
+    assessmentIntro: "Personal support, right from the first contact.",
+    assessmentBody:
+      "To understand your expectations, a member of the RENIA SERVICES team can visit your home to discuss your needs.",
+    assessmentBullets: [
+      "Understand your routine and habits.",
+      "Identify the services you want: home cleaning, ironing or regular upkeep.",
+      "Assess the tasks involved and the time needed.",
+      "Agree together on a clear plan suited to your home.",
+      "Receive a personalised, no-obligation quote.",
+    ],
+    assessmentCommitmentLabel: "Our commitment:",
+    assessmentCommitment:
+      "A service that fits your daily life, with clarity, care and professionalism.",
+    assessmentCta: "Request an assessment visit",
     benefitsTitle: "Why choose RENIA HOME?",
     benefits: [
       { label: "Organised, supervised teams", icon: "trust" as const },
@@ -1032,6 +1048,22 @@ const fr: typeof en = {
     ],
     extrasNote:
       "Vous pouvez aussi demander des produits d’entretien écologiques, proposés en option, ou une demande particulière à préciser dans votre devis.",
+    assessmentEyebrow: "?valuation ? domicile",
+    assessmentTitle: "?valuation de vos besoins ? domicile",
+    assessmentIntro: "Un accompagnement personnalis?, d?s le premier contact.",
+    assessmentBody:
+      "Pour bien comprendre vos attentes, un membre de l'?quipe RENIA SERVICES peut se d?placer ? votre domicile afin d'?changer avec vous sur vos besoins.",
+    assessmentBullets: [
+      "Comprendre votre organisation et vos habitudes.",
+      "Identifier les prestations souhait?es : m?nage, repassage ou entretien r?gulier.",
+      "?valuer les t?ches ? r?aliser et le temps n?cessaire.",
+      "D?finir ensemble un cahier des charges adapt? ? votre logement.",
+      "Vous proposer un devis personnalis? et sans engagement.",
+    ],
+    assessmentCommitmentLabel: "Notre engagement :",
+    assessmentCommitment:
+      "Vous proposer un service adapt? ? votre quotidien, avec clart?, ?coute et professionnalisme.",
+    assessmentCta: "Demander une visite d'?valuation",
     benefitsTitle: "Pourquoi choisir RENIA HOME ?",
     benefits: [
       { label: "Des équipes organisées et encadrées", icon: "trust" as const },
