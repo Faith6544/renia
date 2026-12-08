@@ -88,9 +88,6 @@ export default function HomePage() {
       <Section id="services" tone="cream" className="scroll-mt-24">
         <div className="mx-auto max-w-3xl text-center">
           <p className="eyebrow">{t.YouAre}</p>
-          <h2 className="mt-4 text-balance type-section-title text-ink">
-            {t.AreasTitle}
-          </h2>
           <p className="mx-auto mt-5 max-w-xl type-lead text-muted">
             {t.AreasSubtitle}
           </p>
@@ -106,7 +103,7 @@ export default function HomePage() {
                   : "md:pl-10 lg:pl-16"
               }
             >
-              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-green-50 text-green-900">
+              <span className={`flex h-14 w-14 items-center justify-center rounded-full ${index === 0 ? "bg-gold/15 text-gold-600" : "bg-green-50 text-green-900"}`}>
                 {area.icon}
               </span>
 
@@ -194,6 +191,26 @@ export default function HomePage() {
             </li>
           ))}
         </ol>
+      </Section>
+
+      {/* Customer reviews (sample placeholders until verified reviews are supplied) */}
+      <Section tone="white">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="eyebrow">{t.testimonials.eyebrow}</p>
+          <h2 className="mt-4 text-balance type-section-title text-ink">{t.testimonials.title}</h2>
+          <p className="mx-auto mt-5 max-w-2xl type-body text-muted">{t.testimonials.note}</p>
+        </div>
+        <div className="mt-12 grid gap-10 lg:grid-cols-3 lg:gap-12">
+          {t.testimonials.items.map((item) => (
+            <figure key={item.context} className="border-t border-gold/40 pt-6">
+              <blockquote className="type-body leading-relaxed text-ink">“{item.quote}”</blockquote>
+              <figcaption className="mt-5">
+                <p className="font-heading text-sm font-semibold text-green-main">{item.name}</p>
+                <p className="mt-1 text-sm text-muted">{item.context}</p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
       </Section>
 
       {/* Final CTA */}

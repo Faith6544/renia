@@ -105,6 +105,16 @@ const en = {
     ],
   },
 
+  testimonials: {
+    eyebrow: "Customer feedback",
+    title: "What our customers say",
+    note: "Sample testimonials shown as placeholders until verified customer reviews are available.",
+    items: [
+      { quote: "A reliable team and a home that feels genuinely cared for after every visit.", name: "Sample customer", context: "RENIA HOME" },
+      { quote: "Clear communication, flexible scheduling and premises that are always ready to welcome people.", name: "Sample customer", context: "RENIA PRO" },
+      { quote: "Professional, discreet and easy to work with from the first request.", name: "Sample customer", context: "Yvelines (78)" },
+    ],
+  },
   faqPage: {
     eyebrow: "Good to know",
     title: "Frequently asked questions.",
@@ -484,7 +494,7 @@ const en = {
       {
         title: "Legal and accounting practices",
         body: "A discreet service adapted to the constraints of your legal or accounting practice.",
-        image: "",
+        image: "/images/legal.jpg",
       },
       {
         title: "Shops",
@@ -499,13 +509,13 @@ const en = {
       {
         title: "Airbnb and short-term rentals",
         body: "Preparing properties between stays.",
-        image: "/images/rent.jpg",
+        image: "/images/airbnb.jpg",
         href: "/renia-pro/airbnb",
       },
       {
         title: "Other business premises",
         body: "A tailor-made solution to suit your needs.",
-        image: "",
+        image: "/images/other.jpg.jpg",
       },
     ],
     tailorEyebrow: "Our approach",
@@ -556,17 +566,17 @@ const en = {
         {
           title: "A spotless property",
           body: "Careful preparation between each departure and arrival.",
-          image: "/images/airbnb-host-spotless.jpg",
+          image: "/images/spotless.jpg",
         },
         {
           title: "Suitable time slots",
           body: "We organise around your departure and arrival times.",
-          image: "/images/airbnb-host-timeslots.jpg",
+          image: "/images/depart.jpg",
         },
         {
           title: "A single contact",
           body: "A local team in the Yvelines that you can easily reach.",
-          image: "/images/airbnb-host-team.jpg",
+          image: "/images/single.jpg",
         },
       ],
       servicesTitle: "Our services",
@@ -741,6 +751,16 @@ const fr: typeof en = {
     ],
   },
 
+  testimonials: {
+    eyebrow: "Avis clients",
+    title: "Ce que disent nos clients",
+    note: "Exemples de t?moignages affich?s ? titre indicatif, en attendant de vrais avis clients v?rifi?s.",
+    items: [
+      { quote: "Une ?quipe fiable et un int?rieur vraiment agr?able ? retrouver apr?s chaque passage.", name: "Exemple de client", context: "RENIA HOME" },
+      { quote: "Une communication claire, des horaires adapt?s et des locaux toujours pr?ts ? accueillir.", name: "Exemple de client", context: "RENIA PRO" },
+      { quote: "Un service professionnel, discret et simple ? organiser d?s la premi?re demande.", name: "Exemple de client", context: "Yvelines (78)" },
+    ],
+  },
   faqPage: {
     eyebrow: "Bon à savoir",
     title: "Questions fréquentes.",
@@ -1206,17 +1226,17 @@ const fr: typeof en = {
         {
           title: "Un logement impeccable",
           body: "Une préparation soignée entre chaque départ et chaque arrivée.",
-          image: "/images/airbnb-host-spotless.jpg",
+          image: "/images/spotless.jpg",
         },
         {
           title: "Des créneaux adaptés",
           body: "Nous nous organisons autour de vos horaires de départ et d’arrivée.",
-          image: "/images/airbnb-host-timeslots.jpg",
+          image: "/images/depart.jpg",
         },
         {
           title: "Un interlocuteur unique",
           body: "Une équipe locale, dans les Yvelines, que vous pouvez joindre facilement.",
-          image: "/images/airbnb-host-team.jpg",
+          image: "/images/single.jpg",
         },
       ],
       servicesTitle: "Nos prestations",

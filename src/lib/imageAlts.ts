@@ -123,6 +123,30 @@ export const IMAGE_ALTS: Record<string, BilingualAlt> = {
     en: "Comfortable short-term rental interior",
     fr: "Intérieur de location courte durée confortable",
   },
+  "/images/airbnb.jpg": {
+    en: "Short-term rental property prepared for guests",
+    fr: "Logement de location courte durée préparé pour les voyageurs",
+  },
+  "/images/legal.jpg": {
+    en: "Clean legal or accounting office",
+    fr: "Cabinet juridique ou comptable propre",
+  },
+  "/images/other.jpg.jpg": {
+    en: "Clean professional premises",
+    fr: "Locaux professionnels propres",
+  },
+  "/images/spotless.jpg": {
+    en: "Spotless short-term rental interior",
+    fr: "Intérieur de location courte durée impeccable",
+  },
+  "/images/depart.jpg": {
+    en: "Short-term rental prepared between guest stays",
+    fr: "Location courte durée préparée entre deux séjours",
+  },
+  "/images/single.jpg": {
+    en: "Local RENIA team contact for short-term rental hosts",
+    fr: "Interlocuteur local RENIA pour les hôtes de location courte durée",
+  },
   "/images/about.webp": {
     en: "Home interior",
     fr: "Intérieur de maison",
