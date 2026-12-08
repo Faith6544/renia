@@ -27,7 +27,9 @@ export default function AboutContent() {
 
       {/* Mission & Vision */}
       <Section tone="cream">
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className="grid gap-12 lg:grid-cols-2 lg:gap-x-16 lg:gap-y-20">
+          <div className="hidden lg:block" aria-hidden="true" />
+
           <div>
             <span className="flex h-16 w-16 items-center justify-center rounded-full bg-gold/15 text-gold-600">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-8 w-8" aria-hidden="true">
@@ -52,6 +54,8 @@ export default function AboutContent() {
               {about.visionBody}
             </p>
           </div>
+
+          <div className="hidden lg:block" aria-hidden="true" />
         </div>
       </Section>
 

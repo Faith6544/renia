@@ -503,6 +503,12 @@
 
   @media (min-width: 1024px) {
     .site-nav {
+      gap: 0.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .site-nav {
       display: flex;
     }
   }
@@ -510,7 +516,7 @@
   .site-nav-open {
     position: absolute;
     inset-inline: 1rem;
-    top: 4.25rem;
+    top: calc(100% + 0.5rem);
     display: flex;
     max-height: calc(100svh - 5.5rem);
     flex-direction: column;
