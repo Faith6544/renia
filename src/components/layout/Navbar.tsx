@@ -107,9 +107,9 @@ function NavbarContent({ pathname }: { pathname: string }) {
             <Image
               src="/images/logo.png"
               alt={getImageAlt("/images/logo.png", language)}
-              height={40}
-              width={40}
-              className="h-10 w-auto object-contain"
+              height={56}
+              width={56}
+              className="h-12 w-auto object-contain sm:h-14"
               preload
             />
           </span>
@@ -127,7 +127,6 @@ function NavbarContent({ pathname }: { pathname: string }) {
           <NavLink href="/renia-home" label={links.reniaHome} pathname={pathname} onClick={() => setMenuOpen(false)} />
           <NavLink href="/renia-pro" label={links.reniaPro} pathname={pathname} onClick={() => setMenuOpen(false)} />
           <NavLink href="/about" label={links.about} pathname={pathname} onClick={() => setMenuOpen(false)} />
-          <NavLink href="/#why" label={links.commitments} pathname={pathname} onClick={() => setMenuOpen(false)} />
           <NavLink href="/contact" label={links.contact} pathname={pathname} onClick={() => setMenuOpen(false)} />
           <div className="language-switch self-start lg:ml-2 lg:self-auto" role="group" aria-label="Langue">
             <button

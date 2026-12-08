@@ -29,8 +29,8 @@ export default function AboutContent() {
       <Section tone="cream">
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
-            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-gold/15 text-gold-600">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6" aria-hidden="true">
+            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-gold/15 text-gold-600">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-7 w-7" aria-hidden="true">
                 <path d="M12 21s-7-4.35-7-10.2a4.2 4.2 0 0 1 7-2.9 4.2 4.2 0 0 1 7 2.9C19 16.65 12 21 12 21Z" />
               </svg>
             </span>
@@ -41,14 +41,14 @@ export default function AboutContent() {
           </div>
 
           <div>
-            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-green-main/10 text-green-main">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6" aria-hidden="true">
+            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-green-main/10 text-green-main">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-7 w-7" aria-hidden="true">
                 <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z" />
                 <circle cx="12" cy="12" r="2.7" />
               </svg>
             </span>
             <p className="eyebrow mt-6">{about.visionEyebrow}</p>
-            <p className="mt-5 max-w-xl type-lead leading-relaxed text-muted">
+            <p className="mt-5 max-w-xl text-balance font-heading text-[length:var(--text-h2)] font-bold leading-[1.25] tracking-[-0.01em] text-ink">
               {about.visionBody}
             </p>
           </div>
@@ -75,8 +75,8 @@ export default function AboutContent() {
             ];
             return (
               <article key={value.title} className="flex flex-col">
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-green-main/10 text-gold">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6" aria-hidden="true">
+                <span className="flex h-14 w-14 items-center justify-center rounded-full bg-green-main/10 text-gold">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-7 w-7" aria-hidden="true">
                     <path d={icons[index] ?? icons[0]} />
                   </svg>
                 </span>

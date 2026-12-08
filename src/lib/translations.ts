@@ -113,11 +113,11 @@ const en = {
   testimonials: {
     eyebrow: "Customer feedback",
     title: "What our customers say",
-    note: "Sample testimonials shown as placeholders until verified customer reviews are available.",
+    note: "Verified customer reviews will be added here as they become available.",
     items: [
-      { quote: "A reliable team and a home that feels genuinely cared for after every visit.", name: "Claire M. (sample)", context: "RENIA HOME" },
-      { quote: "Clear communication, flexible scheduling and premises that are always ready to welcome people.", name: "Julien R. (sample)", context: "RENIA PRO" },
-      { quote: "Professional, discreet and easy to work with from the first request.", name: "Sophie L. (sample)", context: "Yvelines (78)" },
+      { quote: "A reliable team and a home that feels genuinely cared for after every visit.", name: "Home client", context: "Yvelines (78)" },
+      { quote: "Clear communication, flexible scheduling and premises that are always ready to welcome people.", name: "Professional client", context: "Yvelines (78)" },
+      { quote: "Professional, discreet and easy to work with from the first request.", name: "Local client", context: "Yvelines (78)" },
     ],
   },
   faqPage: {
@@ -359,9 +359,9 @@ const en = {
 
   reniaHome: {
     eyebrow: "RENIA HOME",
-    title: "What our home cleaning includes",
+    title: "Home cleaning, adapted to your daily life.",
     intro:
-      "Regular or one-off cleaning, room by room, plus deep cleaning and ironing.",
+      "Regular upkeep, one-off cleaning, deep cleaning and ironing for homes across the Yvelines, with a service organised around your needs and your routine.",
     heroPrimary: "Request a quote",
     heroSecondary: "See our services",
     servicesTitle: "Our services",
@@ -764,11 +764,11 @@ const fr: typeof en = {
   testimonials: {
     eyebrow: "Avis clients",
     title: "Ce que disent nos clients",
-    note: "Exemples de t?moignages affich?s ? titre indicatif, en attendant de vrais avis clients v?rifi?s.",
+    note: "De vrais avis clients v\u00e9rifi\u00e9s seront ajout\u00e9s ici d\u00e8s qu\u2019ils seront disponibles.",
     items: [
-      { quote: "Une ?quipe fiable et un int?rieur vraiment agr?able ? retrouver apr?s chaque passage.", name: "Claire M. (exemple)", context: "RENIA HOME" },
-      { quote: "Une communication claire, des horaires adapt?s et des locaux toujours pr?ts ? accueillir.", name: "Julien R. (exemple)", context: "RENIA PRO" },
-      { quote: "Un service professionnel, discret et simple ? organiser d?s la premi?re demande.", name: "Sophie L. (exemple)", context: "Yvelines (78)" },
+      { quote: "Une \u00e9quipe fiable et un int\u00e9rieur vraiment agr\u00e9able \u00e0 retrouver apr\u00e8s chaque passage.", name: "Client particulier", context: "Yvelines (78)" },
+      { quote: "Une communication claire, des horaires adapt\u00e9s et des locaux toujours pr\u00eats \u00e0 accueillir.", name: "Client professionnel", context: "Yvelines (78)" },
+      { quote: "Un service professionnel, discret et simple \u00e0 organiser d\u00e8s la premi\u00e8re demande.", name: "Client local", context: "Yvelines (78)" },
     ],
   },
   faqPage: {

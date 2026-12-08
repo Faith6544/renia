@@ -57,7 +57,7 @@ export default function HomePage() {
       href: "/renia-home",
       discover: t.HomeButton,
       quoteHref: "/contact?for=home#quote",
-      icon: <HomeIcon className="h-9 w-9" />,
+      icon: <HomeIcon className="h-10 w-10 sm:h-11 sm:w-11" />,
     },
     {
       title: t.ProTitle,
@@ -67,7 +67,7 @@ export default function HomePage() {
       href: "/renia-pro",
       discover: t.ProButton,
       quoteHref: "/contact?for=pro#quote",
-      icon: <BuildingIcon className="h-9 w-9" />,
+      icon: <BuildingIcon className="h-10 w-10 sm:h-11 sm:w-11" />,
     },
   ];
 
@@ -103,7 +103,7 @@ export default function HomePage() {
                   : "md:pl-10 lg:pl-16"
               }
             >
-              <span className={`flex h-20 w-20 items-center justify-center rounded-full ${index === 0 ? "bg-gold/15 text-gold-600 ring-2 ring-gold/25" : "bg-green-main text-gold ring-2 ring-gold/30"}`}>
+              <span className="flex h-20 w-20 items-center justify-center rounded-full bg-green-main text-gold ring-2 ring-gold/30 sm:h-24 sm:w-24">
                 {area.icon}
               </span>
 
@@ -165,8 +165,8 @@ export default function HomePage() {
             ];
             return (
               <div key={pillar.title} className="flex h-full flex-col">
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-gold ring-1 ring-gold/20">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6" aria-hidden="true">
+                <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white text-gold ring-1 ring-gold/20">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-7 w-7" aria-hidden="true">
                     <path d={icons[index] ?? icons[0]} />
                   </svg>
                 </span>
@@ -237,7 +237,7 @@ export default function HomePage() {
       </Section>
 
       {/* Final CTA (pre-footer section) */}
-      <Section tone="green">
+      <Section tone="dark">
         <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
           <h2 className="max-w-3xl text-balance type-section-title text-white">
             {t.preFooterCta.title}

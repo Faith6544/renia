@@ -377,7 +377,7 @@ export default function ReniaHomeContent() {
           <ul className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
             {home.benefits.map((item) => (
               <li key={item.label} className="flex flex-col gap-3">
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-renia-green-soft">
+                <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white text-renia-green-soft">
                   <BenefitIcon name={item.icon} className="h-6 w-6" />
                 </span>
                 <p className="type-body font-semibold leading-snug text-renia-green">
