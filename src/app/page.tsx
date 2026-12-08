@@ -44,22 +44,6 @@ function BuildingIcon({ className }: { className?: string }) {
   );
 }
 
-function CheckIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-      aria-hidden="true"
-    >
-      <path d="m5 12 4 4L19 6" />
-    </svg>
-  );
-}
 
 export default function HomePage() {
   const { t } = useLanguage();
@@ -166,42 +150,7 @@ export default function HomePage() {
           ))}
         </div>
       </Section>
-
-      {/* Personal services card */}
-      <Section tone="white" spacing="compact">
-        <div className="relative overflow-hidden rounded-lg bg-green-main p-8 text-white sm:p-12 lg:p-14">
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
-            <div className="lg:col-span-5">
-              <p className="type-label text-gold">{t.sap.eyebrow}</p>
-              <h2 className="mt-5 text-balance type-section-title text-white">
-                {t.sap.title}
-              </h2>
-            </div>
-
-            <div className="lg:col-span-7">
-              <ul className="grid gap-4 sm:grid-cols-2">
-                {t.sap.points.map((point) => (
-                  <li key={point} className="flex items-start gap-3">
-                    <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/12 text-gold">
-                      <CheckIcon className="h-3.5 w-3.5" />
-                    </span>
-                    <span className="type-body text-white">{point}</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-5 type-small text-white/75">{t.sap.note}</p>
-              <Link
-                href="/renia-home#sap"
-                className="btn btn-gold mt-7"
-              >
-                {t.sap.cta}
-              </Link>
-            </div>
-          </div>
-        </div>
-      </Section>
-
-      {/* Why choose RENIA */}
+{/* Why choose RENIA */}
       <Section id="why" tone="cream" className="scroll-mt-24">
         <SectionHeading
           eyebrow={t.whyEyebrow}

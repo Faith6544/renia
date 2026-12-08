@@ -239,22 +239,6 @@ function LocalIcon({ className }: IconProps) {
   );
 }
 
-function CheckIcon({ className }: IconProps) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-      aria-hidden="true"
-    >
-      <path d="m5 12 4 4L19 6" />
-    </svg>
-  );
-}
 
 function ServiceIcon({ name, className }: { name: string; className?: string }) {
   switch (name) {
@@ -297,23 +281,25 @@ export default function ReniaHomeContent() {
 
   return (
     <main>
-      {/* Split hero: no fade, no mirroring; the living-room photo keeps its
-          natural composition so the sofa stays on the left. */}
-      <section className="relative overflow-hidden bg-renia-mint">
-        <div className="mx-auto grid w-full max-w-[80rem] items-center gap-10 px-5 py-12 sm:px-7 sm:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:px-10 lg:py-20">
-          <div className="relative order-2 aspect-[4/3] overflow-hidden rounded-2xl bg-white shadow-[0_18px_50px_rgba(6,77,53,0.12)] lg:order-1 lg:aspect-[5/4]">
-            <Image
-              src={heroImage}
-              alt={getImageAlt(heroImage, language)}
-              fill
-              preload
-              quality={90}
-              sizes="(min-width: 1024px) 52vw, 100vw"
-              className="object-cover object-center"
-            />
-          </div>
+      {/*
+        Full-bleed hero: one continuous living-room photograph behind the copy.
+        The image is displayed normally, with no fading or gradient overlay.
+      */}
+      <section className="relative overflow-hidden bg-[#DCEBDD]">
+        <div className="absolute inset-0">
+          <Image
+            src={heroImage}
+            alt={getImageAlt(heroImage, language)}
+            fill
+            preload
+            quality={90}
+            sizes="100vw"
+            className="object-cover object-[74%_58%] sm:object-[68%_62%] lg:object-[60%_80%]"
+          />
+        </div>
 
-          <div className="order-1 max-w-xl lg:order-2">
+        <div className="relative z-10 mx-auto flex min-h-[33rem] w-full max-w-[80rem] items-start px-5 py-10 sm:min-h-[34rem] sm:items-center sm:px-7 sm:py-14 lg:min-h-[37rem] lg:px-10 lg:py-20">
+          <div className="max-w-[18rem] min-[420px]:max-w-[21rem] sm:max-w-[24rem] lg:max-w-[28rem]">
             <p className="type-label text-renia-green-soft">{home.eyebrow}</p>
             <h1 className="mt-4 text-balance type-page-title text-renia-green">
               {home.title}
@@ -333,7 +319,7 @@ export default function ReniaHomeContent() {
                   aria-hidden="true"
                   className="transition-transform duration-200 group-hover:translate-x-1"
                 >
-                  →
+                  {"\u2192"}
                 </span>
               </Link>
             </div>
@@ -399,43 +385,7 @@ export default function ReniaHomeContent() {
           </ul>
         </div>
       </Section>
-
-      {/* Personal services and tax credit */}
-      <Section id="sap" tone="white" className="scroll-mt-24">
-        <div className="relative overflow-hidden rounded-2xl bg-renia-green p-8 text-white sm:p-12 lg:p-14">
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-12">
-            <div className="lg:col-span-5">
-              <p className="type-label text-renia-gold">{home.sapEyebrow}</p>
-              <h2 className="mt-5 text-balance type-section-title text-white">
-                {home.sapTitle}
-              </h2>
-              <p className="mt-5 type-body text-white/85">{home.sapBody}</p>
-            </div>
-
-            <div className="lg:col-span-7">
-              <ul className="grid gap-4">
-                {home.sapPoints.map((point) => (
-                  <li key={point} className="flex items-start gap-3">
-                    <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/12 text-renia-gold">
-                      <CheckIcon className="h-3.5 w-3.5" />
-                    </span>
-                    <span className="type-body text-white">{point}</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-5 type-small text-white/70">{home.sapNote}</p>
-              <Link
-                href="/contact?for=home#quote"
-                className="btn btn-gold mt-7"
-              >
-                {home.heroPrimary}
-              </Link>
-            </div>
-          </div>
-        </div>
-      </Section>
-
-      {/* RENIA HOME FAQ */}
+{/* RENIA HOME FAQ */}
       <Section id="faq" tone="cream" className="scroll-mt-24">
         <SectionHeading eyebrow={home.faqEyebrow} title={home.faqTitle} />
 

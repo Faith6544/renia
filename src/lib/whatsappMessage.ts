@@ -11,7 +11,6 @@ export type HomeWhatsAppData = {
   frequencyIndex: number;
   comments: string;
   ironing: boolean;
-  taxAdvantageIndex: number;
 };
 
 export type AirbnbWhatsAppData = {
@@ -81,10 +80,7 @@ function isLast(index: number, list: readonly string[]) {
 export function buildHomeWhatsAppMessage(data: HomeWhatsAppData, forms: Forms) {
   const service = pick(forms.services, data.serviceIndex);
   const frequency = pick(forms.frequencies, data.frequencyIndex);
-  const taxAdvantage =
-    data.taxAdvantageIndex >= 0
-      ? pick(forms.taxAdvantages, data.taxAdvantageIndex)
-      : "";
+
   const comments = cleanComment(data.comments);
   const serviceIsOther = isLast(data.serviceIndex, forms.services);
 
@@ -101,7 +97,6 @@ export function buildHomeWhatsAppMessage(data: HomeWhatsAppData, forms: Forms) {
     serviceIsOther ? line(forms.homeServiceOther, data.serviceOther) : "",
     line(forms.frequency, frequency),
     `${forms.ironingLabel}: ${data.ironing ? forms.yes : forms.no}`,
-    taxAdvantage ? line(forms.taxAdvantage, taxAdvantage) : "",
     comments ? line(forms.comments, comments) : "",
   ]);
 

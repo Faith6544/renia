@@ -26,7 +26,6 @@ const initialForm: HomeFormState = {
   frequencyIndex: -1,
   comments: "",
   ironing: false,
-  taxAdvantageIndex: -1,
   consent: false,
 };
 
@@ -306,30 +305,7 @@ export default function HomeForm() {
               </span>
             </label>
           </div>
-
-          <div>
-            <label htmlFor="home-tax-advantage" className="field-label">
-              {t.forms.taxAdvantage}
-            </label>
-            <select
-              id="home-tax-advantage"
-              name="taxAdvantage"
-              value={form.taxAdvantageIndex}
-              onChange={(event) =>
-                updateField("taxAdvantageIndex", Number(event.target.value))
-              }
-              className={`field-input cursor-pointer ${form.taxAdvantageIndex < 0 ? "text-muted" : "text-ink"}`}
-            >
-              <option value="-1">{t.forms.taxAdvantage}</option>
-              {t.forms.taxAdvantages.map((advantage, index) => (
-                <option key={advantage} value={index}>
-                  {advantage}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className="sm:col-span-2">
+<div className="sm:col-span-2">
             <label htmlFor="home-comments" className="field-label">
               {t.forms.comments}
             </label>
@@ -345,9 +321,6 @@ export default function HomeForm() {
           </div>
         </div>
 
-        <p className="mt-6 rounded-lg bg-white/70 p-4 type-small leading-relaxed text-muted">
-          {t.forms.sapNote}
-        </p>
       </fieldset>
 
       <div className="mt-10 rounded-lg bg-green-light p-6">

@@ -50,17 +50,6 @@ const en = {
   ProButton: "Discover RENIA PRO",
   QuoteCard: "Request a quote",
 
-  sap: {
-    eyebrow: "Tax advantage",
-    title: "Personal services (SAP)",
-    points: [
-      "50% tax credit* subject to eligibility conditions.",
-      "Avance immédiate for eligible customers.",
-    ],
-    cta: "Learn more",
-    note: "*Applies to eligible personal-service work, under current regulations. The avance immédiate is offered only where RENIA SERVICES holds the required Urssaf authorisation.",
-  },
-
   whyEyebrow: "Our commitments",
   whyTitle: "Why choose RENIA",
   whyPillars: [
@@ -280,15 +269,6 @@ const en = {
     comments: "Comments or additional information",
     commentsPlaceholder: "Anything useful (size, access, pets, frequency)…",
     ironingLabel: "I would also like ironing",
-    taxAdvantage: "Tax advantage (optional)",
-    taxAdvantages: [
-      "Tax credit",
-      "Avance immédiate",
-      "I don't know",
-      "Not concerned",
-    ],
-    sapNote:
-      "Personal services: the 50% tax credit and the avance immédiate apply subject to eligibility conditions. We explain this in our proposal.",
     homeServiceOther: "Please specify your need",
     ackTitle: "Consent",
     ackText:
@@ -424,16 +404,6 @@ const en = {
     ],
     extrasNote:
       "You can also ask for eco-friendly cleaning products, offered as an option, or a special request to be specified in your quote.",
-    sapEyebrow: "Tax advantage",
-    sapTitle: "Personal services and tax credit",
-    sapBody:
-      "RENIA HOME offers home cleaning and ironing within the French personal services (services à la personne) framework.",
-    sapPoints: [
-      "50% tax credit*: home cleaning and ironing may qualify for the personal-services tax credit, subject to eligibility conditions.",
-      "Avance immédiate: for eligible customers, the tax credit is deducted straight away, without waiting for the income tax return.",
-    ],
-    sapNote:
-      "*Depending on your situation and current regulations, up to an annual ceiling. We tell you what applies in your quote. The avance immédiate is offered only where RENIA SERVICES holds the required Urssaf authorisation.",
     benefitsTitle: "Why choose RENIA HOME?",
     benefits: [
       { label: "Organised, supervised teams", icon: "trust" as const },
@@ -448,16 +418,6 @@ const en = {
         question: "What are personal services (SAP)?",
         answer:
           "They are services provided at your home to make daily life easier, such as cleaning, housekeeping or ironing. RENIA HOME offers them within the French personal services (services à la personne) framework.",
-      },
-      {
-        question: "Can I benefit from the 50% tax credit?",
-        answer:
-          "The tax credit equals 50% of the eligible expenses you have actually paid, up to an annual ceiling. It depends on your situation and the type of service: not every service is eligible. We tell you what applies to your request in our proposal, and we give you the documents you need for your income tax return.",
-      },
-      {
-        question: "What is the avance immédiate?",
-        answer:
-          "It is a free, optional service: the tax credit is deducted immediately instead of waiting for your income tax return the following year. You then only pay the part that remains your responsibility. It is for eligible customers, who must register for the service. The avance immédiate is offered only where RENIA SERVICES holds the required Urssaf authorisation; we confirm this in your proposal.",
       },
       {
         question: "How do I ask for a quote?",
@@ -533,7 +493,7 @@ const en = {
       },
     ],
     tailorEyebrow: "Our approach",
-    tailorTitle: "A tailor-made solution",
+    tailorTitle: "Built Specifically for You",
     tailorBody:
       "We adapt the frequency, the hours and the scope of the service to your premises and your constraints.",
     tailorBullets: [
@@ -709,17 +669,6 @@ const fr: typeof en = {
   HomeButton: "Découvrir RENIA HOME",
   ProButton: "Découvrir RENIA PRO",
   QuoteCard: "Demander un devis",
-
-  sap: {
-    eyebrow: "Avantage fiscal",
-    title: "Services à la personne (SAP)",
-    points: [
-      "50 % de crédit d’impôt* sous conditions d’éligibilité.",
-      "Avance immédiate pour les clients éligibles.",
-    ],
-    cta: "En savoir plus",
-    note: "*Applicable aux prestations de services à la personne éligibles, selon la réglementation en vigueur. L’avance immédiate est proposée uniquement si RENIA SERVICES dispose de l’habilitation Urssaf requise.",
-  },
 
   whyEyebrow: "Nos engagements",
   whyTitle: "Pourquoi choisir RENIA",
@@ -948,15 +897,6 @@ const fr: typeof en = {
     comments: "Commentaires ou informations complémentaires",
     commentsPlaceholder: "Précisions utiles (surface, accès, animaux, fréquence)…",
     ironingLabel: "Je souhaite aussi du repassage",
-    taxAdvantage: "Avantage fiscal (facultatif)",
-    taxAdvantages: [
-      "Crédit d’impôt",
-      "Avance immédiate",
-      "Je ne sais pas",
-      "Non concerné",
-    ],
-    sapNote:
-      "Services à la personne : le crédit d’impôt de 50 % et l’avance immédiate s’appliquent sous conditions d’éligibilité. Nous vous l’expliquons dans notre proposition.",
     homeServiceOther: "Précisez votre besoin",
     ackTitle: "Consentement",
     ackText:
@@ -1092,16 +1032,6 @@ const fr: typeof en = {
     ],
     extrasNote:
       "Vous pouvez aussi demander des produits d’entretien écologiques, proposés en option, ou une demande particulière à préciser dans votre devis.",
-    sapEyebrow: "Avantage fiscal",
-    sapTitle: "Services à la personne et crédit d’impôt",
-    sapBody:
-      "RENIA HOME propose le ménage et le repassage à domicile dans le cadre du dispositif français des services à la personne.",
-    sapPoints: [
-      "50 % de crédit d’impôt* : le ménage et le repassage à domicile peuvent ouvrir droit au crédit d’impôt des services à la personne, sous conditions d’éligibilité.",
-      "Avance immédiate : pour les clients éligibles, le crédit d’impôt est déduit tout de suite, sans attendre la déclaration de revenus.",
-    ],
-    sapNote:
-      "*Selon votre situation et la réglementation en vigueur, dans la limite d’un plafond annuel. Nous vous indiquons ce qui s’applique dans votre devis. L’avance immédiate est proposée uniquement si RENIA SERVICES dispose de l’habilitation Urssaf requise.",
     benefitsTitle: "Pourquoi choisir RENIA HOME ?",
     benefits: [
       { label: "Des équipes organisées et encadrées", icon: "trust" as const },
@@ -1122,16 +1052,6 @@ const fr: typeof en = {
         question: "Qu’est-ce que les services à la personne (SAP) ?",
         answer:
           "Ce sont des services rendus à votre domicile pour faciliter votre quotidien, comme le ménage, l’entretien de la maison ou le repassage. RENIA HOME les propose dans le cadre du dispositif français des services à la personne.",
-      },
-      {
-        question: "Puis-je bénéficier du crédit d’impôt de 50 % ?",
-        answer:
-          "Le crédit d’impôt est égal à 50 % des dépenses éligibles que vous avez réellement supportées, dans la limite d’un plafond annuel. Il dépend de votre situation et de la nature de la prestation : tous les services ne sont pas éligibles. Nous vous indiquons ce qui s’applique à votre demande dans notre proposition, et nous vous remettons les justificatifs nécessaires à votre déclaration de revenus.",
-      },
-      {
-        question: "Qu’est-ce que l’avance immédiate ?",
-        answer:
-          "C’est un service gratuit et facultatif : le crédit d’impôt est déduit tout de suite, au lieu d’attendre votre déclaration de revenus l’année suivante. Vous ne payez alors que la part restant à votre charge. Il s’adresse aux clients éligibles, qui doivent s’inscrire au service. L’avance immédiate est proposée uniquement si RENIA SERVICES dispose de l’habilitation Urssaf requise ; nous vous le confirmons dans notre proposition.",
       },
       {
         question: "Comment demander un devis ?",
@@ -1207,7 +1127,7 @@ const fr: typeof en = {
       },
     ],
     tailorEyebrow: "Notre approche",
-    tailorTitle: "Une solution sur mesure",
+    tailorTitle: "Conçu spécialement pour vous",
     tailorBody:
       "Nous adaptons la fréquence, les horaires et le périmètre de la prestation à vos locaux et à vos contraintes.",
     tailorBullets: [
