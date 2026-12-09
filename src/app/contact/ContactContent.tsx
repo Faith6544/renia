@@ -86,8 +86,8 @@ export default function ContactContent() {
           title={page.detailsTitle}
         />
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-3">
-          <div className="rounded-lg bg-white p-7 sm:p-8">
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="rounded-lg bg-white p-7 sm:col-span-2 sm:p-8 lg:col-span-1">
             <p className="font-heading text-[0.8125rem] font-semibold uppercase tracking-[0.08em] text-muted">
               {page.areaLabel}
             </p>
@@ -120,7 +120,7 @@ export default function ContactContent() {
             </a>
           </div>
 
-          <div className="rounded-lg bg-green-main p-7 text-white sm:p-8 lg:col-span-3">
+          <div className="rounded-lg bg-green-main p-7 text-white sm:col-span-2 sm:p-8 lg:col-span-3">
             <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
               <div className="max-w-2xl">
                 <p className="font-heading text-[1.125rem] font-semibold text-white">

@@ -158,7 +158,7 @@ function NavbarContent({ pathname }: { pathname: string }) {
           <QuoteButton label={links.quote} className="hidden lg:inline-flex" />
           <button
             type="button"
-            className="menu-button"
+            className={`menu-button ${menuOpen ? "menu-button-open" : ""}`}
             onClick={() => setMenuOpen((value) => !value)}
             aria-expanded={menuOpen}
             aria-controls="site-nav"

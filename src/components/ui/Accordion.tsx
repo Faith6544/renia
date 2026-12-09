@@ -57,7 +57,8 @@ export default function Accordion({ items }: { items: AccordionItem[] }) {
                     strokeLinecap="round"
                     className="h-3 w-3"
                   >
-                    <path d="M8 2v12M2 8h12" />
+                    <path d="M2 8h12" />
+                    {isOpen ? null : <path d="M8 2v12" />}
                   </svg>
                 </span>
               </button>

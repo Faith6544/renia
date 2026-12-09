@@ -26,8 +26,8 @@ export default function FaqContent() {
       <Section tone="green" className="scroll-mt-24" aria-label={page.title}>
         <h2 className="sr-only">{page.title}</h2>
 
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-4">
+        <div className="grid gap-8 lg:grid-cols-12 lg:gap-16">
+          <div className="order-2 lg:order-none lg:col-span-4">
             {/* Blends into the green section: no box, only the text and button. */}
             <div className="bg-green-light p-8 text-ink sm:p-10">
               <p className="font-heading text-xs font-semibold uppercase tracking-[0.26em] text-gold">
@@ -45,7 +45,7 @@ export default function FaqContent() {
             </div>
           </div>
 
-          <div className="lg:col-span-8">
+          <div className="order-1 lg:order-none lg:col-span-8">
             <Accordion items={page.items} />
           </div>
         </div>

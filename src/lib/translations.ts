@@ -97,7 +97,7 @@ const en = {
 
   preFooterCta: {
     title: "Ready to Experience a Cleaner Space?",
-    text: "At RENIA CLEANING SERVICES, we offer tailored solutions to meet your cleaning needs, ensuring satisfaction and cleanliness every step of the way.",
+    text: "At RENIA SERVICES, we offer tailored solutions to meet your cleaning needs, ensuring satisfaction and cleanliness every step of the way.",
     button: "Request a quote",
   },
   testimonials: {
@@ -765,7 +765,7 @@ const fr: typeof en = {
 
   preFooterCta: {
     title: "Prêt à profiter d’un espace plus propre ?",
-    text: "Chez RENIA CLEANING SERVICES, nous proposons des solutions adaptées à vos besoins de nettoyage, pour vous offrir satisfaction et propreté à chaque étape.",
+    text: "Chez RENIA SERVICES, nous proposons des solutions adaptées à vos besoins de nettoyage, pour vous offrir satisfaction et propreté à chaque étape.",
     button: "Demander un devis",
   },
   testimonials: {
