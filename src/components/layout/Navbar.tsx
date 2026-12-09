@@ -101,7 +101,7 @@ function NavbarContent({ pathname }: { pathname: string }) {
   return (
     <header className="site-header">
       <Container className="site-header-inner">
-        <Link href="/" className="brand" aria-label="Renia Services — Accueil">
+        <Link href="/" className="brand" aria-label={t.nav.brandHome}>
           <span className="brand-mark">
             {/* Replace /public/images/logo.png to change the logo everywhere. */}
             <Image
@@ -109,7 +109,7 @@ function NavbarContent({ pathname }: { pathname: string }) {
               alt={getImageAlt("/images/logo.png", language)}
               height={80}
               width={80}
-              className="h-16 w-auto object-contain sm:h-20"
+              className="h-full w-auto object-contain"
               preload
             />
           </span>
@@ -121,14 +121,15 @@ function NavbarContent({ pathname }: { pathname: string }) {
         <nav
           id="site-nav"
           className={`site-nav ${menuOpen ? "site-nav-open" : ""}`}
-          aria-label="Navigation principale"
+          aria-label={t.nav.mainNavigation}
         >
           <NavLink href="/" label={links.home} pathname={pathname} onClick={() => setMenuOpen(false)} />
           <NavLink href="/renia-home" label={links.reniaHome} pathname={pathname} onClick={() => setMenuOpen(false)} />
           <NavLink href="/renia-pro" label={links.reniaPro} pathname={pathname} onClick={() => setMenuOpen(false)} />
+          <NavLink href="/gallery" label={links.gallery} pathname={pathname} onClick={() => setMenuOpen(false)} />
           <NavLink href="/about" label={links.about} pathname={pathname} onClick={() => setMenuOpen(false)} />
           <NavLink href="/contact" label={links.contact} pathname={pathname} onClick={() => setMenuOpen(false)} />
-          <div className="language-switch self-start lg:ml-2 lg:self-auto" role="group" aria-label="Langue">
+          <div className="language-switch self-start lg:ml-2 lg:self-auto" role="group" aria-label={t.nav.language}>
             <button
               type="button"
               className={current === "fr" ? "active" : ""}
@@ -162,7 +163,7 @@ function NavbarContent({ pathname }: { pathname: string }) {
             onClick={() => setMenuOpen((value) => !value)}
             aria-expanded={menuOpen}
             aria-controls="site-nav"
-            aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}
+            aria-label={menuOpen ? t.nav.closeMenu : t.nav.openMenu}
           >
             <span />
             <span />

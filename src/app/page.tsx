@@ -57,7 +57,7 @@ export default function HomePage() {
       href: "/renia-home",
       discover: t.HomeButton,
       quoteHref: "/contact?for=home#quote",
-      icon: <HomeIcon className="h-10 w-10 sm:h-12 sm:w-12" />,
+      icon: <HomeIcon className="h-8 w-8 sm:h-10 sm:w-10" />,
     },
     {
       title: t.ProTitle,
@@ -67,7 +67,7 @@ export default function HomePage() {
       href: "/renia-pro",
       discover: t.ProButton,
       quoteHref: "/contact?for=pro#quote",
-      icon: <BuildingIcon className="h-10 w-10 sm:h-12 sm:w-12" />,
+      icon: <BuildingIcon className="h-8 w-8 sm:h-10 sm:w-10" />,
     },
   ];
 
@@ -103,7 +103,7 @@ export default function HomePage() {
                   : "md:pl-10 lg:pl-16"
               }`}
             >
-              <span className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full border-2 border-gold bg-white text-gold sm:h-24 sm:w-24">
+              <span className="flex h-[4.5rem] w-[4.5rem] shrink-0 items-center justify-center rounded-full border-2 border-gold bg-white text-gold sm:h-[5.5rem] sm:w-[5.5rem]">
                 {area.icon}
               </span>
 
@@ -152,6 +152,7 @@ export default function HomePage() {
         <SectionHeading
           eyebrow={t.whyEyebrow}
           title={t.whyTitle}
+          intro={t.whyIntro}
         />
 
         <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
@@ -183,6 +184,9 @@ export default function HomePage() {
         <h2 className="mx-auto max-w-3xl text-center text-balance type-section-title text-ink">
           {t.homeHow.title}
         </h2>
+        <p className="mx-auto mt-6 max-w-2xl text-center type-lead text-muted">
+          {t.homeHow.intro}
+        </p>
 
         <ol className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {t.homeHow.steps.map((step, index) => (
@@ -245,7 +249,7 @@ export default function HomePage() {
           <p className="mt-6 max-w-2xl type-lead text-muted">
             {t.preFooterCta.text}
           </p>
-          <Link href="/contact#quote" className="btn btn-primary mt-10">
+          <Link href="/contact#quote" className="btn btn-primary mt-10 uppercase tracking-[0.08em]">
             {t.preFooterCta.button}
           </Link>
         </div>

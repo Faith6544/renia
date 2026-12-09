@@ -24,7 +24,7 @@ export default function Footer() {
     <footer className="site-footer">
       <Container className="footer-grid">
         <div className="footer-brand">
-          <Link href="/" className="footer-logo" aria-label="Renia Services — Accueil">
+          <Link href="/" className="footer-logo" aria-label={t.nav.brandHome}>
             <Image
               src="/images/logo-footer.png"
               alt={getImageAlt("/images/logo-footer.png", language)}
@@ -41,6 +41,7 @@ export default function Footer() {
           <h3>{t.footer.companyTitle}</h3>
           <Link href="/renia-home">{t.footer.home}</Link>
           <Link href="/renia-pro">{t.footer.pro}</Link>
+          <Link href="/gallery">{t.footer.gallery}</Link>
           <Link href="/about">{t.footer.about}</Link>
           <Link href="/#why">{t.footer.commitments}</Link>
           <Link href="/contact">{t.footer.contact}</Link>

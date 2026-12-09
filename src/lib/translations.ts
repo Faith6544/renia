@@ -27,23 +27,23 @@ const en = {
   ],
 
   // Homepage
-  HeroTitle:
-    "Your trusted partner for the upkeep of your living and working spaces.",
+  HeroTitle: "Healthy, clean and welcoming spaces.",
   HeroText:
-    "Professional cleaning services tailored to your needs, for individuals and businesses across the Yvelines.",
+    "Quality cleaning services for individuals and professionals.",
   HeroButtonPrimary: "Get a free quote",
   HeroButtonSecondary: "Discover our services",
   YouAre: "You are:",
-  AreasTitle: "One contact, two areas of expertise",
-  AreasSubtitle: "Choose the service that fits your situation.",
+  AreasTitle: "Cleaning solutions adapted to every space",
+  AreasSubtitle:
+    "Whether you are an individual or a professional, RENIA SERVICES supports you with cleaning services adapted to your needs.",
   individualLabel: "Individual",
   individualService: "Home cleaning",
   homeAreaText:
-    "Home cleaning · regular upkeep · one-off cleaning · deep cleaning · ironing.",
+    "Home cleaning and ironing. A clean, well-kept and comfortable home, with regular or one-off services adapted to your needs.",
   professionalLabel: "Professional",
   professionalService: "Premises and offices",
   proAreaText:
-    "Offices · shops and practices · property managers (syndics) · Airbnb and short-term rentals · business premises · tailor-made solutions.",
+    "Cleaning and upkeep of professional premises. Offices, medical practices, shops and other premises, with tailor-made and reliable services.",
   HomeTitle: "RENIA HOME",
   ProTitle: "RENIA PRO",
   HomeButton: "Discover RENIA HOME",
@@ -51,56 +51,46 @@ const en = {
   QuoteCard: "Request a quote",
 
   whyEyebrow: "Our commitments",
-  whyTitle: "Why choose RENIA",
+  whyTitle: "Why choose RENIA SERVICES",
+  whyIntro: "Service quality is at the heart of our commitments.",
   whyPillars: [
     {
-      title: "Eco-friendly products",
-      body: "Eco-friendly products available as an option, on request.",
+      title: "Quality of service",
+      body: "Services carried out with care.",
     },
     {
-      title: "Professionalism and reliability",
-      body: "Organised, supervised teams.",
+      title: "Tailored solutions",
+      body: "Personalised services according to your needs.",
     },
     {
-      title: "Personalised service",
-      body: "Services adapted to your needs.",
+      title: "Reliability and trust",
+      body: "A professional relationship built on seriousness and transparency.",
     },
     {
-      title: "Flexibility",
-      body: "Solutions adapted to your pace and constraints.",
+      title: "Flexibility and responsiveness",
+      body: "Regular or one-off services, organised around your needs.",
     },
     {
-      title: "Proximity",
-      body: "A local company, close to its customers.",
+      title: "Responsible practices",
+      body: "Careful attention to the choice of products and their environmental impact.",
     },
   ],
 
   homeHow: {
     title: "How it works",
+    intro: "Getting in touch with RENIA SERVICES is simple.",
     steps: [
       {
-        title: "Request a quote",
-        body: "Describe your need.",
+        title: "You contact us",
+        body: "Tell us what you need through our form.",
       },
       {
-        title: "Assessment",
-        body: "RENIA reviews your request.",
+        title: "You receive your proposal",
+        body: "We send you a clear, tailored proposal.",
       },
       {
-        title: "Proposal",
-        body: "You receive a tailored proposal.",
-      },
-      {
-        title: "Scheduling",
-        body: "The service is scheduled.",
-      },
-      {
-        title: "Service",
-        body: "The RENIA team comes to you.",
-      },
-      {
-        title: "Follow-up",
-        body: "Quality and your satisfaction are followed up.",
+        title: "We carry out the service",
+        body: "Once approved, we organise the service around your availability.",
       },
     ],
   },
@@ -124,37 +114,37 @@ const en = {
     eyebrow: "Good to know",
     title: "Frequently asked questions.",
     intro:
-      "Everything you need to know about our services and the way we work. If your question is not here, contact us.",
+      "Find answers to the most common questions here. If your question is not listed, contact us.",
     items: [
       {
-        question: "How do I ask for a quote?",
+        question: "What services does RENIA SERVICES offer?",
         answer:
-          "Fill in our form in a few minutes. The quote is free. In the comments you can add anything that helps us: size of the home, preferred days, pets, access…",
+          "RENIA SERVICES offers home cleaning and ironing for individuals, as well as cleaning and upkeep of professional premises for businesses.",
       },
       {
-        question: "Which services do you offer at home?",
+        question: "Do you offer regular and one-off services?",
         answer:
-          "Home cleaning, regular or one-off cleaning, deep cleaning and ironing. If your need is different, say so in the form: we look at every request.",
+          "Yes. Our services can be regular or one-off, depending on your needs and your schedule.",
+      },
+      {
+        question: "How do I get a quote?",
+        answer:
+          "Fill in our form or contact us directly. We review your request and send you a clear, tailored proposal.",
+      },
+      {
+        question: "Do you work in the Yvelines?",
+        answer:
+          "Yes. RENIA SERVICES works in the Yvelines and surrounding areas, depending on the service and availability.",
+      },
+      {
+        question: "Can I request a custom service?",
+        answer:
+          "Yes. Tell us what you need and we will study a tailored solution.",
       },
       {
         question: "Do you offer eco-friendly products?",
         answer:
-          "Yes, we offer eco-friendly cleaning products as an option. Mention it in your quote request.",
-      },
-      {
-        question: "Which towns do you cover?",
-        answer:
-          "We work in the Yvelines, notably Ablis, Rambouillet, Versailles and Saint-Quentin-en-Yvelines. Your town is not named? Ask us, we look at every situation.",
-      },
-      {
-        question: "Do you also work with businesses?",
-        answer:
-          "Yes. RENIA PRO cleans offices, practices, shops, co-ownership common areas and short-term rentals, and works with property managers.",
-      },
-      {
-        question: "What are personal services (SAP)?",
-        answer:
-          "Personal services are services provided at your home to make daily life easier, such as cleaning, housekeeping or ironing. RENIA HOME offers them within the French personal services framework.",
+          "Yes, eco-friendly cleaning products are available as an option. Mention it in your quote request.",
       },
     ],
     seeAll: "See all FAQs",
@@ -202,7 +192,7 @@ const en = {
     brandTitle: "One brand, two areas of expertise",
     brandHomeTitle: "RENIA HOME",
     brandHomeBody:
-      "Home cleaning and services for individuals, within the personal services framework.",
+      "Home cleaning and ironing for individuals.",
     brandProTitle: "RENIA PRO",
     brandProBody:
       "Cleaning for offices, practices, shops, property managers and short-term rentals.",
@@ -219,7 +209,8 @@ const en = {
     detailsEyebrow: "Practical information",
     detailsTitle: "Contact information",
     areaLabel: "Service area",
-    areaValue: "Yvelines (78) — including Ablis, Rambouillet, Versailles and Saint-Quentin-en-Yvelines.",
+    areaValue:
+      "Yvelines (78) and surrounding areas — including Ablis, Rambouillet, Versailles and Saint-Quentin-en-Yvelines. Availability depends on the service and the area.",
     phoneLabel: "Phone",
     phoneValue: CONTACT_PHONE_DISPLAY,
     emailLabel: "Email",
@@ -446,29 +437,29 @@ const en = {
     faqTitle: "RENIA HOME FAQ",
     faqs: [
       {
-        question: "What are personal services (SAP)?",
+        question: "What home services do you offer?",
         answer:
-          "They are services provided at your home to make daily life easier, such as cleaning, housekeeping or ironing. RENIA HOME offers them within the French personal services (services à la personne) framework.",
+          "Home cleaning, regular or one-off cleaning, deep cleaning and ironing. If your need is different, tell us in the form: we review every request.",
       },
       {
-        question: "How do I ask for a quote?",
+        question: "Do you offer regular and one-off services?",
         answer:
-          "Fill in our form in a few minutes. The quote is free. In the comments you can add anything that helps us: size of the home, preferred days, pets, access…",
+          "Yes. We can organise regular visits or a one-off service, depending on your needs and your schedule.",
       },
       {
-        question: "Which services do you offer at home?",
+        question: "How do I get a quote?",
         answer:
-          "Home cleaning, regular or one-off cleaning, deep cleaning and ironing. If your need is different, say so in the form: we look at every request.",
+          "Fill in our form or contact us directly. We review your request and send you a clear, tailored proposal.",
+      },
+      {
+        question: "Do you work in the Yvelines?",
+        answer:
+          "Yes. RENIA HOME works in the Yvelines and surrounding areas, depending on the service and availability.",
       },
       {
         question: "Do you offer eco-friendly products?",
         answer:
-          "Yes, we offer eco-friendly cleaning products as an option. Mention it in your quote request.",
-      },
-      {
-        question: "Which towns do you cover?",
-        answer:
-          "We work in the Yvelines, notably Ablis, Rambouillet, Versailles and Saint-Quentin-en-Yvelines. Your town is not named? Ask us, we look at every situation.",
+          "Yes, eco-friendly cleaning products are available as an option. Mention it in your quote request.",
       },
     ],
     ctaEyebrow: "Your project",
@@ -478,23 +469,29 @@ const en = {
   },
 
   reniaPro: {
-    title: "RENIA PRO: cleaning for your business premises.",
+    title:
+      "RENIA PRO: professional cleaning of your premises, with complete confidence.",
     intro:
-      "Offices, practices, shops, co-ownerships and short-term rentals: a service adapted to each place. We also work with property managers.",
+      "Quality services adapted to businesses and professionals in the Yvelines.",
     heroPrimary: "Request a quote",
     heroSecondary: "Our sectors",
     sectorsEyebrow: "Professional services",
     sectorsTitle: "Our sectors",
     sectors: [
       {
-        title: "Offices",
-        body: "Regular cleaning of your workspaces, according to your hours.",
+        title: "Offices and businesses",
+        body: "Clean, pleasant workspaces that support performance.",
         image: "/images/pro-offices.png",
       },
       {
-        title: "Medical practices",
-        body: "A discreet service adapted to the constraints of your medical practice.",
+        title: "Medical and paramedical practices",
+        body: "A healthy environment, compliant with hygiene requirements.",
         image: "/images/pro-practices.png",
+      },
+      {
+        title: "Accommodation and professional residences",
+        body: "An impeccable welcome for your clients and colleagues.",
+        image: "",
       },
       {
         title: "Legal and accounting practices",
@@ -507,8 +504,8 @@ const en = {
         image: "/images/shop.jpg",
       },
       {
-        title: "Property managers (syndics) and co-ownerships",
-        body: "Cleaning of common areas, at a frequency agreed with you.",
+        title: "Property managers and shared areas",
+        body: "Regular upkeep of your shared spaces (buildings, receptions, halls, etc.).",
         image: "/images/pro-property-managers.png",
       },
       {
@@ -523,15 +520,17 @@ const en = {
         image: "/images/other.jpg.jpg",
       },
     ],
-    tailorEyebrow: "Our approach",
+    tailorEyebrow: "Why choose RENIA PRO",
     tailorTitle: "Built Specifically for You",
     tailorBody:
       "We adapt the frequency, the hours and the scope of the service to your premises and your constraints.",
     tailorBullets: [
+      "Quality and professionalism: services carried out with care.",
+      "More responsible products and practices.",
       "A frequency that suits you: one-off, weekly or several times a week.",
       "Hours that fit your activity: before opening, during the day or after closing.",
       "A site visit to prepare a precise quote.",
-      "A single contact for follow-up.",
+      "A dedicated contact for follow-up.",
     ],
     methodEyebrow: "Our method",
     methodTitle: "From first contact to follow-up",
@@ -554,9 +553,10 @@ const en = {
       },
     ],
     ctaEyebrow: "Your project",
-    ctaTitle: "Let’s talk about your premises.",
-    ctaText: "Tell us about your premises, your hours and your constraints.",
-    cta: "Request a professional quote",
+    ctaTitle: "A professional cleaning project?",
+    ctaText:
+      "Let’s talk about your needs and receive a personalised quote.",
+    cta: "Request a quote",
     airbnbPage: {
       eyebrow: "Airbnb and short-term rentals",
       title:
@@ -678,23 +678,23 @@ const fr: typeof en = {
   ],
 
   // Homepage
-  HeroTitle:
-    "Votre partenaire de confiance pour l’entretien de vos espaces de vie et de travail.",
+  HeroTitle: "Des espaces sains, propres et accueillants.",
   HeroText:
-    "Des prestations de nettoyage professionnelles, adaptées à vos besoins, pour les particuliers comme pour les professionnels des Yvelines.",
+    "Des prestations de nettoyage de qualité pour les particuliers et les professionnels.",
   HeroButtonPrimary: "Obtenir un devis gratuit",
   HeroButtonSecondary: "Découvrir nos services",
   YouAre: "Vous êtes :",
-  AreasTitle: "Un seul interlocuteur, deux savoir-faire",
-  AreasSubtitle: "Choisissez le service qui correspond à votre situation.",
+  AreasTitle: "Des solutions adaptées à chaque espace",
+  AreasSubtitle:
+    "Que vous soyez un particulier ou un professionnel, RENIA SERVICES vous accompagne avec des prestations d’entretien adaptées à vos attentes.",
   individualLabel: "Particulier",
   individualService: "Ménage à domicile",
   homeAreaText:
-    "Ménage à domicile · entretien régulier · entretien ponctuel · grand nettoyage · repassage.",
+    "Ménage et repassage à domicile. Un intérieur propre, soigné et confortable, avec des prestations régulières ou ponctuelles, adaptées à vos besoins.",
   professionalLabel: "Professionnel",
   professionalService: "Locaux et bureaux",
   proAreaText:
-    "Bureaux · commerces et cabinets · syndics · Airbnb et locations courte durée · locaux professionnels · solutions sur mesure.",
+    "Entretien et nettoyage des locaux professionnels. Bureaux, cabinets médicaux, commerces et autres locaux, avec des prestations sur mesure et fiables.",
   HomeTitle: "RENIA HOME",
   ProTitle: "RENIA PRO",
   HomeButton: "Découvrir RENIA HOME",
@@ -702,56 +702,46 @@ const fr: typeof en = {
   QuoteCard: "Demander un devis",
 
   whyEyebrow: "Nos engagements",
-  whyTitle: "Pourquoi choisir RENIA",
+  whyTitle: "Pourquoi choisir RENIA SERVICES ?",
+  whyIntro: "La qualité du service, au cœur de nos engagements.",
   whyPillars: [
     {
-      title: "Produits écologiques",
-      body: "Des produits écologiques disponibles en option, sur demande.",
+      title: "Qualité de service",
+      body: "Des prestations réalisées avec soin.",
     },
     {
-      title: "Professionnalisme et fiabilité",
-      body: "Des équipes organisées et encadrées.",
+      title: "Solutions adaptées",
+      body: "Des interventions personnalisées selon vos besoins.",
     },
     {
-      title: "Service personnalisé",
-      body: "Des prestations adaptées à vos besoins.",
+      title: "Fiabilité et confiance",
+      body: "Une relation professionnelle fondée sur le sérieux et la transparence.",
     },
     {
-      title: "Flexibilité",
-      body: "Des solutions adaptées à votre rythme et à vos contraintes.",
+      title: "Souplesse et réactivité",
+      body: "Des prestations régulières ou ponctuelles, organisées selon vos attentes.",
     },
     {
-      title: "Proximité",
-      body: "Une entreprise locale, proche de ses clients.",
+      title: "Pratiques responsables",
+      body: "Une attention portée au choix des produits et à leur impact environnemental.",
     },
   ],
 
   homeHow: {
-    title: "Comment ça marche",
+    title: "Comment ça marche ?",
+    intro: "Faire appel à RENIA SERVICES, c’est simple.",
     steps: [
       {
-        title: "Demandez votre devis",
-        body: "Présentez votre besoin.",
+        title: "Vous nous contactez",
+        body: "Présentez-nous votre besoin via notre formulaire.",
       },
       {
-        title: "Évaluation",
-        body: "RENIA analyse votre demande.",
+        title: "Vous recevez votre proposition",
+        body: "Nous vous transmettons une proposition adaptée et claire.",
       },
       {
-        title: "Proposition",
-        body: "Vous recevez une proposition adaptée.",
-      },
-      {
-        title: "Planification",
-        body: "La prestation est programmée.",
-      },
-      {
-        title: "Intervention",
-        body: "L’équipe RENIA intervient.",
-      },
-      {
-        title: "Suivi",
-        body: "La qualité et votre satisfaction sont suivies.",
+        title: "Nous intervenons",
+        body: "Après validation, nous organisons la prestation selon vos disponibilités.",
       },
     ],
   },
@@ -775,37 +765,37 @@ const fr: typeof en = {
     eyebrow: "Bon à savoir",
     title: "Questions fréquentes.",
     intro:
-      "Tout ce qu’il faut savoir sur nos prestations et notre façon de travailler. Si votre question n’est pas ici, contactez-nous.",
+      "Retrouvez ici les réponses aux questions les plus courantes. Si votre question n’est pas listée, contactez-nous.",
     items: [
       {
-        question: "Comment demander un devis ?",
+        question: "Quels types de prestations propose RENIA SERVICES ?",
         answer:
-          "Remplissez notre formulaire en quelques minutes. Le devis est gratuit. Vous pouvez ajouter dans les commentaires tout ce qui peut nous aider : taille du logement, jours souhaités, animaux, accès…",
+          "RENIA SERVICES propose le ménage et le repassage à domicile pour les particuliers, ainsi que l’entretien et le nettoyage des locaux professionnels pour les entreprises.",
       },
       {
-        question: "Quels services proposez-vous à domicile ?",
+        question: "Proposez-vous des prestations régulières et ponctuelles ?",
         answer:
-          "Ménage à domicile, entretien régulier ou ponctuel, grand nettoyage et repassage. Si votre besoin est différent, indiquez-le dans le formulaire : nous étudions chaque demande.",
+          "Oui. Nos prestations peuvent être régulières ou ponctuelles, selon vos besoins et vos disponibilités.",
+      },
+      {
+        question: "Comment obtenir un devis ?",
+        answer:
+          "Remplissez notre formulaire ou contactez-nous directement. Nous étudions votre demande et vous transmettons une proposition adaptée et claire.",
+      },
+      {
+        question: "Intervenez-vous dans les Yvelines ?",
+        answer:
+          "Oui. RENIA SERVICES intervient dans les Yvelines et les secteurs environnants, selon la nature du service et les disponibilités.",
+      },
+      {
+        question: "Puis-je demander une prestation personnalisée ?",
+        answer:
+          "Oui. Présentez-nous votre besoin et nous étudierons une solution sur mesure.",
       },
       {
         question: "Proposez-vous des produits écologiques ?",
         answer:
-          "Oui, nous proposons des produits d’entretien écologiques en option. Précisez-le dans votre demande de devis.",
-      },
-      {
-        question: "Dans quelles communes intervenez-vous ?",
-        answer:
-          "Nous intervenons dans les Yvelines, notamment à Ablis, Rambouillet, Versailles et Saint-Quentin-en-Yvelines. Votre commune n’est pas citée ? Demandez-nous, nous étudions chaque situation.",
-      },
-      {
-        question: "Travaillez-vous aussi avec les professionnels ?",
-        answer:
-          "Oui. RENIA PRO nettoie les bureaux, cabinets, commerces, les parties communes de copropriétés et les locations courte durée, et travaille avec les syndics.",
-      },
-      {
-        question: "Qu’est-ce que les services à la personne (SAP) ?",
-        answer:
-          "Ce sont des services rendus à votre domicile pour faciliter votre quotidien, comme le ménage, l’entretien de la maison ou le repassage. RENIA HOME les propose dans le cadre du dispositif français des services à la personne.",
+          "Oui, des produits d’entretien écologiques sont disponibles en option. Précisez-le dans votre demande de devis.",
       },
     ],
     seeAll: "Voir toutes les questions",
@@ -853,7 +843,7 @@ const fr: typeof en = {
     brandTitle: "Une marque, deux savoir-faire",
     brandHomeTitle: "RENIA HOME",
     brandHomeBody:
-      "Ménage et services à domicile pour les particuliers, dans le cadre des services à la personne.",
+      "Ménage et repassage à domicile pour les particuliers.",
     brandProTitle: "RENIA PRO",
     brandProBody:
       "Nettoyage de bureaux, cabinets, commerces, syndics et locations courte durée.",
@@ -871,7 +861,8 @@ const fr: typeof en = {
     detailsEyebrow: "Informations pratiques",
     detailsTitle: "Coordonnées",
     areaLabel: "Zone d’intervention",
-    areaValue: "Yvelines (78) — notamment Ablis, Rambouillet, Versailles et Saint-Quentin-en-Yvelines.",
+    areaValue:
+      "Yvelines (78) et secteurs environnants — notamment Ablis, Rambouillet, Versailles et Saint-Quentin-en-Yvelines. Les disponibilités dépendent de la prestation et du secteur.",
     phoneLabel: "Téléphone",
     phoneValue: CONTACT_PHONE_DISPLAY,
     emailLabel: "Email",
@@ -1018,9 +1009,9 @@ const fr: typeof en = {
 
   reniaHome: {
     eyebrow: "RENIA HOME",
-    title: "Ce que comprend notre ménage à domicile",
+    title: "RENIA HOME",
     intro:
-      "Un entretien régulier ou ponctuel, pièce par pièce, ainsi que le grand nettoyage et le repassage.",
+      "Entretien régulier, entretien ponctuel, grand nettoyage et repassage pour les logements des Yvelines, avec une prestation organisée selon vos besoins et votre quotidien.",
     heroPrimary: "Demander un devis",
     heroSecondary: "Voir nos services",
     servicesTitle: "Nos services",
@@ -1078,22 +1069,22 @@ const fr: typeof en = {
     ],
     extrasNote:
       "Vous pouvez aussi demander des produits d’entretien écologiques, proposés en option, ou une demande particulière à préciser dans votre devis.",
-    assessmentEyebrow: "?valuation ? domicile",
-    assessmentTitle: "?valuation de vos besoins ? domicile",
-    assessmentIntro: "Un accompagnement personnalis?, d?s le premier contact.",
+    assessmentEyebrow: "Évaluation à domicile",
+    assessmentTitle: "Évaluation de vos besoins à domicile",
+    assessmentIntro: "Un accompagnement personnalisé, dès le premier contact.",
     assessmentBody:
-      "Pour bien comprendre vos attentes, un membre de l'?quipe RENIA SERVICES peut se d?placer ? votre domicile afin d'?changer avec vous sur vos besoins.",
+      "Pour bien comprendre vos attentes, un membre de l’équipe RENIA SERVICES peut se déplacer à votre domicile afin d’échanger avec vous sur vos besoins.",
     assessmentBullets: [
       "Comprendre votre organisation et vos habitudes.",
-      "Identifier les prestations souhait?es : m?nage, repassage ou entretien r?gulier.",
-      "?valuer les t?ches ? r?aliser et le temps n?cessaire.",
-      "D?finir ensemble un cahier des charges adapt? ? votre logement.",
-      "Vous proposer un devis personnalis? et sans engagement.",
+      "Identifier les prestations souhaitées : ménage, repassage ou entretien régulier.",
+      "Évaluer les tâches à réaliser et le temps nécessaire.",
+      "Définir ensemble un cahier des charges adapté à votre logement.",
+      "Vous proposer un devis personnalisé et sans engagement.",
     ],
     assessmentCommitmentLabel: "Notre engagement :",
     assessmentCommitment:
-      "Vous proposer un service adapt? ? votre quotidien, avec clart?, ?coute et professionnalisme.",
-    assessmentCta: "Demander une visite d'?valuation",
+      "Vous proposer un service adapté à votre quotidien, avec clarté, écoute et professionnalisme.",
+    assessmentCta: "Demander une visite d’évaluation",
     benefitsTitle: "Pourquoi choisir RENIA HOME ?",
     benefits: [
       { label: "Des équipes organisées et encadrées", icon: "trust" as const },
@@ -1111,29 +1102,29 @@ const fr: typeof en = {
     faqTitle: "FAQ RENIA HOME",
     faqs: [
       {
-        question: "Qu’est-ce que les services à la personne (SAP) ?",
-        answer:
-          "Ce sont des services rendus à votre domicile pour faciliter votre quotidien, comme le ménage, l’entretien de la maison ou le repassage. RENIA HOME les propose dans le cadre du dispositif français des services à la personne.",
-      },
-      {
-        question: "Comment demander un devis ?",
-        answer:
-          "Remplissez notre formulaire en quelques minutes. Le devis est gratuit. Vous pouvez ajouter dans les commentaires tout ce qui peut nous aider : taille du logement, jours souhaités, animaux, accès…",
-      },
-      {
         question: "Quels services proposez-vous à domicile ?",
         answer:
           "Ménage à domicile, entretien régulier ou ponctuel, grand nettoyage et repassage. Si votre besoin est différent, indiquez-le dans le formulaire : nous étudions chaque demande.",
       },
       {
-        question: "Proposez-vous des produits écologiques ?",
+        question: "Proposez-vous des prestations régulières et ponctuelles ?",
         answer:
-          "Oui, nous proposons des produits d’entretien écologiques en option. Précisez-le dans votre demande de devis.",
+          "Oui. Nous organisons des passages réguliers ou une prestation ponctuelle, selon vos besoins et vos disponibilités.",
       },
       {
-        question: "Dans quelles communes intervenez-vous ?",
+        question: "Comment obtenir un devis ?",
         answer:
-          "Nous intervenons dans les Yvelines, notamment à Ablis, Rambouillet, Versailles et Saint-Quentin-en-Yvelines. Votre commune n’est pas citée ? Demandez-nous, nous étudions chaque situation.",
+          "Remplissez notre formulaire ou contactez-nous directement. Nous étudions votre demande et vous transmettons une proposition adaptée et claire.",
+      },
+      {
+        question: "Intervenez-vous dans les Yvelines ?",
+        answer:
+          "Oui. RENIA HOME intervient dans les Yvelines et les secteurs environnants, selon la prestation et les disponibilités.",
+      },
+      {
+        question: "Proposez-vous des produits écologiques ?",
+        answer:
+          "Oui, des produits d’entretien écologiques sont disponibles en option. Précisez-le dans votre demande de devis.",
       },
     ],
     ctaEyebrow: "Votre projet",
@@ -1143,28 +1134,34 @@ const fr: typeof en = {
   },
 
   reniaPro: {
-    title: "RENIA PRO : le nettoyage de vos locaux professionnels.",
+    title:
+      "RENIA PRO : le nettoyage professionnel de vos espaces, en toute confiance.",
     intro:
-      "Bureaux, cabinets, commerces, copropriétés et locations courte durée : une prestation adaptée à chaque lieu. Nous travaillons également avec les syndics.",
+      "Des prestations de qualité, adaptées aux entreprises et aux professionnels dans les Yvelines.",
     heroPrimary: "Demander un devis",
     heroSecondary: "Nos secteurs",
     sectorsEyebrow: "Prestations professionnelles",
     sectorsTitle: "Nos secteurs",
     sectors: [
       {
-        title: "Bureaux",
-        body: "Entretien régulier de vos espaces de travail, selon vos horaires.",
+        title: "Bureaux et entreprises",
+        body: "Des espaces de travail propres, agréables et propices à la performance.",
         image: "/images/pro-offices.png",
       },
       {
-        title: "Cabinets médicaux",
-        body: "Une intervention discrète, adaptée aux contraintes de votre cabinet médical.",
+        title: "Cabinets médicaux et paramédicaux",
+        body: "Un environnement sain, conforme aux exigences d’hygiène.",
         image: "/images/pro-practices.png",
+      },
+      {
+        title: "Hébergements et résidences professionnelles",
+        body: "Un accueil impeccable pour vos clients et collaborateurs.",
+        image: "",
       },
       {
         title: "Cabinets juridiques et comptables",
         body: "Une intervention discrète, adaptée aux contraintes de votre cabinet juridique ou comptable.",
-        image: "",
+        image: "/images/legal.jpg",
       },
       {
         title: "Commerces",
@@ -1172,31 +1169,33 @@ const fr: typeof en = {
         image: "/images/shop.jpg",
       },
       {
-        title: "Syndics et copropriétés",
-        body: "Entretien des parties communes, selon un rythme convenu avec vous.",
+        title: "Syndics et parties communes",
+        body: "L’entretien régulier de vos espaces partagés (immeubles, accueils, halls, etc.).",
         image: "/images/pro-property-managers.png",
       },
       {
         title: "Airbnb et locations courte durée",
         body: "Préparation des logements entre deux séjours.",
-        image: "/images/rent.jpg",
+        image: "/images/airbnb.jpg",
         href: "/renia-pro/airbnb",
       },
       {
         title: "Autres locaux professionnels",
         body: "Une solution sur mesure adaptée à votre besoin.",
-        image: "",
+        image: "/images/other.jpg.jpg",
       },
     ],
-    tailorEyebrow: "Notre approche",
+    tailorEyebrow: "Pourquoi choisir RENIA PRO",
     tailorTitle: "Conçu spécialement pour vous",
     tailorBody:
       "Nous adaptons la fréquence, les horaires et le périmètre de la prestation à vos locaux et à vos contraintes.",
     tailorBullets: [
+      "Qualité et professionnalisme : des prestations réalisées avec soin.",
+      "Des produits et des pratiques plus responsables.",
       "Une fréquence adaptée : ponctuelle, hebdomadaire ou plusieurs fois par semaine.",
       "Des horaires adaptés à votre activité : avant l’ouverture, en journée ou après la fermeture.",
       "Une visite sur site pour établir un devis précis.",
-      "Un interlocuteur unique pour le suivi.",
+      "Un interlocuteur dédié pour le suivi.",
     ],
     methodEyebrow: "Notre méthode",
     methodTitle: "Du premier contact au suivi",
@@ -1219,9 +1218,10 @@ const fr: typeof en = {
       },
     ],
     ctaEyebrow: "Votre projet",
-    ctaTitle: "Parlons de vos locaux.",
-    ctaText: "Décrivez-nous vos locaux, vos horaires et vos contraintes.",
-    cta: "Demander un devis professionnel",
+    ctaTitle: "Un projet de nettoyage professionnel ?",
+    ctaText:
+      "Parlons de vos besoins et recevez un devis personnalisé.",
+    cta: "Demander un devis",
     airbnbPage: {
       eyebrow: "Airbnb et locations courte durée",
       title:

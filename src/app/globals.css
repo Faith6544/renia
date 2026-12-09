@@ -447,9 +447,15 @@
     gap: 0.75rem;
   }
 
+  @media (min-width: 1024px) {
+    .site-header-inner {
+      min-height: 6rem;
+    }
+  }
+
   .brand {
     display: flex;
-    flex-shrink: 1;
+    flex-shrink: 0;
     align-items: center;
     gap: 0.5rem;
     min-width: 0;
@@ -458,14 +464,20 @@
   .brand-mark {
     position: relative;
     display: block;
-    height: 2.25rem;
+    height: 3.5rem;
     width: auto;
     flex-shrink: 0;
   }
 
   @media (min-width: 400px) {
     .brand-mark {
-      height: 2.5rem;
+      height: 4rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .brand-mark {
+      height: 5rem;
     }
   }
 
@@ -503,13 +515,10 @@
 
   @media (min-width: 1024px) {
     .site-nav {
-      gap: 0.5rem;
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .site-nav {
       display: flex;
+      margin-left: 1rem;
+      margin-right: auto;
+      gap: 0.5rem;
     }
   }
 
@@ -549,8 +558,19 @@
     font-size: 1rem;
     font-weight: 600;
     line-height: 1.2;
+    white-space: nowrap;
     color: var(--color-ink);
     transition: background-color 0.2s, color 0.2s;
+  }
+
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    .nav-link {
+      padding-inline: 0.5rem;
+    }
+
+    .site-nav {
+      gap: 0.25rem;
+    }
   }
 
   .nav-link:hover {
@@ -575,6 +595,7 @@
 
   .nav-quote {
     margin-left: 0.5rem;
+    white-space: nowrap;
   }
 
   .header-actions {

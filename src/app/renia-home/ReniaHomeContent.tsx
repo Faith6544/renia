@@ -303,8 +303,7 @@ export default function ReniaHomeContent() {
 
         <div className="relative z-10 mx-auto flex min-h-[33rem] w-full max-w-[80rem] items-start px-5 py-10 sm:min-h-[34rem] sm:items-center sm:px-7 sm:py-14 lg:min-h-[37rem] lg:px-10 lg:py-20">
           <div className="max-w-[18rem] min-[420px]:max-w-[21rem] sm:max-w-[24rem] lg:max-w-[30rem]">
-            <p className="type-label text-gold-soft">{home.eyebrow}</p>
-            <h1 className="mt-4 text-balance type-page-title text-white">
+            <h1 className="text-balance type-page-title text-white">
               {home.title}
             </h1>
             <p className="mt-5 type-lead text-white/90">{home.intro}</p>
@@ -314,7 +313,7 @@ export default function ReniaHomeContent() {
                 {home.heroPrimary}
               </Link>
               <Link
-                href="#services"
+                href="/renia-home#services"
                 className="group inline-flex min-h-[2.75rem] items-center gap-2 font-heading text-base font-semibold text-white/90 transition-colors hover:text-white"
               >
                 {home.heroSecondary}
