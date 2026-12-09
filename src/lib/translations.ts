@@ -469,9 +469,10 @@ const en = {
   },
 
   reniaPro: {
-    title:
-      "RENIA PRO: professional cleaning of your premises, with complete confidence.",
+    title: "RENIA PRO",
     intro:
+      "Professional cleaning of your premises, with complete confidence.",
+    heroIntro2:
       "Quality services adapted to businesses and professionals in the Yvelines.",
     heroPrimary: "Request a quote",
     heroSecondary: "See our services",
@@ -1143,9 +1144,10 @@ const fr: typeof en = {
   },
 
   reniaPro: {
-    title:
-      "RENIA PRO : le nettoyage professionnel de vos espaces, en toute confiance.",
+    title: "RENIA PRO",
     intro:
+      "Le nettoyage professionnel de vos espaces, en toute confiance.",
+    heroIntro2:
       "Des prestations de qualité, adaptées aux entreprises et aux professionnels dans les Yvelines.",
     heroPrimary: "Demander un devis",
     heroSecondary: "Voir nos services",

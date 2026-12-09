@@ -126,7 +126,6 @@ function NavbarContent({ pathname }: { pathname: string }) {
           <NavLink href="/" label={links.home} pathname={pathname} onClick={() => setMenuOpen(false)} />
           <NavLink href="/renia-home" label={links.reniaHome} pathname={pathname} onClick={() => setMenuOpen(false)} />
           <NavLink href="/renia-pro" label={links.reniaPro} pathname={pathname} onClick={() => setMenuOpen(false)} />
-          <NavLink href="/gallery" label={links.gallery} pathname={pathname} onClick={() => setMenuOpen(false)} />
           <NavLink href="/about" label={links.about} pathname={pathname} onClick={() => setMenuOpen(false)} />
           <NavLink href="/contact" label={links.contact} pathname={pathname} onClick={() => setMenuOpen(false)} />
           <div className="language-switch self-start lg:ml-2 lg:self-auto" role="group" aria-label={t.nav.language}>

@@ -57,7 +57,7 @@ export default function HomePage() {
       href: "/renia-home",
       discover: t.HomeButton,
       quoteHref: "/contact?for=home#quote",
-      icon: <HomeIcon className="h-8 w-8 sm:h-10 sm:w-10" />,
+      icon: <HomeIcon className="h-7 w-7 sm:h-8 sm:w-8" />,
     },
     {
       title: t.ProTitle,
@@ -67,7 +67,7 @@ export default function HomePage() {
       href: "/renia-pro",
       discover: t.ProButton,
       quoteHref: "/contact?for=pro#quote",
-      icon: <BuildingIcon className="h-8 w-8 sm:h-10 sm:w-10" />,
+      icon: <BuildingIcon className="h-7 w-7 sm:h-8 sm:w-8" />,
     },
   ];
 
@@ -93,7 +93,7 @@ export default function HomePage() {
           </p>
         </div>
 
-        <div className="mx-auto mt-14 grid max-w-6xl gap-10 md:grid-cols-2 md:items-stretch md:gap-0">
+        <div className="mx-auto mt-12 grid max-w-6xl gap-8 md:grid-cols-2 md:items-stretch md:gap-0">
           {areas.map((area, index) => (
             <div
               key={area.title}
@@ -103,21 +103,21 @@ export default function HomePage() {
                   : "md:pl-10 lg:pl-16"
               }`}
             >
-              <span className="flex h-[4.5rem] w-[4.5rem] shrink-0 items-center justify-center rounded-full border-2 border-gold bg-white text-gold sm:h-[5.5rem] sm:w-[5.5rem]">
+              <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-2 border-gold bg-white text-gold sm:h-20 sm:w-20">
                 {area.icon}
               </span>
 
-              <p className="mt-6 type-label text-green-700">
+              <p className="mt-5 type-label text-green-700">
                 {area.audience} · {area.service}
               </p>
-              <h3 className="mt-3 font-heading text-4xl font-bold leading-none tracking-[-0.02em] text-ink sm:text-5xl">
+              <h3 className="mt-2.5 font-heading text-3xl font-bold leading-none tracking-[-0.02em] text-ink sm:text-4xl">
                 {area.title}
               </h3>
-              <p className="mt-5 max-w-md type-body text-muted md:min-h-[5.5rem]">
+              <p className="mt-4 max-w-md type-body text-muted md:min-h-[5rem]">
                 {area.text}
               </p>
 
-              <div className="mt-auto flex flex-col gap-4 pt-8 sm:flex-row sm:items-center">
+              <div className="mt-auto flex flex-col gap-4 pt-6 sm:flex-row sm:items-center">
                 <Link
                   href={area.quoteHref}
                   className="btn btn-primary"

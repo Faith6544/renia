@@ -41,7 +41,6 @@ export default function Footer() {
           <h3>{t.footer.companyTitle}</h3>
           <Link href="/renia-home">{t.footer.home}</Link>
           <Link href="/renia-pro">{t.footer.pro}</Link>
-          <Link href="/gallery">{t.footer.gallery}</Link>
           <Link href="/about">{t.footer.about}</Link>
           <Link href="/#why">{t.footer.commitments}</Link>
           <Link href="/contact">{t.footer.contact}</Link>
@@ -65,7 +64,7 @@ export default function Footer() {
               width={900}
               height={1200}
               unoptimized
-              className="h-24 w-24 object-contain"
+              className="h-20 w-20 object-contain"
             />
           </div>
           <p>{t.footer.qrLabel}</p>
