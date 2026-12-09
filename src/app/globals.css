@@ -750,7 +750,7 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.1rem 0.75rem;
-    padding-block: 1.4rem;
+    padding-block: 1.9rem;
   }
 
   .footer-brand {
@@ -852,8 +852,8 @@
     justify-content: space-between;
     gap: 0.35rem 1.25rem;
     border-top: 1px solid rgba(255, 255, 255, 0.18);
-    padding-block: 0.75rem;
-    padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));
+    padding-block: 1rem;
+    padding-bottom: calc(1rem + env(safe-area-inset-bottom));
     font-size: var(--text-small);
     line-height: 1.4;
     color: #ffffff;
@@ -869,7 +869,7 @@
   @media (min-width: 640px) {
     .footer-grid {
       gap: 1.25rem 1.25rem;
-      padding-block: 1.75rem;
+      padding-block: 2.25rem;
     }
   }
 
@@ -877,7 +877,7 @@
     .footer-grid {
       grid-template-columns: 1.6fr 1fr 1fr auto;
       gap: 1.75rem;
-      padding-block: 2rem;
+      padding-block: 2.5rem;
       align-items: start;
     }
 
