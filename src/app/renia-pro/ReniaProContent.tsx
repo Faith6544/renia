@@ -93,7 +93,7 @@ export default function ReniaProContent() {
         <div className="pointer-events-none absolute inset-0 bg-green-main/35" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-green-dark/45 via-green-main/25 to-green-main/5" />
 
-        <div className="relative z-10 mx-auto flex min-h-[30rem] w-full max-w-[80rem] items-start px-5 py-10 sm:min-h-[32rem] sm:items-center sm:px-7 sm:py-14 lg:min-h-[34rem] lg:px-10 lg:py-20">
+        <div className="relative z-10 mx-auto flex min-h-[30rem] w-full max-w-[80rem] items-start px-5 pt-16 pb-10 sm:min-h-[32rem] sm:items-center sm:px-7 sm:py-14 lg:min-h-[34rem] lg:px-10 lg:py-20">
           <div className="max-w-[18rem] min-[420px]:max-w-[21rem] sm:max-w-[24rem] lg:max-w-[30rem]">
             <h1 className="text-balance type-page-title">
               <ServiceName

@@ -21,8 +21,11 @@ export const HERO_CONTENT_CLASSES =
   "relative z-10 w-full pt-24 pb-10 sm:pt-28 sm:pb-12 lg:pt-32 lg:pb-14";
 
 // One step less padding than inner, to match the shorter home hero.
+// On mobile the top padding grows so the copy sits lower. At 360px+ the
+// bottom padding is irrelevant (the section keeps its fixed height); at 320px
+// the top padding is trimmed slightly so the CTA never crowds the bottom edge.
 export const HERO_CONTENT_HOME_CLASSES =
-  "relative z-10 w-full pt-20 pb-8 sm:pt-24 sm:pb-10 lg:pt-28 lg:pb-12";
+  "relative z-10 w-full pt-[5.5rem] pb-6 min-[360px]:pt-24 min-[360px]:pb-10 sm:pt-24 sm:pb-10 lg:pt-28 lg:pb-12";
 
 // Legal pages keep their compact header: they have no photo or CTA and are
 // not part of the rounded image-hero cards.
