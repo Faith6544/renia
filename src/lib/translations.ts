@@ -635,10 +635,14 @@ const en = {
   },
 
   gallery: {
-    eyebrow: "Our services",
-    title: "Gallery.",
-    intro: "Images illustrating our home and professional cleaning services.",
-    recentTitle: "Our services in pictures",
+    eyebrow: "Our work",
+    title: "Gallery",
+    intro:
+      "A selection of cleaning work carried out by RENIA SERVICES teams in homes and professional premises.",
+    recentTitle: "Completed work",
+    emptyTitle: "Photos of our work are on their way",
+    emptyBody:
+      "We publish photos of completed assignments only. New images of our teams’ work will appear here as jobs are completed.",
     viewAll: "View the gallery",
     empty: "New photos and videos are on their way.",
     close: "Close",
@@ -646,6 +650,11 @@ const en = {
     next: "Next",
     videoLabel: "Video",
     imageLabel: "Photo",
+    filterAll: "All work",
+    filterHome: "Home",
+    filterPro: "Professional",
+    before: "Before",
+    after: "After",
     ctaEyebrow: "Your space next",
     ctaTitle: "Let’s make your space feel cared for.",
     ctaText:
@@ -1300,11 +1309,14 @@ const fr: typeof en = {
   },
 
   gallery: {
-    eyebrow: "Nos prestations",
-    title: "Galerie.",
+    eyebrow: "Nos réalisations",
+    title: "Galerie",
     intro:
-      "Des images qui illustrent nos prestations de nettoyage à domicile et en locaux professionnels.",
-    recentTitle: "Nos prestations en images",
+      "Une sélection de travaux de nettoyage réalisés par les équipes RENIA SERVICES, à domicile et en locaux professionnels.",
+    recentTitle: "Réalisations",
+    emptyTitle: "Les photos de nos réalisations arrivent",
+    emptyBody:
+      "Nous publions uniquement des photos de prestations réellement effectuées. De nouvelles images du travail de nos équipes apparaîtront ici au fil des interventions.",
     viewAll: "Voir la galerie",
     empty: "De nouvelles photos et vidéos arrivent bientôt.",
     close: "Fermer",
@@ -1312,6 +1324,11 @@ const fr: typeof en = {
     next: "Suivant",
     videoLabel: "Vidéo",
     imageLabel: "Photo",
+    filterAll: "Toutes les réalisations",
+    filterHome: "Particuliers",
+    filterPro: "Professionnels",
+    before: "Avant",
+    after: "Après",
     ctaEyebrow: "Votre espace, ensuite",
     ctaTitle: "Faisons de votre espace un lieu dont on prend soin.",
     ctaText:

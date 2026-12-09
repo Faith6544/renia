@@ -308,21 +308,18 @@ export default function ReniaHomeContent() {
             </h1>
             <p className="mt-5 type-lead text-white/90">{home.intro}</p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <Link href="/contact?for=home#quote" className="btn btn-primary">
+            <div className="hero-cta-row mt-8">
+              <Link
+                href="/contact?for=home#quote"
+                className="btn btn-gold"
+              >
                 {home.heroPrimary}
               </Link>
               <Link
                 href="/renia-home#services"
-                className="group inline-flex min-h-[2.75rem] items-center gap-2 font-heading text-base font-semibold text-white/90 transition-colors hover:text-white"
+                className="btn btn-outline"
               >
                 {home.heroSecondary}
-                <span
-                  aria-hidden="true"
-                  className="transition-transform duration-200 group-hover:translate-x-1"
-                >
-                  {"\u2192"}
-                </span>
               </Link>
             </div>
           </div>

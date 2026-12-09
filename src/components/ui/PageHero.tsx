@@ -80,7 +80,7 @@ export default function PageHero({
         </p>
 
         {primary || secondary ? (
-          <div className="mt-5 flex flex-col gap-3 sm:mt-6 sm:flex-row sm:items-center sm:gap-5">
+          <div className="hero-cta-row mt-5 sm:mt-6">
             {primary ? (
               <Link href={primary.href} className="btn btn-gold">
                 {primary.label}

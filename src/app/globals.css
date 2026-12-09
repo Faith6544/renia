@@ -429,6 +429,38 @@
     font-size: 1rem;
   }
 
+  /* Hero CTAs stay on one line on phones. Buttons share the row evenly and
+     shrink their padding/type instead of overflowing on narrow screens. */
+  .hero-cta-row {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 0.625rem;
+  }
+
+  .hero-cta-row .btn {
+    flex: 1 1 0%;
+    min-width: 0;
+    padding-inline: 0.75rem;
+    font-size: 0.8125rem;
+    line-height: 1.15;
+    text-align: center;
+    white-space: normal;
+  }
+
+  @media (min-width: 640px) {
+    .hero-cta-row {
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .hero-cta-row .btn {
+      flex: 0 0 auto;
+      padding-inline: 2rem;
+      font-size: 0.9375rem;
+    }
+  }
+
   .site-header {
     position: sticky;
     top: 0;
@@ -666,6 +698,15 @@
     margin-top: 2rem;
     background-color: var(--color-green-deep);
     color: #ffffff;
+    font-family: var(--font-sans);
+  }
+
+  .site-footer h3,
+  .site-footer p,
+  .site-footer a,
+  .site-footer .footer-column,
+  .site-footer .footer-signature {
+    font-family: var(--font-sans);
   }
 
   .footer-grid {
