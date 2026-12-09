@@ -6,7 +6,7 @@ const map = {};
 for(const f of files){
   const ext = path.extname(f).toLowerCase();
   const stem = f.slice(0, -ext.length).toLowerCase();
-  // keep first? but also handle double ext like hero.jpg.png -> stem hero.jpg
+  // flatten names, including any accidental double extension
   map[stem] = `/images/${f}`;
   // also map without double ext
   const stem2 = stem.replace(/\.jpg$|\.jpeg$|\.png$|\.webp$/,'');

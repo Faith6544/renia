@@ -3,6 +3,7 @@
 import Link from "next/link";
 
 import CtaBand from "@/components/ui/CtaBand";
+import CountUp from "@/components/ui/CountUp";
 import PageHero from "@/components/ui/PageHero";
 import Section from "@/components/ui/Section";
 import { useLanguage } from "@/context/LanguageContext";
@@ -91,6 +92,21 @@ export default function AboutContent() {
               </article>
             );
           })}
+        </div>
+
+        {/* Commitments in numbers */}
+        <div data-stats className="mt-14 border-t border-line pt-10 sm:mt-16 sm:pt-12">
+          <p className="eyebrow text-center">{about.statsTitle}</p>
+          <div className="mx-auto mt-8 grid max-w-4xl gap-8 text-center sm:grid-cols-3 sm:gap-6">
+            {about.stats.map((stat) => (
+              <div key={stat.label} className="flex flex-col items-center">
+                <p className="font-heading text-[2.75rem] font-bold leading-none tracking-[-0.02em] text-gold-600 sm:text-5xl">
+                  <CountUp value={stat.value} suffix="+" />
+                </p>
+                <p className="mt-3 type-label text-green-main">{stat.label}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </Section>
 

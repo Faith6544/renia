@@ -36,6 +36,7 @@ const allowedExtra = new Set([
   "flyer-1.jpg",
   "flyer-2.jpg",
   "hero-pro.webp",
+  "hero.jpg",
   "home-card.webp",
   "include-bedroom.webp",
   "include-ironing.webp",
@@ -46,7 +47,6 @@ const allowedExtra = new Set([
   "pro-practices.webp",
   "pro-property-managers.webp",
   "pro-shops.jpg",
-  "hero.jpg.png",
   "renia-home-reference.png",
   // originals replaced by webp (kept)
   "hero-pro.png",

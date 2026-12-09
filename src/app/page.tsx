@@ -81,8 +81,8 @@ export default function HomePage() {
   return (
     <main>
       <PageHero
-        image="/images/hero.jpg.png"
-        imageClassName="object-[35%_45%]"
+        image="/images/hero.jpg"
+        imageClassName="object-[64%_18%]"
         eyebrow="RENIA SERVICES"
         title={t.HeroTitle}
         intro={t.HeroText}

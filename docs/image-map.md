@@ -80,6 +80,6 @@ Source of truth: `src/lib/siteImages.ts` (alts/focal/sizes) and `src/lib/images.
 | grid | All photo files listed in `src/lib/media.ts` (every photo once) | Per-image (see `src/lib/imageAlts.ts`) | Per-image (see `src/lib/imageAlts.ts`) |
 
 ## Notes
-- The main home hero uses `/images/hero.jpg.png` (unchanged, not renamed).
+- The main home hero uses `/images/hero.jpg`.
 - Logos (`logo.png`, `logo-footer.png`) and the QR code are not gallery photos.
 - `npm run check:images` validates that referenced images exist and that `public/images` has no untracked files.

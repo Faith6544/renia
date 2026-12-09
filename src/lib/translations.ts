@@ -185,6 +185,13 @@ const en = {
         body: "Eco-friendly products offered as an option.",
       },
     ],
+    // Reference-site figures: confirm before treating them as published claims.
+    statsTitle: "Our commitments in numbers",
+    stats: [
+      { value: 15, label: "Years of experience" },
+      { value: 250, label: "Happy clients" },
+      { value: 100, label: "Employees" },
+    ],
     visionEyebrow: "Our vision",
     visionBody:
       "In the medium term, RENIA SERVICES aims to become a recognised player in the cleaning sector in its local area, thanks to the quality of its services, customer loyalty and gradual growth in its activity.",
@@ -845,6 +852,13 @@ const fr: typeof en = {
         title: "Environnement",
         body: "Des produits écologiques proposés en option.",
       },
+    ],
+    // Chiffres issus du site de référence : à confirmer avant publication.
+    statsTitle: "Nos engagements en chiffres",
+    stats: [
+      { value: 15, label: "Années d’expérience" },
+      { value: 250, label: "Clients satisfaits" },
+      { value: 100, label: "Collaborateurs" },
     ],
     visionEyebrow: "Notre vision",
     visionBody:

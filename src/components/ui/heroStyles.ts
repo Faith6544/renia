@@ -11,11 +11,11 @@ export const HERO_SECTION_CLASSES =
   "relative overflow-hidden rounded-b-2xl bg-green-main text-white";
 
 export const HERO_SECTION_INNER_CLASSES =
-  "min-h-[340px] sm:min-h-[400px] lg:min-h-[460px]";
+  "min-h-[360px] sm:min-h-[424px] lg:min-h-[492px]";
 
-// Home hero: ~12-15% shorter than before (was 460/540/600).
+// Home hero: slightly taller than the inner pages, still compact on phones.
 export const HERO_SECTION_HOME_CLASSES =
-  "min-h-[400px] sm:min-h-[460px] lg:min-h-[510px]";
+  "min-h-[424px] sm:min-h-[488px] lg:min-h-[546px]";
 
 export const HERO_CONTENT_CLASSES =
   "relative z-10 w-full pt-24 pb-10 sm:pt-28 sm:pb-12 lg:pt-32 lg:pb-14";

@@ -7,9 +7,9 @@ export type BilingualAlt = Record<Language, string>;
  * Keyed by the public path so pages and data files can share the same alt text.
  */
 export const IMAGE_ALTS: Record<string, BilingualAlt> = {
-  "/images/hero.jpg.png": {
-    en: "Bright, clean living space",
-    fr: "Espace de vie propre et lumineux",
+  "/images/hero.jpg": {
+    en: "RENIA cleaner vacuuming a bright, tidy living room",
+    fr: "Agent RENIA aspirant un salon lumineux et bien rangé",
   },
   "/images/hero-home.jpg": {
     en: "Bright, clean living space",

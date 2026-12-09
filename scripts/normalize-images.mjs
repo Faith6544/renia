@@ -4,7 +4,6 @@ const dir = path.join(process.cwd(),'public','images');
 const files = fs.readdirSync(dir).filter(f=>fs.statSync(path.join(dir,f)).isFile());
 let changed=[];
 for(const f of files){
-  if(f === 'hero.jpg.png') continue; // keep as-is
   let n = f.toLowerCase().replace(/\s+/g,'-').replace(/_/g,'-');
   // collapse double extension like name.jpg.png
   n = n.replace(/\.(jpg|jpeg|png|webp)\.(jpg|jpeg|png|webp)$/i, '.$2');

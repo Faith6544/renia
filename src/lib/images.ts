@@ -9,7 +9,6 @@ export const IMG = {
   // core / already-live
   heroHome: "/images/hero-home.jpg",
   heroPro: "/images/hero-pro.png",
-  heroHomeJpg: "/images/hero.jpg.png", // main home hero (do not touch usage)
   homeCard: "/images/home-card.png",
   proCard: "/images/pro-card.jpg",
 

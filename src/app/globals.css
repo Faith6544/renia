@@ -746,14 +746,20 @@
 
   .footer-logo {
     display: block;
-    height: 2.25rem;
+    height: 3.25rem;
     width: auto;
     flex-shrink: 0;
   }
 
+  @media (min-width: 640px) {
+    .footer-logo {
+      height: 3.5rem;
+    }
+  }
+
   @media (min-width: 1024px) {
     .footer-logo {
-      height: 2.5rem;
+      height: 4.5rem;
     }
   }
 

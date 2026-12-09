@@ -28,10 +28,10 @@ export default function Footer() {
             <Image
               src="/images/logo-footer.png"
               alt={getImageAlt("/images/logo-footer.png", language)}
-              height={280}
-              width={980}
+              height={438}
+              width={438}
               unoptimized
-              className="h-10 w-auto sm:h-11 lg:h-12"
+              className="w-auto"
             />
           </Link>
           <p className="footer-blurb">{t.footer.blurb}</p>
