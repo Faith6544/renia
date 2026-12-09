@@ -6,6 +6,7 @@ import Link from "next/link";
 import PageHero from "@/components/ui/PageHero";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
+import ServiceName from "@/components/ui/ServiceName";
 import { useLanguage } from "@/context/LanguageContext";
 import { getImageAlt } from "@/lib/imageAlts";
 
@@ -101,8 +102,6 @@ export default function HomePage() {
 
         <div className="mx-auto mt-12 grid max-w-6xl gap-10 lg:grid-cols-2 lg:items-stretch lg:gap-0">
           {areas.map((area, index) => {
-            const isHome = area.tone === "home";
-
             return (
               <div
                 key={area.title}
@@ -126,29 +125,19 @@ export default function HomePage() {
                   </div>
 
                   <div className="flex h-full flex-col">
-                    <span
-                      className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-2 bg-white sm:h-20 sm:w-20 ${
-                        isHome
-                          ? "border-renia-green text-renia-green"
-                          : "border-gold-600 text-gold-600"
-                      }`}
-                    >
+                    <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-2 border-gold bg-white text-gold sm:h-20 sm:w-20">
                       {area.icon}
                     </span>
 
-                    <p
-                      className={`mt-5 type-label lg:min-h-[2.8em] ${
-                        isHome ? "text-renia-green" : "text-gold-700"
-                      }`}
-                    >
+                    <p className="mt-5 type-label text-green-700 lg:min-h-[2.8em]">
                       {area.audience} · {area.service}
                     </p>
-                    <h3
-                      className={`mt-2.5 font-heading text-3xl font-bold leading-none tracking-[-0.02em] sm:text-4xl ${
-                        isHome ? "text-renia-green" : "text-gold-600"
-                      }`}
-                    >
-                      {area.title}
+                    <h3 className="mt-2.5 font-heading text-3xl font-bold leading-none tracking-[-0.02em] sm:text-4xl">
+                      <ServiceName
+                        name={area.title}
+                        leadingClassName="text-gold-600"
+                        trailingClassName="text-renia-green"
+                      />
                     </h3>
                     <p className="mt-4 max-w-md type-body text-muted lg:min-h-[6rem]">
                       {area.text}
@@ -160,28 +149,18 @@ export default function HomePage() {
                       </Link>
                       <Link
                         href={area.href}
-                        className={`group inline-flex min-h-[2.75rem] items-center gap-2 font-heading text-base font-semibold text-ink transition-colors ${
-                          isHome
-                            ? "hover:text-renia-green"
-                            : "hover:text-gold-600"
-                        }`}
+                        className="group inline-flex min-h-[2.75rem] items-center gap-2 font-heading text-base font-semibold text-ink transition-colors hover:text-green-700"
                       >
                         <span className="relative">
                           {area.discover}
                           <span
                             aria-hidden="true"
-                            className={`absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100 ${
-                              isHome ? "bg-renia-green" : "bg-gold-500"
-                            }`}
+                            className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-gold transition-transform duration-300 group-hover:scale-x-100"
                           />
                         </span>
                         <span
                           aria-hidden="true"
-                          className={`text-ink/60 transition-all duration-300 group-hover:translate-x-1 ${
-                            isHome
-                              ? "group-hover:text-renia-green"
-                              : "group-hover:text-gold-600"
-                          }`}
+                          className="text-ink/60 transition-all duration-300 group-hover:translate-x-1 group-hover:text-gold"
                         >
                           →
                         </span>

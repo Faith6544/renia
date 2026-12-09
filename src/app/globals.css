@@ -8,7 +8,6 @@
   --color-green-50: #eef5ee;
   --color-gold-500: #c89b3f;
   --color-gold-600: #b4872f;
-  --color-gold-700: #8a651f;
   --color-cream-50: #f8f5ee;
   --color-sage-100: #dce8de;
   --color-white: #ffffff;
@@ -234,22 +233,22 @@
     text-transform: uppercase;
   }
 
-  /* Hero copy over photos: green for RENIA HOME, gold for RENIA PRO.
-     A dark outline keeps both readable against light or busy photography. */
-  .hero-home-title {
-    color: #c6e3b5;
+  /* Hero service names: the brand word is gold, the service word is green.
+     A dark outline keeps both words readable against busy photography. */
+  .hero-service-gold,
+  .hero-service-green {
     text-shadow:
       0 0 1px rgba(3, 24, 13, 0.9),
       0 2px 4px rgba(3, 24, 13, 0.55),
       0 4px 20px rgba(3, 24, 13, 0.42);
   }
 
-  .hero-pro-title {
+  .hero-service-gold {
     color: #f2c75c;
-    text-shadow:
-      0 0 1px rgba(3, 24, 13, 0.9),
-      0 2px 4px rgba(3, 24, 13, 0.55),
-      0 4px 20px rgba(3, 24, 13, 0.42);
+  }
+
+  .hero-service-green {
+    color: #c6e3b5;
   }
 
   .hero-overlay-text {
