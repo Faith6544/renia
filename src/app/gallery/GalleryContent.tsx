@@ -17,7 +17,7 @@ export default function GalleryContent() {
       <PageHero
         image="/images/hero-pro.webp"
         imageClassName="object-[35%_50%]"
-        eyebrow={gallery.eyebrow}
+        eyebrow="RENIA SERVICES"
         title={gallery.title}
         intro={gallery.intro}
         primary={{ label: gallery.cta, href: "/contact#quote" }}

@@ -30,7 +30,7 @@ const en = {
   HeroTitle: "Healthy, clean and welcoming spaces.",
   HeroText:
     "Quality cleaning services for individuals and professionals.",
-  HeroButtonPrimary: "Get a free quote",
+  HeroButtonPrimary: "Request a quote",
   HeroButtonSecondary: "Discover our services",
   YouAre: "You are:",
   AreasTitle: "Cleaning solutions adapted to every space",
@@ -474,7 +474,7 @@ const en = {
     intro:
       "Quality services adapted to businesses and professionals in the Yvelines.",
     heroPrimary: "Request a quote",
-    heroSecondary: "Our sectors",
+    heroSecondary: "See our services",
     sectorsEyebrow: "Professional services",
     sectorsTitle: "Our sectors",
     sectors: [
@@ -690,7 +690,7 @@ const fr: typeof en = {
   HeroTitle: "Des espaces sains, propres et accueillants.",
   HeroText:
     "Des prestations de nettoyage de qualité pour les particuliers et les professionnels.",
-  HeroButtonPrimary: "Obtenir un devis gratuit",
+  HeroButtonPrimary: "Demander un devis",
   HeroButtonSecondary: "Découvrir nos services",
   YouAre: "Vous êtes :",
   AreasTitle: "Des solutions adaptées à chaque espace",
@@ -1148,7 +1148,7 @@ const fr: typeof en = {
     intro:
       "Des prestations de qualité, adaptées aux entreprises et aux professionnels dans les Yvelines.",
     heroPrimary: "Demander un devis",
-    heroSecondary: "Nos secteurs",
+    heroSecondary: "Voir nos services",
     sectorsEyebrow: "Prestations professionnelles",
     sectorsTitle: "Nos secteurs",
     sectors: [

@@ -29,8 +29,8 @@ export function getMediaKind(
 }
 
 /**
- * Gallery photos come from /public/images/. Every real photo is listed once
- * (logos and QR code excluded).
+ * Legacy list of bundled site images. It is not the gallery source: completed
+ * work photos must come from `src/lib/galleryWork.ts`, never from this list.
  */
 export const FALLBACK_MEDIA: MediaItem[] = [
   { name: "hero-home", path: "/images/hero-home.jpg", url: "/images/hero-home.jpg", kind: "image", createdAt: null, size: null, mimeType: "image/jpeg" },

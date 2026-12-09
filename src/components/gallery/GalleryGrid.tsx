@@ -54,7 +54,7 @@ export default function GalleryGrid() {
     });
   }
 
-  if (works.length === 0) {
+  if (GALLERY_WORK.length === 0) {
     return (
       <div className="rounded-2xl border border-line bg-white px-6 py-14 text-center sm:px-10">
         <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border-2 border-gold bg-white text-gold">
@@ -115,7 +115,12 @@ export default function GalleryGrid() {
         })}
       </div>
 
-      <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {works.length === 0 ? (
+        <p className="mt-8 rounded-lg bg-bone px-4 py-3 text-center type-body text-muted">
+          {t.gallery.empty}
+        </p>
+      ) : (
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {works.map((work, index) => {
           const category =
             work.category === "home"
@@ -197,7 +202,8 @@ export default function GalleryGrid() {
             </button>
           );
         })}
-      </div>
+        </div>
+      )}
 
       {activeIndex !== null ? (
         <ImageLightbox

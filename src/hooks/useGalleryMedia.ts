@@ -1,9 +1,22 @@
-import { FALLBACK_MEDIA } from "@/lib/media";
+import { GALLERY_WORK } from "@/lib/galleryWork";
+import type { MediaItem } from "@/lib/media";
 
+/**
+ * Gallery media now comes from the real-work manifest in
+ * `src/lib/galleryWork.ts`. The site never falls back to stock photos for
+ * completed jobs, so this hook only returns the photos RENIA has supplied.
+ */
 export function useGalleryMedia(limit = 24) {
-  // Supabase is not configured, so the bundled fallback is the source of
-  // truth. Nothing is fetched, so the hook has no loading state to update.
-  const media = limit > 0 ? FALLBACK_MEDIA.slice(0, limit) : FALLBACK_MEDIA;
+  const works = limit > 0 ? GALLERY_WORK.slice(0, limit) : GALLERY_WORK;
+  const media: MediaItem[] = works.map((work) => ({
+    name: work.src,
+    path: work.src,
+    url: work.src,
+    kind: "image",
+    createdAt: null,
+    size: null,
+    mimeType: null,
+  }));
 
   return { media, loading: false, error: null };
 }
