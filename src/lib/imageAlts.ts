@@ -24,12 +24,20 @@ export const IMAGE_ALTS: Record<string, BilingualAlt> = {
     fr: "Espace professionnel propre et moderne",
   },
   "/images/home-card.webp": {
-    en: "Bright, tidy home interior",
-    fr: "Intérieur de maison propre et lumineux",
+    en: "Home cleaning service with a client",
+    fr: "Prestation de ménage à domicile avec une cliente",
   },
   "/images/home-card.png": {
-    en: "Bright, tidy home interior",
-    fr: "Intérieur de maison propre et lumineux",
+    en: "Home cleaning service with a client",
+    fr: "Prestation de ménage à domicile avec une cliente",
+  },
+  "/images/pro.jpg": {
+    en: "Professional cleaning team at work in an office",
+    fr: "Équipe de nettoyage professionnel au travail dans un bureau",
+  },
+  "/images/acc.jpg": {
+    en: "Bright, tidy serviced apartment ready for guests",
+    fr: "Appartement propre et lumineux prêt à accueillir des hôtes",
   },
   "/images/pro-card.jpg": {
     en: "Clean professional premises",
@@ -42,6 +50,22 @@ export const IMAGE_ALTS: Record<string, BilingualAlt> = {
   "/images/include-kitchen.png": {
     en: "Clean, bright kitchen",
     fr: "Cuisine propre et lumineuse",
+  },
+  "/images/kit.jpg": {
+    en: "Clean, bright fitted kitchen",
+    fr: "Cuisine aménagée propre et lumineuse",
+  },
+  "/images/bat.jpg": {
+    en: "Clean modern bathroom with bath and shower",
+    fr: "Salle de bain moderne et propre avec baignoire et douche",
+  },
+  "/images/ent.jpg": {
+    en: "Clean, tidy entrance hallway",
+    fr: "Entrée et couloir propres et rangés",
+  },
+  "/images/deep.jpg": {
+    en: "Detailed deep cleaning of a home interior",
+    fr: "Nettoyage approfondi d’un intérieur",
   },
   "/images/include-bathroom.jpg": {
     en: "Clean bathroom and toilet",

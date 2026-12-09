@@ -1,11 +1,13 @@
 ﻿"use client";
 
+import Image from "next/image";
 import Link from "next/link";
 
 import PageHero from "@/components/ui/PageHero";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { useLanguage } from "@/context/LanguageContext";
+import { getImageAlt } from "@/lib/imageAlts";
 
 function HomeIcon({ className }: { className?: string }) {
   return (
@@ -46,7 +48,7 @@ function BuildingIcon({ className }: { className?: string }) {
 
 
 export default function HomePage() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   const areas = [
     {
@@ -57,6 +59,8 @@ export default function HomePage() {
       href: "/renia-home",
       discover: t.HomeButton,
       quoteHref: "/contact?for=home#quote",
+      image: "/images/home-card.png",
+      tone: "home" as const,
       icon: <HomeIcon className="h-7 w-7 sm:h-8 sm:w-8" />,
     },
     {
@@ -67,6 +71,8 @@ export default function HomePage() {
       href: "/renia-pro",
       discover: t.ProButton,
       quoteHref: "/contact?for=pro#quote",
+      image: "/images/pro.jpg",
+      tone: "pro" as const,
       icon: <BuildingIcon className="h-7 w-7 sm:h-8 sm:w-8" />,
     },
   ];
@@ -93,58 +99,99 @@ export default function HomePage() {
           </p>
         </div>
 
-        <div className="mx-auto mt-12 grid max-w-6xl gap-8 md:grid-cols-2 md:items-stretch md:gap-0">
-          {areas.map((area, index) => (
-            <div
-              key={area.title}
-              className={`flex h-full flex-col ${
-                index === 0
-                  ? "md:border-r md:border-line md:pr-10 lg:pr-16"
-                  : "md:pl-10 lg:pl-16"
-              }`}
-            >
-              <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-2 border-gold bg-white text-gold sm:h-20 sm:w-20">
-                {area.icon}
-              </span>
+        <div className="mx-auto mt-12 grid max-w-6xl gap-10 lg:grid-cols-2 lg:items-stretch lg:gap-0">
+          {areas.map((area, index) => {
+            const isHome = area.tone === "home";
 
-              <p className="mt-5 type-label text-green-700">
-                {area.audience} · {area.service}
-              </p>
-              <h3 className="mt-2.5 font-heading text-3xl font-bold leading-none tracking-[-0.02em] text-ink sm:text-4xl">
-                {area.title}
-              </h3>
-              <p className="mt-4 max-w-md type-body text-muted md:min-h-[5rem]">
-                {area.text}
-              </p>
-
-              <div className="mt-auto flex flex-col gap-4 pt-6 sm:flex-row sm:items-center">
-                <Link
-                  href={area.quoteHref}
-                  className="btn btn-primary"
-                >
-                  {t.QuoteCard}
-                </Link>
-                <Link
-                  href={area.href}
-                  className="group inline-flex min-h-[2.75rem] items-center gap-2 font-heading text-base font-semibold text-ink transition-colors hover:text-green-700"
-                >
-                  <span className="relative">
-                    {area.discover}
-                    <span
-                      aria-hidden="true"
-                      className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-gold transition-transform duration-300 group-hover:scale-x-100"
+            return (
+              <div
+                key={area.title}
+                data-service-card={area.tone}
+                className={`flex h-full flex-col ${
+                  index === 0
+                    ? "lg:border-r lg:border-line lg:pr-10 xl:pr-14"
+                    : "border-t border-line pt-10 lg:border-t-0 lg:pt-0 lg:pl-10 xl:pl-14"
+                }`}
+              >
+                <div className="grid gap-5 min-[480px]:h-full min-[480px]:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] min-[480px]:items-center min-[480px]:gap-6">
+                  <div className="relative aspect-[16/9] overflow-hidden rounded-xl bg-renia-mint min-[480px]:aspect-[4/3]">
+                    <Image
+                      src={area.image}
+                      alt={getImageAlt(area.image, language)}
+                      fill
+                      quality={90}
+                      sizes="(min-width: 1024px) 22vw, (min-width: 480px) 40vw, 100vw"
+                      className="object-cover object-center"
                     />
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className="text-ink/60 transition-all duration-300 group-hover:translate-x-1 group-hover:text-gold"
-                  >
-                    →
-                  </span>
-                </Link>
+                  </div>
+
+                  <div className="flex h-full flex-col">
+                    <span
+                      className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-2 bg-white sm:h-20 sm:w-20 ${
+                        isHome
+                          ? "border-renia-green text-renia-green"
+                          : "border-gold-600 text-gold-600"
+                      }`}
+                    >
+                      {area.icon}
+                    </span>
+
+                    <p
+                      className={`mt-5 type-label lg:min-h-[2.8em] ${
+                        isHome ? "text-renia-green" : "text-gold-700"
+                      }`}
+                    >
+                      {area.audience} · {area.service}
+                    </p>
+                    <h3
+                      className={`mt-2.5 font-heading text-3xl font-bold leading-none tracking-[-0.02em] sm:text-4xl ${
+                        isHome ? "text-renia-green" : "text-gold-600"
+                      }`}
+                    >
+                      {area.title}
+                    </h3>
+                    <p className="mt-4 max-w-md type-body text-muted lg:min-h-[6rem]">
+                      {area.text}
+                    </p>
+
+                    <div className="mt-auto flex flex-wrap items-center gap-3 pt-6">
+                      <Link href={area.quoteHref} className="btn btn-primary">
+                        {t.QuoteCard}
+                      </Link>
+                      <Link
+                        href={area.href}
+                        className={`group inline-flex min-h-[2.75rem] items-center gap-2 font-heading text-base font-semibold text-ink transition-colors ${
+                          isHome
+                            ? "hover:text-renia-green"
+                            : "hover:text-gold-600"
+                        }`}
+                      >
+                        <span className="relative">
+                          {area.discover}
+                          <span
+                            aria-hidden="true"
+                            className={`absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100 ${
+                              isHome ? "bg-renia-green" : "bg-gold-500"
+                            }`}
+                          />
+                        </span>
+                        <span
+                          aria-hidden="true"
+                          className={`text-ink/60 transition-all duration-300 group-hover:translate-x-1 ${
+                            isHome
+                              ? "group-hover:text-renia-green"
+                              : "group-hover:text-gold-600"
+                          }`}
+                        >
+                          →
+                        </span>
+                      </Link>
+                    </div>
+                  </div>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </Section>
 {/* Why choose RENIA */}

@@ -94,7 +94,7 @@ export default function ReniaProContent() {
 
         <div className="relative z-10 mx-auto flex min-h-[33rem] w-full max-w-[80rem] items-start px-5 py-10 sm:min-h-[34rem] sm:items-center sm:px-7 sm:py-14 lg:min-h-[37rem] lg:px-10 lg:py-20">
           <div className="max-w-[18rem] min-[420px]:max-w-[21rem] sm:max-w-[24rem] lg:max-w-[30rem]">
-            <h1 className="hero-overlay-title text-balance type-page-title">
+            <h1 className="hero-pro-title text-balance type-page-title">
               {page.title}
             </h1>
             <p className="hero-overlay-text mt-5 type-lead">{page.intro}</p>

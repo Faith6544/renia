@@ -362,13 +362,13 @@ const en = {
       {
         title: "Kitchen",
         body: "Worktop, sink, outside of cabinets and appliances, hob and floors.",
-        image: "/images/include-kitchen.png",
+        image: "/images/kit.jpg",
         icon: "kitchen" as const,
       },
       {
         title: "Bathroom and toilet",
         body: "Basin, shower or bath, mirrors, sanitary ware, tiles and floors.",
-        image: "/images/include-bathroom.jpg",
+        image: "/images/bat.jpg",
         icon: "bathroom" as const,
       },
       {
@@ -386,7 +386,7 @@ const en = {
       {
         title: "Entrance and corridors",
         body: "Floors, accessible skirting boards, handles and switches.",
-        image: "/images/include-floors.jpg",
+        image: "/images/ent.jpg",
         icon: "entrance" as const,
       },
       {
@@ -398,7 +398,7 @@ const en = {
       {
         title: "Deep cleaning",
         body: "A more thorough clean adapted to your home, including areas that are hard to reach during routine cleaning. Quoted separately after a conversation with you.",
-        image: "/images/deep-clean.jpg",
+        image: "/images/deep.jpg",
         icon: "deep" as const,
       },
       {
@@ -492,7 +492,7 @@ const en = {
       {
         title: "Accommodation and professional residences",
         body: "An impeccable welcome for your clients and colleagues.",
-        image: "",
+        image: "/images/acc.jpg",
       },
       {
         title: "Legal and accounting practices",
@@ -1031,13 +1031,13 @@ const fr: typeof en = {
       {
         title: "Cuisine",
         body: "Plan de travail, évier, extérieur des meubles et de l’électroménager, plaques de cuisson et sols.",
-        image: "/images/include-kitchen.png",
+        image: "/images/kit.jpg",
         icon: "kitchen" as const,
       },
       {
         title: "Salle de bain et WC",
         body: "Lavabo, douche ou baignoire, miroirs, sanitaires, carrelage et sols.",
-        image: "/images/include-bathroom.jpg",
+        image: "/images/bat.jpg",
         icon: "bathroom" as const,
       },
       {
@@ -1055,7 +1055,7 @@ const fr: typeof en = {
       {
         title: "Entrée et couloirs",
         body: "Sols, plinthes accessibles, poignées et interrupteurs.",
-        image: "/images/include-floors.jpg",
+        image: "/images/ent.jpg",
         icon: "entrance" as const,
       },
       {
@@ -1067,7 +1067,7 @@ const fr: typeof en = {
       {
         title: "Grand nettoyage",
         body: "Un nettoyage plus approfondi adapté à votre logement, y compris les zones peu accessibles lors d’un entretien courant. Prestation chiffrée à part, après échange avec vous.",
-        image: "/images/deep-clean.jpg",
+        image: "/images/deep.jpg",
         icon: "deep" as const,
       },
       {
@@ -1167,7 +1167,7 @@ const fr: typeof en = {
       {
         title: "Hébergements et résidences professionnelles",
         body: "Un accueil impeccable pour vos clients et collaborateurs.",
-        image: "",
+        image: "/images/acc.jpg",
       },
       {
         title: "Cabinets juridiques et comptables",
