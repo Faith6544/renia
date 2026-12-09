@@ -13,9 +13,9 @@ export const HERO_SECTION_CLASSES =
 export const HERO_SECTION_INNER_CLASSES =
   "min-h-[360px] sm:min-h-[424px] lg:min-h-[492px]";
 
-// Home hero: taller on desktop so the full seating area stays in frame.
+// Home hero: keeps its original balanced height; cropping shows the sofas.
 export const HERO_SECTION_HOME_CLASSES =
-  "min-h-[424px] sm:min-h-[488px] lg:min-h-[620px]";
+  "min-h-[424px] sm:min-h-[488px] lg:min-h-[546px]";
 
 export const HERO_CONTENT_CLASSES =
   "relative z-10 w-full pt-24 pb-10 sm:pt-28 sm:pb-12 lg:pt-32 lg:pb-14";
