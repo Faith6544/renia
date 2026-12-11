@@ -3,8 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import PageHero from "@/components/ui/PageHero";
 import Section from "@/components/ui/Section";
-import SplitHero from "@/components/ui/SplitHero";
 import SectionHeading from "@/components/ui/SectionHeading";
 import ServiceName from "@/components/ui/ServiceName";
 import { useLanguage } from "@/context/LanguageContext";
@@ -51,10 +51,6 @@ function BuildingIcon({ className }: { className?: string }) {
 export default function HomePage() {
   const { t, language } = useLanguage();
 
-  const heroTitleWords = t.HeroTitle.trim().split(/\s+/);
-  const heroTitleLast = heroTitleWords.pop() ?? "";
-  const heroTitleLead = heroTitleWords.join(" ");
-
   const areas = [
     {
       title: t.HomeTitle,
@@ -84,20 +80,15 @@ export default function HomePage() {
 
   return (
     <main>
-      <SplitHero
+      <PageHero
         image="/images/home.png"
-        imageClassName="object-[62%_50%]"
-        mobileImageAspect="aspect-[4/3] sm:aspect-[16/9]"
+        imageClassName="object-[58%_50%] sm:object-[62%_48%] lg:object-[62%_45%]"
         eyebrow="RENIA SERVICES"
-        title={
-          <>
-            {heroTitleLead}{" "}
-            <span className="text-gold-600">{heroTitleLast}</span>
-          </>
-        }
+        title={t.HeroTitle}
         intro={t.HeroText}
         primary={{ label: t.HeroButtonPrimary, href: "/contact#quote" }}
         secondary={{ label: t.HeroButtonSecondary, href: "#services" }}
+        variant="home"
       />
 
       {/* You are */}
@@ -114,73 +105,75 @@ export default function HomePage() {
           </p>
         </div>
 
-        <div className="mx-auto mt-8 grid max-w-6xl gap-8 lg:grid-cols-2 lg:items-stretch lg:gap-0 lg:mt-10">
-          {areas.map((area, index) => {
+        <div className="mx-auto mt-8 grid max-w-6xl gap-6 lg:mt-10 lg:grid-cols-2 lg:items-stretch lg:gap-8">
+          {areas.map((area) => {
             return (
               <div
                 key={area.title}
                 data-service-card={area.tone}
-                className={`flex h-full flex-col ${
-                  index === 0
-                    ? "lg:border-r lg:border-line lg:pr-8 xl:pr-10"
-                    : "border-t border-line pt-8 lg:border-t-0 lg:pt-0 lg:pl-8 xl:pl-10"
-                }`}
+                className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line/70 bg-white shadow-[0_28px_70px_-52px_rgba(14,59,34,0.6)]"
               >
-                <div className="grid gap-4 min-[480px]:h-full min-[480px]:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] min-[480px]:items-center min-[480px]:gap-5">
-                  <div className="relative aspect-[2/1] overflow-hidden rounded-xl bg-renia-mint min-[480px]:aspect-[3/2]">
-                    <Image
-                      src={area.image}
-                      alt={getImageAlt(area.image, language)}
-                      fill
-                      quality={90}
-                      sizes="(min-width: 1024px) 22vw, (min-width: 480px) 40vw, 100vw"
-                      className="object-cover object-center"
+                <div className="relative z-10 flex flex-1 flex-col p-6 sm:p-8 lg:w-[60%] lg:pb-9 lg:pl-9 lg:pr-3 lg:pt-9">
+                  <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-2 border-gold bg-white text-gold shadow-[0_10px_30px_-22px_rgba(14,59,34,0.9)] sm:h-16 sm:w-16">
+                    {area.icon}
+                  </span>
+
+                  <p className="mt-5 type-label text-green-700">
+                    {area.audience} · {area.service}
+                  </p>
+                  <h3 className="mt-2 font-heading text-[2rem] font-bold leading-[1.03] tracking-[-0.025em] sm:text-[2.35rem]">
+                    <ServiceName
+                      name={area.title}
+                      leadingClassName="text-gold-600"
+                      trailingClassName="text-renia-green"
                     />
-                  </div>
+                  </h3>
+                  <p className="mt-4 max-w-md type-lead text-muted">
+                    {area.text}
+                  </p>
 
-                  <div className="flex h-full flex-col">
-                    <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-2 border-gold bg-white text-gold sm:h-16 sm:w-16">
-                      {area.icon}
-                    </span>
-
-                    <p className="mt-4 type-label text-green-700 lg:min-h-[2.8em]">
-                      {area.audience} · {area.service}
-                    </p>
-                    <h3 className="mt-2 font-heading text-[1.75rem] font-bold leading-none tracking-[-0.02em] sm:text-3xl">
-                      <ServiceName
-                        name={area.title}
-                        leadingClassName="text-gold-600"
-                        trailingClassName="text-renia-green"
-                      />
-                    </h3>
-                    <p className="mt-3 max-w-md type-body text-muted lg:min-h-[5rem]">
-                      {area.text}
-                    </p>
-
-                    <div className="mt-auto flex flex-wrap items-center gap-3 pt-5">
-                      <Link href={area.quoteHref} className="btn btn-primary">
-                        {t.QuoteCard}
-                      </Link>
-                      <Link
-                        href={area.href}
-                        className="group inline-flex min-h-[2.75rem] items-center gap-2 font-heading text-base font-semibold text-ink transition-colors hover:text-green-700"
-                      >
-                        <span className="relative">
-                          {area.discover}
-                          <span
-                            aria-hidden="true"
-                            className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-gold transition-transform duration-300 group-hover:scale-x-100"
-                          />
-                        </span>
+                  <div className="mt-auto flex flex-wrap items-center gap-3 pt-7">
+                    <Link href={area.quoteHref} className="btn btn-primary">
+                      {t.QuoteCard}
+                    </Link>
+                    <Link
+                      href={area.href}
+                      className="group/link inline-flex min-h-[2.75rem] items-center gap-2 font-heading text-base font-semibold text-ink transition-colors hover:text-green-700"
+                    >
+                      <span className="relative">
+                        {area.discover}
                         <span
                           aria-hidden="true"
-                          className="text-ink/60 transition-all duration-300 group-hover:translate-x-1 group-hover:text-gold"
-                        >
-                          →
-                        </span>
-                      </Link>
-                    </div>
+                          className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-gold transition-transform duration-300 group-hover/link:scale-x-100"
+                        />
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="text-ink/60 transition-all duration-300 group-hover/link:translate-x-1 group-hover/link:text-gold"
+                      >
+                        →
+                      </span>
+                    </Link>
                   </div>
+                </div>
+
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-renia-mint sm:aspect-[2/1] lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:h-full lg:w-[52%]">
+                  <Image
+                    src={area.image}
+                    alt={getImageAlt(area.image, language)}
+                    fill
+                    quality={90}
+                    sizes="(min-width: 1024px) 26vw, (min-width: 640px) 60vw, 100vw"
+                    className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-white to-transparent lg:hidden"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-y-0 left-0 hidden w-4/5 bg-gradient-to-r from-white via-white to-transparent lg:block"
+                  />
                 </div>
               </div>
             );

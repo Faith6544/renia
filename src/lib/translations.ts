@@ -500,12 +500,12 @@ const en = {
       {
         title: "Legal and accounting practices",
         body: "A discreet service adapted to the constraints of your legal or accounting practice.",
-        image: "/images/legal.jpg",
+        image: "/images/legal.jpeg",
       },
       {
         title: "Shops",
         body: "Clean premises to welcome your customers.",
-        image: "/images/shop.jpg",
+        image: "/images/shop.jpeg",
       },
       {
         title: "Property managers and shared areas",
@@ -521,7 +521,7 @@ const en = {
       {
         title: "Other business premises",
         body: "A tailor-made solution to suit your needs.",
-        image: "/images/other.jpg.jpg",
+        image: "/images/bus.jpeg",
       },
     ],
     tailorEyebrow: "Why choose RENIA PRO",
@@ -580,12 +580,12 @@ const en = {
         {
           title: "Suitable time slots",
           body: "We organise around your departure and arrival times.",
-          image: "/images/depart.jpg",
+          image: "/images/slot.jpeg",
         },
         {
           title: "A single contact",
           body: "A local team in the Yvelines that you can easily reach.",
-          image: "/images/single.jpg",
+          image: "/images/sing.jpeg",
         },
       ],
       servicesTitle: "Our services",
@@ -1178,12 +1178,12 @@ const fr: typeof en = {
       {
         title: "Cabinets juridiques et comptables",
         body: "Une intervention discrète, adaptée aux contraintes de votre cabinet juridique ou comptable.",
-        image: "/images/legal.jpg",
+        image: "/images/legal.jpeg",
       },
       {
         title: "Commerces",
         body: "Des locaux propres pour accueillir vos clients.",
-        image: "/images/shop.jpg",
+        image: "/images/shop.jpeg",
       },
       {
         title: "Syndics et parties communes",
@@ -1199,7 +1199,7 @@ const fr: typeof en = {
       {
         title: "Autres locaux professionnels",
         body: "Une solution sur mesure adaptée à votre besoin.",
-        image: "/images/other.jpg.jpg",
+        image: "/images/bus.jpeg",
       },
     ],
     tailorEyebrow: "Pourquoi choisir RENIA PRO",
@@ -1258,12 +1258,12 @@ const fr: typeof en = {
         {
           title: "Des créneaux adaptés",
           body: "Nous nous organisons autour de vos horaires de départ et d’arrivée.",
-          image: "/images/depart.jpg",
+          image: "/images/slot.jpeg",
         },
         {
           title: "Un interlocuteur unique",
           body: "Une équipe locale, dans les Yvelines, que vous pouvez joindre facilement.",
-          image: "/images/single.jpg",
+          image: "/images/sing.jpeg",
         },
       ],
       servicesTitle: "Nos prestations",

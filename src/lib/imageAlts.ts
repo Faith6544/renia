@@ -147,6 +147,10 @@ export const IMAGE_ALTS: Record<string, BilingualAlt> = {
     en: "Clean shop premises",
     fr: "Commerce propre",
   },
+  "/images/shop.jpeg": {
+    en: "Clean shop premises",
+    fr: "Commerce propre",
+  },
   "/images/pro-property-managers.webp": {
     en: "Clean building common area",
     fr: "Parties communes d'immeuble propres",
@@ -171,7 +175,15 @@ export const IMAGE_ALTS: Record<string, BilingualAlt> = {
     en: "Clean legal or accounting office",
     fr: "Cabinet juridique ou comptable propre",
   },
+  "/images/legal.jpeg": {
+    en: "Clean legal or accounting office",
+    fr: "Cabinet juridique ou comptable propre",
+  },
   "/images/other.jpg.jpg": {
+    en: "Clean professional premises",
+    fr: "Locaux professionnels propres",
+  },
+  "/images/bus.jpeg": {
     en: "Clean professional premises",
     fr: "Locaux professionnels propres",
   },
@@ -186,6 +198,14 @@ export const IMAGE_ALTS: Record<string, BilingualAlt> = {
   "/images/single.jpg": {
     en: "Local RENIA team contact for short-term rental hosts",
     fr: "Interlocuteur local RENIA pour les hôtes de location courte durée",
+  },
+  "/images/sing.jpeg": {
+    en: "Local RENIA team contact for short-term rental hosts",
+    fr: "Interlocuteur local RENIA pour les hôtes de location courte durée",
+  },
+  "/images/slot.jpeg": {
+    en: "Short-term rental interior between stays",
+    fr: "Intérieur de location courte durée entre deux séjours",
   },
   "/images/about.webp": {
     en: "Home interior",
