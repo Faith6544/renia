@@ -52,13 +52,21 @@ The easiest way to deploy your Next.js app is to use the [Vercel Platform](https
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
 
-## Environment & Supabase Setup
+## Email Delivery Setup
 
-The quote and contact forms save requests to Supabase and can open WhatsApp with the message pre-filled. Replace the placeholder number in `src/lib/site.ts` (`WHATSAPP_NUMBER`) before launch. Complete the two steps below before using the saved requests.
+The contact and quote forms send every submission by email through [Resend](https://resend.com). Form submissions are never redirected to WhatsApp; the WhatsApp link on the contact page remains available as a normal direct-contact option.
 
-### 1. Create `.env.local`
+### 1. Create the Resend account and verify the sending domain
 
-Create a file named `.env.local` in the project root (next to `package.json`) and add your project's credentials from **Supabase → Project Settings → API**. You can copy the included template:
+1. Create a Resend account and add the domain used for the site (for example `reniaservices.fr`).
+2. Add the DNS records shown by Resend and wait for the domain to be verified.
+3. Create an API key that is allowed to send emails.
+
+Until the domain is verified, Resend only lets you send from `onboarding@resend.dev` to the Resend account owner's address, so enquiries to the two recipients below will not be delivered.
+
+### 2. Create `.env.local`
+
+Create a file named `.env.local` in the project root (next to `package.json`) and add the email credentials. You can copy the included template:
 
 ```bash
 copy .env.example .env.local   # Windows
@@ -66,52 +74,23 @@ cp .env.example .env.local     # macOS / Linux
 ```
 
 ```env
-NEXT_PUBLIC_SUPABASE_URL=https://your-project-ref.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-public-key
+RESEND_API_KEY=re_your_api_key
+RESEND_FROM_EMAIL="RENIA SERVICES <devis@reniaservices.fr>"
+# Optional; defaults to both addresses below.
+CONTACT_RECIPIENTS=contact@reniaservices.fr,sabiratakinboh@gmail.com
 ```
 
-Replace both values with the real ones. The quote form detects placeholder values and shows a setup message instead of crashing. Restart `npm run dev` after adding or changing these values.
+- `RESEND_API_KEY` is server-only. Never prefix it with `NEXT_PUBLIC_` and never commit `.env.local`.
+- `RESEND_FROM_EMAIL` must use the domain verified in Resend.
+- `CONTACT_RECIPIENTS` is optional. The route defaults to `contact@reniaservices.fr` and `sabiratakinboh@gmail.com`.
 
-> If you build for production, note that `NEXT_PUBLIC_*` values are inlined at build time. Run `npm run build` again after changing them.
+Restart `npm run dev` after changing these values. On Vercel, add the same variables under **Project → Settings → Environment Variables** for Production and Preview, then redeploy.
 
-### 2. Create the `quote_requests` table
+### 3. Test delivery
 
-Open your Supabase dashboard, go to **SQL Editor → New query**, paste the following, and run it:
+Submit the RENIA HOME form, the RENIA PRO form and the Airbnb form, then check both recipient inboxes (including spam). If the API key or sender is missing or invalid, the form shows an error and the server logs the Resend response; it does not show a success message.
 
-```sql
--- Needed for gen_random_uuid() on older Supabase projects.
-create extension if not exists "pgcrypto";
-
-create table if not exists public.quote_requests (
-  id uuid primary key default gen_random_uuid(),
-  full_name text not null,
-  email text not null,
-  phone text not null default '',
-  service_type text not null check (service_type in ('home', 'pro', 'renia_home', 'renia_pro', 'contact')),
-  message text not null default '',
-  created_at timestamptz not null default now()
-);
-
--- Enable row level security so the table is not publicly readable.
-alter table public.quote_requests enable row level security;
-
--- Allow anonymous visitors to submit a quote request, nothing else.
--- Drop first so this script can be re-run safely.
-drop policy if exists "Allow public quote submissions" on public.quote_requests;
-
-create policy "Allow public quote submissions"
-  on public.quote_requests
-  for insert
-  to anon, authenticated
-  with check (true);
-
-create index if not exists quote_requests_created_at_idx
-  on public.quote_requests (created_at desc);
-```
-
-Because there are no `select`, `update`, or `delete` policies, anonymous visitors can only insert submissions. You can read them from the Supabase Table Editor or with the service role key.
-
-### 3. Replace the brand images
+### 4. Replace the brand images
 
 The site expects these files in `public/images/`. Tasteful placeholders are included so every route renders without broken images; replace them with your own photography and logo, keeping the same filenames:
 
@@ -124,8 +103,7 @@ Brand colors are defined in `src/app/globals.css`: forest green `#0F3A20`, gold 
 
 ### Troubleshooting
 
-- **The form shows a Supabase setup message** — `.env.local` still contains placeholder values (`your_supabase_url_here` / `your_supabase_anon_key_here`) or is missing a value. Paste the real project URL and public key, then restart the dev server.
-- **`Invalid supabaseUrl` in the browser console** — the URL is not a real `https://…supabase.co` address. The current client guards against this, but a rebuild is required if you changed `.env.local` during a production build.
-- **`relation "public.quote_requests" does not exist`** — run the SQL in step 2.
-- **`new row violates row-level security policy`** — run the full SQL in step 2, including the `drop policy` / `create policy` statements.
+- **The form shows “We could not send your request”** — check the server log for the Resend response. A missing or invalid `RESEND_API_KEY`, an unverified `RESEND_FROM_EMAIL` domain, or a sender that does not match the verified domain will block delivery.
+- **Resend returns 403 / “domain is not verified”** — finish the DNS verification for the sending domain, then set `RESEND_FROM_EMAIL` to an address on that domain.
+- **Only the Resend account owner receives the test** — `onboarding@resend.dev` is limited to the account owner until a domain is verified. Verify `reniaservices.fr` and use a sender on that domain.
 - **Changes to `.env.local` are not picked up** — stop and restart `npm run dev` (or re-run `npm run build` for production).

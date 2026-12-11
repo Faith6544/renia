@@ -3,7 +3,6 @@
 import { useState } from "react";
 
 import { useLanguage } from "@/context/LanguageContext";
-import { buildWhatsAppUrl } from "@/lib/site";
 import {
   buildHomeWhatsAppMessage,
   type HomeWhatsAppData,
@@ -32,9 +31,9 @@ const initialForm: HomeFormState = {
 export default function HomeForm() {
   const { t } = useLanguage();
   const [form, setForm] = useState<HomeFormState>(initialForm);
-  const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
-  const [whatsAppUrl, setWhatsAppUrl] = useState("");
-  const [emailFailed, setEmailFailed] = useState(false);
+  const [status, setStatus] = useState<
+    "idle" | "sending" | "sent" | "error"
+  >("idle");
 
   const updateField = <K extends keyof HomeFormState>(
     field: K,
@@ -82,7 +81,6 @@ export default function HomeForm() {
     }
 
     setStatus("sending");
-    setEmailFailed(false);
 
     const submittedForm = form;
     const message = buildHomeWhatsAppMessage(submittedForm, t.forms);
@@ -105,11 +103,7 @@ export default function HomeForm() {
       emailSent = false;
     }
 
-    const url = buildWhatsAppUrl(message);
-
-    setEmailFailed(!emailSent);
-    setWhatsAppUrl(url);
-    setStatus("sent");
+    setStatus(emailSent ? "sent" : "error");
   };
 
   return (
@@ -352,23 +346,19 @@ export default function HomeForm() {
             role="status"
             className="mt-5 rounded-lg border border-green-main/25 bg-white p-5"
           >
-            <p
-              className={`text-base font-semibold ${
-                emailFailed ? "text-ink" : "text-green-main"
-              }`}
-            >
-              {emailFailed ? t.forms.emailFailed : t.forms.confirmation}
+            <p className="text-base font-semibold text-green-main">
+              {t.forms.confirmation}
             </p>
-            <a
-              href={whatsAppUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-primary mt-4 flex w-full cursor-pointer justify-center text-center sm:w-auto"
-            >
-              {t.forms.whatsappButton}
-            </a>
-            <p className="mt-3 text-sm font-semibold leading-relaxed text-ink">
-              {t.forms.whatsappNote}
+          </div>
+        ) : null}
+
+        {status === "error" ? (
+          <div
+            role="alert"
+            className="mt-5 rounded-lg border border-gold/60 bg-white p-5"
+          >
+            <p className="text-base font-semibold text-ink">
+              {t.forms.error}
             </p>
           </div>
         ) : null}

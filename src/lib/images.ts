@@ -7,8 +7,9 @@
  */
 export const IMG = {
   // core / already-live
+  heroHomepage: "/images/home.png",
   heroHome: "/images/hero-home.jpg",
-  heroPro: "/images/hero-pro.png",
+  heroPro: "/images/pro.png",
   homeCard: "/images/home-card.png",
   proCard: "/images/pro-card.jpg",
 
@@ -19,7 +20,7 @@ export const IMG = {
   includeBedroom: "/images/include-bedroom.png",
   includeFloors: "/images/include-floors.jpg",
   includeIroning: "/images/include-ironing.png",
-  deepClean: "/images/deep-clean.jpg",
+  deepClean: "/images/deep.png",
   bin: "/images/bin.jpg",
 
   // Renia Pro
@@ -48,7 +49,7 @@ export const IMG = {
   how4: "/images/how-4-enjoy.jpg",
 
   // About
-  aboutHero: "/images/about-hero.jpg",
+  aboutHero: "/images/about.png",
   aboutMission: "/images/about-mission.jpg",
   aboutVision: "/images/about-vision.jpg",
   aboutStory: "/images/about-story.jpg",

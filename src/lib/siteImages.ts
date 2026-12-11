@@ -10,6 +10,14 @@ export type ImageSlot = {
 // Central image map (source of truth). Pages should read slots from here.
 export const siteImages = {
   // Home
+  heroHomepage: {
+    file: "/images/home.png",
+    alt: { fr: "Agent RENIA aspirant un salon lumineux et bien rangé", en: "RENIA cleaner vacuuming a bright, tidy living room" },
+    aspect: { mobile: "4/3", desktop: "4/3" },
+    focal: { mobile: "62% 50%", desktop: "62% 50%" },
+    sizes: "(min-width: 1024px) 46vw, 100vw",
+    priority: true,
+  },
   homeCard: {
     file: "/images/home-card.webp",
     alt: { fr: "Intérieur de maison propre et lumineux", en: "Clean, bright home interior" },
@@ -40,7 +48,7 @@ export const siteImages = {
   heroHome: { file: "/images/hero-home.jpg", alt:{fr:"Salon propre et lumineux", en:"Clean, bright living room"}, aspect:{mobile:"16/10",desktop:"16/9"}, focal:{mobile:"60% 45%",desktop:"45% 45%"}, sizes:"100vw", priority:true },
   includeKitchen: { file: "/images/include-kitchen.webp", alt:{fr:"Cuisine propre", en:"Clean kitchen"}, aspect:{mobile:"4/3",desktop:"4/3"}, focal:{mobile:"50% 50%",desktop:"50% 50%"}, sizes:"(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" },
   includeIroning: { file: "/images/include-ironing.webp", alt:{fr:"Repassage du linge", en:"Ironing clothes"}, aspect:{mobile:"4/3",desktop:"4/3"}, focal:{mobile:"50% 50%",desktop:"50% 50%"}, sizes:"(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" },
-  deepClean: { file: "/images/deep-clean.jpg", alt:{fr:"Grand nettoyage en profondeur", en:"Deep cleaning"}, aspect:{mobile:"4/3",desktop:"4/3"}, focal:{mobile:"50% 50%",desktop:"50% 50%"}, sizes:"(min-width: 1024px) 45vw, 100vw" },
+  deepClean: { file: "/images/deep.png", alt:{fr:"Équipe RENIA réalisant un grand nettoyage dans un salon lumineux", en:"RENIA team carrying out a thorough deep clean in a bright living room"}, aspect:{mobile:"4/3",desktop:"4/3"}, focal:{mobile:"50% 50%",desktop:"50% 50%"}, sizes:"(min-width: 1024px) 45vw, 100vw" },
   includeBathroom: { file: "/images/include-bathroom.jpg", alt:{fr:"Salle de bain propre", en:"Clean bathroom"}, aspect:{mobile:"4/3",desktop:"4/3"}, focal:{mobile:"50% 50%",desktop:"50% 50%"}, sizes:"(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" },
   includeBedroom: { file: "/images/include-bedroom.webp", alt:{fr:"Chambre propre", en:"Clean bedroom"}, aspect:{mobile:"4/3",desktop:"4/3"}, focal:{mobile:"50% 50%",desktop:"50% 50%"}, sizes:"(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" },
   includeLiving: { file: "/images/include-living.webp", alt:{fr:"Salon propre", en:"Clean living room"}, aspect:{mobile:"4/3",desktop:"4/3"}, focal:{mobile:"50% 50%",desktop:"50% 50%"}, sizes:"(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" },
@@ -48,7 +56,7 @@ export const siteImages = {
   bin: { file: "/images/bin.jpg", alt:{fr:"Poubelle vidée et sac propre", en:"Emptied bin with clean bag"}, aspect:{mobile:"4/3",desktop:"4/3"}, focal:{mobile:"50% 50%",desktop:"50% 50%"}, sizes:"(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" },
 
   // Renia Pro
-  heroPro: { file: "/images/hero-pro.webp", alt:{fr:"Nettoyage de locaux professionnels", en:"Professional premises cleaning"}, aspect:{mobile:"16/10",desktop:"16/9"}, focal:{mobile:"35% 50%",desktop:"35% 50%"}, sizes:"100vw", priority:true },
+  heroPro: { file: "/images/pro.png", alt:{fr:"Équipe RENIA nettoyant un bureau moderne et lumineux", en:"RENIA team cleaning a bright, modern office"}, aspect:{mobile:"16/10",desktop:"16/9"}, focal:{mobile:"42% 50%",desktop:"25% 50%"}, sizes:"100vw", priority:true },
   proTailorMade: { file: "/images/pro-tailor-made.jpg", alt:{fr:"Solution de nettoyage sur mesure", en:"Tailored cleaning solution"}, aspect:{mobile:"4/3",desktop:"3/2"}, focal:{mobile:"50% 50%",desktop:"50% 50%"}, sizes:"(min-width: 1024px) 40vw, 100vw" },
   method1: { file: "/images/method-1-assessment.jpg", alt:{fr:"Évaluation des besoins sur place", en:"On-site needs assessment"}, aspect:{mobile:"4/3",desktop:"4/3"}, focal:{mobile:"50% 50%",desktop:"50% 50%"}, sizes:"(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" },
   method2: { file: "/images/method-2-proposal.jpg", alt:{fr:"Proposition de prestation", en:"Service proposal"}, aspect:{mobile:"4/3",desktop:"4/3"}, focal:{mobile:"50% 50%",desktop:"50% 50%"}, sizes:"(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" },
@@ -67,7 +75,7 @@ export const siteImages = {
   airbnbHostTeam: { file: "/images/airbnb-host-team.jpg", alt:{fr:"Équipe de nettoyage pour locations courte durée", en:"Cleaning team for short-term rentals"}, aspect:{mobile:"4/3",desktop:"4/3"}, focal:{mobile:"50% 50%",desktop:"50% 50%"}, sizes:"(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" },
 
   // About
-  aboutHero: { file: "/images/about-hero.jpg", alt:{fr:"Équipe Renia Services", en:"Renia Services team"}, aspect:{mobile:"16/10",desktop:"16/9"}, focal:{mobile:"50% 40%",desktop:"50% 40%"}, sizes:"100vw", priority:true },
+  aboutHero: { file: "/images/about.png", alt:{fr:"Conseillère RENIA HOME en rendez-vous chez une cliente", en:"RENIA HOME advisor meeting a client in her home"}, aspect:{mobile:"16/10",desktop:"16/9"}, focal:{mobile:"50% 30%",desktop:"50% 28%"}, sizes:"100vw", priority:true },
   aboutMission: { file: "/images/about-mission.jpg", alt:{fr:"Mission de nettoyage Renia", en:"Renia cleaning mission"}, aspect:{mobile:"4/3",desktop:"3/2"}, focal:{mobile:"50% 50%",desktop:"50% 50%"}, sizes:"(min-width: 1024px) 40vw, 100vw" },
   aboutVision: { file: "/images/about-vision.jpg", alt:{fr:"Vision de Renia Services", en:"Renia Services vision"}, aspect:{mobile:"4/3",desktop:"3/2"}, focal:{mobile:"50% 50%",desktop:"50% 50%"}, sizes:"(min-width: 1024px) 40vw, 100vw" },
   aboutStory: { file: "/images/about-story.jpg", alt:{fr:"Histoire de Renia Services", en:"Renia Services story"}, aspect:{mobile:"4/3",desktop:"3/2"}, focal:{mobile:"50% 50%",desktop:"50% 50%"}, sizes:"(min-width: 1024px) 40vw, 100vw" },

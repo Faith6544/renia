@@ -15,8 +15,8 @@ export default function AboutContent() {
   return (
     <main>
       <PageHero
-        image="/images/about-hero.jpg"
-        imageClassName="object-[50%_40%]"
+        image="/images/about.png"
+        imageClassName="object-[50%_28%]"
         title={about.title}
         intro={about.intro}
         primary={{ label: about.cta, href: "/contact#quote" }}

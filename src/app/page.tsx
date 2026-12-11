@@ -3,8 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import PageHero from "@/components/ui/PageHero";
 import Section from "@/components/ui/Section";
+import SplitHero from "@/components/ui/SplitHero";
 import SectionHeading from "@/components/ui/SectionHeading";
 import ServiceName from "@/components/ui/ServiceName";
 import { useLanguage } from "@/context/LanguageContext";
@@ -51,6 +51,10 @@ function BuildingIcon({ className }: { className?: string }) {
 export default function HomePage() {
   const { t, language } = useLanguage();
 
+  const heroTitleWords = t.HeroTitle.trim().split(/\s+/);
+  const heroTitleLast = heroTitleWords.pop() ?? "";
+  const heroTitleLead = heroTitleWords.join(" ");
+
   const areas = [
     {
       title: t.HomeTitle,
@@ -62,7 +66,7 @@ export default function HomePage() {
       quoteHref: "/contact?for=home#quote",
       image: "/images/home-card.png",
       tone: "home" as const,
-      icon: <HomeIcon className="h-7 w-7 sm:h-8 sm:w-8" />,
+      icon: <HomeIcon className="h-6 w-6 sm:h-7 sm:w-7" />,
     },
     {
       title: t.ProTitle,
@@ -74,33 +78,43 @@ export default function HomePage() {
       quoteHref: "/contact?for=pro#quote",
       image: "/images/pro.jpg",
       tone: "pro" as const,
-      icon: <BuildingIcon className="h-7 w-7 sm:h-8 sm:w-8" />,
+      icon: <BuildingIcon className="h-6 w-6 sm:h-7 sm:w-7" />,
     },
   ];
 
   return (
     <main>
-      <PageHero
-        image="/images/hero.jpg"
-        imageClassName="object-[78%_18%] sm:object-[78%_30%] lg:object-[64%_35%]"
+      <SplitHero
+        image="/images/home.png"
+        imageClassName="object-[62%_50%]"
+        mobileImageAspect="aspect-[4/3] sm:aspect-[16/9]"
         eyebrow="RENIA SERVICES"
-        title={t.HeroTitle}
+        title={
+          <>
+            {heroTitleLead}{" "}
+            <span className="text-gold-600">{heroTitleLast}</span>
+          </>
+        }
         intro={t.HeroText}
         primary={{ label: t.HeroButtonPrimary, href: "/contact#quote" }}
         secondary={{ label: t.HeroButtonSecondary, href: "#services" }}
-        variant="home"
       />
 
       {/* You are */}
-      <Section id="services" tone="cream" className="scroll-mt-24">
+      <Section
+        id="services"
+        tone="cream"
+        spacing="compact"
+        className="scroll-mt-24"
+      >
         <div className="mx-auto max-w-3xl text-center">
           <p className="eyebrow">{t.YouAre}</p>
-          <p className="mx-auto mt-5 max-w-xl type-lead text-muted">
+          <p className="mx-auto mt-4 max-w-xl type-lead text-muted">
             {t.AreasSubtitle}
           </p>
         </div>
 
-        <div className="mx-auto mt-12 grid max-w-6xl gap-10 lg:grid-cols-2 lg:items-stretch lg:gap-0">
+        <div className="mx-auto mt-8 grid max-w-6xl gap-8 lg:grid-cols-2 lg:items-stretch lg:gap-0 lg:mt-10">
           {areas.map((area, index) => {
             return (
               <div
@@ -108,12 +122,12 @@ export default function HomePage() {
                 data-service-card={area.tone}
                 className={`flex h-full flex-col ${
                   index === 0
-                    ? "lg:border-r lg:border-line lg:pr-10 xl:pr-14"
-                    : "border-t border-line pt-10 lg:border-t-0 lg:pt-0 lg:pl-10 xl:pl-14"
+                    ? "lg:border-r lg:border-line lg:pr-8 xl:pr-10"
+                    : "border-t border-line pt-8 lg:border-t-0 lg:pt-0 lg:pl-8 xl:pl-10"
                 }`}
               >
-                <div className="grid gap-5 min-[480px]:h-full min-[480px]:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] min-[480px]:items-center min-[480px]:gap-6">
-                  <div className="relative aspect-[16/9] overflow-hidden rounded-xl bg-renia-mint min-[480px]:aspect-[4/3]">
+                <div className="grid gap-4 min-[480px]:h-full min-[480px]:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] min-[480px]:items-center min-[480px]:gap-5">
+                  <div className="relative aspect-[2/1] overflow-hidden rounded-xl bg-renia-mint min-[480px]:aspect-[3/2]">
                     <Image
                       src={area.image}
                       alt={getImageAlt(area.image, language)}
@@ -125,25 +139,25 @@ export default function HomePage() {
                   </div>
 
                   <div className="flex h-full flex-col">
-                    <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-2 border-gold bg-white text-gold sm:h-20 sm:w-20">
+                    <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-2 border-gold bg-white text-gold sm:h-16 sm:w-16">
                       {area.icon}
                     </span>
 
-                    <p className="mt-5 type-label text-green-700 lg:min-h-[2.8em]">
+                    <p className="mt-4 type-label text-green-700 lg:min-h-[2.8em]">
                       {area.audience} · {area.service}
                     </p>
-                    <h3 className="mt-2.5 font-heading text-3xl font-bold leading-none tracking-[-0.02em] sm:text-4xl">
+                    <h3 className="mt-2 font-heading text-[1.75rem] font-bold leading-none tracking-[-0.02em] sm:text-3xl">
                       <ServiceName
                         name={area.title}
                         leadingClassName="text-gold-600"
                         trailingClassName="text-renia-green"
                       />
                     </h3>
-                    <p className="mt-4 max-w-md type-body text-muted lg:min-h-[6rem]">
+                    <p className="mt-3 max-w-md type-body text-muted lg:min-h-[5rem]">
                       {area.text}
                     </p>
 
-                    <div className="mt-auto flex flex-wrap items-center gap-3 pt-6">
+                    <div className="mt-auto flex flex-wrap items-center gap-3 pt-5">
                       <Link href={area.quoteHref} className="btn btn-primary">
                         {t.QuoteCard}
                       </Link>

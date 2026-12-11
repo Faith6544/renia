@@ -9,6 +9,7 @@ import ImageLightbox, { type LightboxItem } from "@/components/ui/ImageLightbox"
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
 import ServiceName from "@/components/ui/ServiceName";
+import SplitHero from "@/components/ui/SplitHero";
 import { useLanguage } from "@/context/LanguageContext";
 import { getImageAlt } from "@/lib/imageAlts";
 
@@ -76,51 +77,25 @@ export default function ReniaProContent() {
 
   return (
     <main>
-      {/* Full-bleed hero: same text arrangement as RENIA HOME, with the copy
-          directly over the photo and the quote CTA readable on top. */}
-      <section className="relative isolate overflow-hidden rounded-b-2xl bg-[#DCEBDD]">
-        <div className="absolute inset-0">
-          <Image
-            src="/images/hero-pro.png"
-            alt={getImageAlt("/images/hero-pro.png", language)}
-            fill
-            preload
-            quality={90}
-            sizes="100vw"
-            className="object-cover object-[35%_50%] lg:object-[35%_10%]"
+      <SplitHero
+        image="/images/pro.png"
+        imageClassName="object-[42%_50%] md:object-[36%_50%] lg:object-[25%_50%]"
+        mobileImageAspect="aspect-[16/10] sm:aspect-[16/9]"
+        title={
+          <ServiceName
+            name={page.title}
+            leadingClassName="text-gold-600"
+            trailingClassName="text-renia-green"
           />
-        </div>
-        <div className="pointer-events-none absolute inset-0 bg-green-main/35" />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-green-dark/45 via-green-main/25 to-green-main/5" />
-
-        <div className="relative z-10 mx-auto flex min-h-[30rem] w-full max-w-[80rem] items-start px-5 pt-16 pb-10 sm:min-h-[32rem] sm:items-center sm:px-7 sm:py-14 lg:min-h-[34rem] lg:px-10 lg:py-20">
-          <div className="max-w-[18rem] min-[420px]:max-w-[21rem] sm:max-w-[24rem] lg:max-w-[30rem]">
-            <h1 className="text-balance type-page-title">
-              <ServiceName
-                name={page.title}
-                leadingClassName="hero-service-gold"
-                trailingClassName="hero-service-green"
-              />
-            </h1>
-            <p className="hero-overlay-text mt-5 type-lead">{page.intro}</p>
-            <p className="hero-overlay-text mt-2 type-lead">
-              {page.heroIntro2}
-            </p>
-
-            <div className="hero-cta-row mt-8">
-              <Link
-                href="/contact?for=pro#quote"
-                className="btn btn-gold"
-              >
-                {page.heroPrimary}
-              </Link>
-              <Link href="#sectors" className="btn btn-outline">
-                {page.heroSecondary}
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+        }
+        intro={page.intro}
+        intro2={page.heroIntro2}
+        primary={{
+          label: page.heroPrimary,
+          href: "/contact?for=pro#quote",
+        }}
+        secondary={{ label: page.heroSecondary, href: "#sectors" }}
+      />
 
       {/* Sectors. Only accurate photos are shown; text-only sectors keep a
           neutral panel so the grid stays balanced. */}

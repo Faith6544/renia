@@ -345,10 +345,6 @@ const en = {
     no: "No",
     requestHome: "RENIA HOME quote request",
     requestPro: "RENIA PRO quote request",
-    whatsappButton: "Send on WhatsApp",
-    whatsappNote: "You can send your request to us on WhatsApp.",
-    emailFailed:
-      "Your request could not be sent by email. Send it on WhatsApp so we can process it.",
     send: "Send",
     sending: "Sending…",
     error:
@@ -405,7 +401,7 @@ const en = {
       {
         title: "Deep cleaning",
         body: "A more thorough clean adapted to your home, including areas that are hard to reach during routine cleaning. Quoted separately after a conversation with you.",
-        image: "/images/deep.jpg",
+        image: "/images/deep.png",
         icon: "deep" as const,
       },
       {
@@ -1021,10 +1017,6 @@ const fr: typeof en = {
     no: "Non",
     requestHome: "Demande de devis RENIA HOME",
     requestPro: "Demande de devis RENIA PRO",
-    whatsappButton: "Envoyer sur WhatsApp",
-    whatsappNote: "Vous pouvez nous envoyer votre demande sur WhatsApp.",
-    emailFailed:
-      "Votre demande n’a pas pu être envoyée par email. Transmettez-la sur WhatsApp afin que nous puissions la traiter.",
     send: "Envoyer",
     sending: "Envoi…",
     error:
@@ -1081,7 +1073,7 @@ const fr: typeof en = {
       {
         title: "Grand nettoyage",
         body: "Un nettoyage plus approfondi adapté à votre logement, y compris les zones peu accessibles lors d’un entretien courant. Prestation chiffrée à part, après échange avec vous.",
-        image: "/images/deep.jpg",
+        image: "/images/deep.png",
         icon: "deep" as const,
       },
       {

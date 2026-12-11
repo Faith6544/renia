@@ -8,6 +8,7 @@ import CtaBand from "@/components/ui/CtaBand";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
 import ServiceName from "@/components/ui/ServiceName";
+import SplitHero from "@/components/ui/SplitHero";
 import { useLanguage } from "@/context/LanguageContext";
 import { getImageAlt } from "@/lib/imageAlts";
 
@@ -278,58 +279,30 @@ function BenefitIcon({ name, className }: { name: string; className?: string }) 
 export default function ReniaHomeContent() {
   const { t, language } = useLanguage();
   const home = t.reniaHome;
-  const heroImage = "/images/include-living.png";
 
   return (
     <main>
-      {/*
-        Full-bleed hero: same visual treatment as the other main page heroes.
-        Green tint overlay for readability; image flipped horizontally so the
-        sofa appears on the right and the woman on the left.
-      */}
-      <section className="relative isolate overflow-hidden bg-[#DCEBDD]">
-        <div className="absolute inset-0">
-          <Image
-            src={heroImage}
-            alt={getImageAlt(heroImage, language)}
-            fill
-            preload
-            quality={90}
-            sizes="100vw"
-            className="-scale-x-100 object-cover object-[74%_50%] sm:object-[68%_50%] lg:object-[60%_35%]"
+      <SplitHero
+        image="/images/include-living.png"
+        imageClassName="object-[78%_50%] sm:object-[74%_50%] md:object-[86%_50%] lg:object-[78%_50%]"
+        mobileImageAspect="aspect-[4/3] sm:aspect-[16/9]"
+        title={
+          <ServiceName
+            name={home.title}
+            leadingClassName="text-gold-600"
+            trailingClassName="text-renia-green"
           />
-        </div>
-        <div className="pointer-events-none absolute inset-0 bg-green-main/35" />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-green-dark/45 via-green-main/25 to-green-main/5" />
-
-        <div className="relative z-10 mx-auto flex min-h-[30rem] w-full max-w-[80rem] items-start px-5 pt-16 pb-10 sm:min-h-[32rem] sm:items-center sm:px-7 sm:py-14 lg:min-h-[34rem] lg:px-10 lg:py-20">
-          <div className="max-w-[18rem] min-[420px]:max-w-[21rem] sm:max-w-[24rem] lg:max-w-[30rem]">
-            <h1 className="text-balance type-page-title">
-              <ServiceName
-                name={home.title}
-                leadingClassName="hero-service-gold"
-                trailingClassName="hero-service-green"
-              />
-            </h1>
-            <p className="hero-overlay-text mt-5 type-lead">{home.intro}</p>
-
-            <div className="hero-cta-row mt-8">
-              <Link
-                href="/contact?for=home#quote"
-                className="btn btn-gold"
-              >
-                {home.heroPrimary}
-              </Link>
-              <Link
-                href="/renia-home#services"
-                className="btn btn-outline"
-              >
-                {home.heroSecondary}
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+        }
+        intro={home.intro}
+        primary={{
+          label: home.heroPrimary,
+          href: "/contact?for=home#quote",
+        }}
+        secondary={{
+          label: home.heroSecondary,
+          href: "/renia-home#services",
+        }}
+      />
 
       {/* Eight documented home services. */}
       <Section id="services" tone="white" className="scroll-mt-24">

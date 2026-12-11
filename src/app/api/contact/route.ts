@@ -1,7 +1,5 @@
 import { NextResponse } from "next/server";
 
-import { CONTACT_EMAIL } from "@/lib/site";
-
 type ContactPayload = {
   name?: unknown;
   email?: unknown;
@@ -11,6 +9,22 @@ type ContactPayload = {
 };
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// Both addresses receive every enquiry. The mailbox list can be overridden in
+// the hosting environment without touching the code.
+const DEFAULT_RECIPIENTS = [
+  "contact@reniaservices.fr",
+  "sabiratakinboh@gmail.com",
+];
+
+function getRecipients() {
+  const configured = (process.env.CONTACT_RECIPIENTS || "")
+    .split(",")
+    .map((address) => address.trim())
+    .filter((address) => EMAIL_PATTERN.test(address));
+
+  return configured.length > 0 ? configured : DEFAULT_RECIPIENTS;
+}
 
 function clean(value: unknown, maxLength: number) {
   return typeof value === "string" ? value.trim().slice(0, maxLength) : "";
@@ -48,11 +62,13 @@ export async function POST(request: Request) {
   }
 
   const from = process.env.RESEND_FROM_EMAIL || "onboarding@resend.dev";
+  const recipients = getRecipients();
+  const emailSubject = `${subject || "New website enquiry"} — ${name}`;
   const text = [
     `Name: ${name}`,
     `Email: ${email}`,
     phone && `Phone: ${phone}`,
-    `Subject: ${subject || "Message from the Renia website"}`,
+    `Enquiry: ${subject || "General enquiry"}`,
     "",
     message,
   ]
@@ -68,9 +84,9 @@ export async function POST(request: Request) {
       },
       body: JSON.stringify({
         from,
-        to: [CONTACT_EMAIL],
+        to: recipients,
         reply_to: email,
-        subject: subject || "New message from the Renia website",
+        subject: emailSubject,
         text,
       }),
     });

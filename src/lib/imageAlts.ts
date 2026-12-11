@@ -11,6 +11,10 @@ export const IMAGE_ALTS: Record<string, BilingualAlt> = {
     en: "RENIA cleaner vacuuming a bright, tidy living room",
     fr: "Agent RENIA aspirant un salon lumineux et bien rangé",
   },
+  "/images/home.png": {
+    en: "RENIA cleaner vacuuming a bright, tidy living room",
+    fr: "Agent RENIA aspirant un salon lumineux et bien rangé",
+  },
   "/images/hero-home.jpg": {
     en: "Bright, clean living space",
     fr: "Espace de vie propre et lumineux",
@@ -22,6 +26,10 @@ export const IMAGE_ALTS: Record<string, BilingualAlt> = {
   "/images/hero-pro.png": {
     en: "Clean, modern professional workspace",
     fr: "Espace professionnel propre et moderne",
+  },
+  "/images/pro.png": {
+    en: "RENIA team cleaning a bright, modern office",
+    fr: "Équipe RENIA nettoyant un bureau moderne et lumineux",
   },
   "/images/home-card.webp": {
     en: "Home cleaning service with a client",
@@ -66,6 +74,10 @@ export const IMAGE_ALTS: Record<string, BilingualAlt> = {
   "/images/deep.jpg": {
     en: "Detailed deep cleaning of a home interior",
     fr: "Nettoyage approfondi d’un intérieur",
+  },
+  "/images/deep.png": {
+    en: "RENIA team carrying out a thorough deep clean in a bright living room",
+    fr: "Équipe RENIA réalisant un grand nettoyage dans un salon lumineux",
   },
   "/images/include-bathroom.jpg": {
     en: "Clean bathroom and toilet",
@@ -182,6 +194,10 @@ export const IMAGE_ALTS: Record<string, BilingualAlt> = {
   "/images/about-hero.jpg": {
     en: "Bright, welcoming interior",
     fr: "Intérieur lumineux et accueillant",
+  },
+  "/images/about.png": {
+    en: "RENIA HOME advisor meeting a client in her home",
+    fr: "Conseillère RENIA HOME en rendez-vous chez une cliente",
   },
   "/images/about-mission.jpg": {
     en: "Careful home cleaning",
