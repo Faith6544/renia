@@ -233,22 +233,17 @@
     text-transform: uppercase;
   }
 
-  /* Hero service names: the brand word is gold, the service word is green.
-     A dark outline keeps both words readable against busy photography. */
-  .hero-service-gold,
-  .hero-service-green {
+  /* Dedicated service-page hero names use the same deep forest green for the
+     whole wordmark. A fine cream outline keeps the dark green legible against
+     the photography without introducing another heading colour. */
+  .hero-service-forest {
+    color: #174b36;
     text-shadow:
-      0 0 1px rgba(3, 24, 13, 0.9),
-      0 2px 4px rgba(3, 24, 13, 0.55),
-      0 4px 20px rgba(3, 24, 13, 0.42);
-  }
-
-  .hero-service-gold {
-    color: #f2c75c;
-  }
-
-  .hero-service-green {
-    color: #c6e3b5;
+      -1px 0 0 rgba(250, 247, 238, 0.9),
+      1px 0 0 rgba(250, 247, 238, 0.9),
+      0 -1px 0 rgba(250, 247, 238, 0.9),
+      0 1px 0 rgba(250, 247, 238, 0.9),
+      0 2px 12px rgba(3, 24, 13, 0.45);
   }
 
   .hero-overlay-text {
@@ -420,6 +415,21 @@
   .img-blend {
     -webkit-mask-image: radial-gradient(ellipse 99% 99% at 50% 50%, #000 78%, rgba(0,0,0,0.55) 92%, transparent 100%);
     mask-image: radial-gradient(ellipse 99% 99% at 50% 50%, #000 78%, rgba(0,0,0,0.55) 92%, transparent 100%);
+  }
+
+  /* Gallery hero wash: the supplied artwork has its own French headline on the
+     left. The left half is fully covered so only the translated copy shows,
+     then the wash fades out to reveal the photo collage on the right. */
+  .gallery-hero-wash {
+    background: linear-gradient(
+      90deg,
+      #082a17 0%,
+      #082a17 50%,
+      rgba(8, 42, 23, 0.82) 57%,
+      rgba(8, 42, 23, 0.45) 68%,
+      rgba(8, 42, 23, 0.12) 82%,
+      rgba(8, 42, 23, 0) 96%
+    );
   }
 
   .tag {

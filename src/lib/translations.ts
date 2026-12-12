@@ -639,10 +639,31 @@ const en = {
   },
 
   gallery: {
+    heroEyebrow: "RENIA SERVICES",
     eyebrow: "Our work",
     title: "Gallery",
     intro:
       "A selection of cleaning work carried out by RENIA SERVICES teams in homes and professional premises.",
+    collectionEyebrow: "Photos & videos",
+    collectionTitle: "Our work in pictures",
+    collectionIntro:
+      "Browse photos and videos from our residential and professional cleaning work. New media is added as jobs are completed.",
+    browseLabel: "Browse the collection",
+    categoryHomeTitle: "RENIA HOME",
+    categoryHomeBody:
+      "Residential cleaning: houses, apartments and everyday upkeep.",
+    categoryProTitle: "RENIA PRO",
+    categoryProBody:
+      "Professional cleaning: offices, practices, shops and shared areas.",
+    categoryMediaTitle: "Photos & videos",
+    categoryMediaBody: "Photos, short clips and before / after pairs.",
+    verifiedTitle: "Real work only",
+    verifiedBody:
+      "We publish photos and videos of work carried out by our own teams. No stock library images or staged scenes.",
+    galleryComing:
+      "Photos and videos will be added here as completed jobs come in.",
+    playVideo: "Play video",
+    categoryLabel: "Category",
     recentTitle: "Completed work",
     emptyTitle: "Photos of our work are on their way",
     emptyBody:
@@ -1317,10 +1338,31 @@ const fr: typeof en = {
   },
 
   gallery: {
+    heroEyebrow: "RENIA SERVICES",
     eyebrow: "Nos réalisations",
     title: "Galerie",
     intro:
       "Une sélection de travaux de nettoyage réalisés par les équipes RENIA SERVICES, à domicile et en locaux professionnels.",
+    collectionEyebrow: "Photos & vidéos",
+    collectionTitle: "Nos réalisations en images",
+    collectionIntro:
+      "Parcourez les photos et vidéos de nos interventions à domicile et en locaux professionnels. De nouveaux médias sont ajoutés au fil des prestations.",
+    browseLabel: "Parcourir la galerie",
+    categoryHomeTitle: "RENIA HOME",
+    categoryHomeBody:
+      "Nettoyage résidentiel : maisons, appartements et entretien du quotidien.",
+    categoryProTitle: "RENIA PRO",
+    categoryProBody:
+      "Nettoyage professionnel : bureaux, cabinets, commerces et parties communes.",
+    categoryMediaTitle: "Photos & vidéos",
+    categoryMediaBody: "Photos, courtes vidéos et comparaisons avant / après.",
+    verifiedTitle: "Uniquement de vraies prestations",
+    verifiedBody:
+      "Nous publions des photos et vidéos de prestations réalisées par nos propres équipes. Aucune image de banque d’images ni mise en scène.",
+    galleryComing:
+      "Des photos et vidéos seront ajoutées ici au fil des interventions réalisées.",
+    playVideo: "Lire la vidéo",
+    categoryLabel: "Catégorie",
     recentTitle: "Réalisations",
     emptyTitle: "Les photos de nos réalisations arrivent",
     emptyBody:

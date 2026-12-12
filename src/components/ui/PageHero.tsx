@@ -59,8 +59,8 @@ export default function PageHero({
         sizes="100vw"
         className={`object-cover ${imageClassName}`} // focal point per image
       />
-      <div className="pointer-events-none absolute inset-0 bg-green-main/35" />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-green-dark/45 via-green-main/25 to-green-main/5" />
+      <div className="pointer-events-none absolute inset-0 bg-green-main/30" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-green-dark/40 via-green-main/22 to-green-main/5" />
 
       <Container
         className={isHome ? HERO_CONTENT_HOME_CLASSES : HERO_CONTENT_CLASSES}

@@ -43,6 +43,7 @@ export default function Footer() {
           <Link href="/renia-pro">{t.footer.pro}</Link>
           <Link href="/about">{t.footer.about}</Link>
           <Link href="/#why">{t.footer.commitments}</Link>
+          <Link href="/gallery">{t.footer.gallery}</Link>
           <Link href="/contact">{t.footer.contact}</Link>
         </nav>
 

@@ -5,9 +5,11 @@ import Link from "next/link";
 import { useState } from "react";
 
 import CtaBand from "@/components/ui/CtaBand";
-import ImageLightbox, { type LightboxItem } from "@/components/ui/ImageLightbox";
+import type { LightboxItem } from "@/components/ui/ImageLightbox";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
+import ServiceImage from "@/components/ui/ServiceImage";
+import ServiceImageLightbox from "@/components/ui/ServiceImageLightbox";
 import ServiceName from "@/components/ui/ServiceName";
 import { useLanguage } from "@/context/LanguageContext";
 import { getImageAlt } from "@/lib/imageAlts";
@@ -52,7 +54,6 @@ function BuildingIcon({ className }: { className?: string }) {
 export default function ReniaProContent() {
   const { t, language } = useLanguage();
   const page = t.reniaPro;
-  const isFr = language === "fr";
 
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
@@ -61,18 +62,8 @@ export default function ReniaProContent() {
     src: sector.image,
     alt: getImageAlt(sector.image, language),
     title: sector.title,
+    kind: "image",
   }));
-
-  const labels = {
-    close: isFr ? "Fermer" : "Close",
-    previous: isFr ? "Image précédente" : "Previous image",
-    next: isFr ? "Image suivante" : "Next image",
-    counter: (current: number, total: number) => `${current} / ${total}`,
-  };
-
-  function openLabel(title: string) {
-    return isFr ? `Agrandir l'image : ${title}` : `Enlarge image: ${title}`;
-  }
 
   return (
     <main>
@@ -90,16 +81,16 @@ export default function ReniaProContent() {
             className="object-cover object-[48%_45%] sm:object-[48%_48%] lg:object-center"
           />
         </div>
-        <div className="pointer-events-none absolute inset-0 bg-green-main/35" />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-green-dark/45 via-green-main/25 to-green-main/5" />
+        <div className="pointer-events-none absolute inset-0 bg-green-main/30" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-green-dark/40 via-green-main/22 to-green-main/5" />
 
         <div className="relative z-10 mx-auto flex min-h-[30rem] w-full max-w-[80rem] items-start px-5 pb-10 pt-16 sm:min-h-[32rem] sm:items-center sm:px-7 sm:py-14 lg:min-h-[34rem] lg:px-10 lg:py-20">
           <div className="max-w-[18rem] min-[420px]:max-w-[21rem] sm:max-w-[24rem] lg:max-w-[30rem]">
             <h1 className="text-balance type-page-title">
               <ServiceName
                 name={page.title}
-                leadingClassName="hero-service-gold"
-                trailingClassName="hero-service-green"
+                leadingClassName="hero-service-forest"
+                trailingClassName="hero-service-forest"
               />
             </h1>
             <p className="hero-overlay-text mt-5 type-lead">{page.intro}</p>
@@ -139,21 +130,16 @@ export default function ReniaProContent() {
                 className="card-soft card-lift flex h-full flex-col overflow-hidden"
               >
                 {sector.image ? (
-                  <button
-                    type="button"
-                    className="photo-frame aspect-[16/10] block w-full cursor-zoom-in"
-                    onClick={() => setOpenIndex(imageIndex)}
-                    aria-label={openLabel(sector.title)}
-                  >
-                    <Image
-                      src={sector.image}
-                      alt={getImageAlt(sector.image, language)}
-                      fill
-                      quality={90}
-                      sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 100vw"
-                      className="object-cover"
-                    />
-                  </button>
+                  <ServiceImage
+                    src={sector.image}
+                    alt={getImageAlt(sector.image, language)}
+                    title={sector.title}
+                    index={imageIndex}
+                    onOpen={setOpenIndex}
+                    sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 100vw"
+                    className="photo-frame aspect-[16/10] block w-full"
+                    imageClassName="object-cover"
+                  />
                 ) : (
                   <div className="flex aspect-[16/10] items-center justify-center bg-renia-mint text-renia-green/55">
                     <BuildingIcon className="h-14 w-14" />
@@ -244,10 +230,9 @@ export default function ReniaProContent() {
       />
 
       {openIndex !== null ? (
-        <ImageLightbox
+        <ServiceImageLightbox
           items={items}
           index={openIndex}
-          labels={labels}
           onClose={() => setOpenIndex(null)}
           onIndexChange={setOpenIndex}
         />

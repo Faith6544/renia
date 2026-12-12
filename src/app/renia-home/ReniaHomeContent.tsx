@@ -2,11 +2,15 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useState } from "react";
 
 import Accordion from "@/components/ui/Accordion";
 import CtaBand from "@/components/ui/CtaBand";
+import type { LightboxItem } from "@/components/ui/ImageLightbox";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
+import ServiceImage from "@/components/ui/ServiceImage";
+import ServiceImageLightbox from "@/components/ui/ServiceImageLightbox";
 import ServiceName from "@/components/ui/ServiceName";
 import { useLanguage } from "@/context/LanguageContext";
 import { getImageAlt } from "@/lib/imageAlts";
@@ -279,6 +283,14 @@ export default function ReniaHomeContent() {
   const { t, language } = useLanguage();
   const home = t.reniaHome;
   const heroImage = "/images/include-living.png";
+  const [openImage, setOpenImage] = useState<number | null>(null);
+
+  const serviceItems: LightboxItem[] = home.services.map((item) => ({
+    src: item.image,
+    alt: getImageAlt(item.image, language),
+    title: item.title,
+    kind: "image",
+  }));
 
   return (
     <main>
@@ -299,16 +311,16 @@ export default function ReniaHomeContent() {
             className="-scale-x-100 object-cover object-[74%_50%] sm:object-[68%_50%] lg:object-[60%_35%]"
           />
         </div>
-        <div className="pointer-events-none absolute inset-0 bg-green-main/35" />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-green-dark/45 via-green-main/25 to-green-main/5" />
+        <div className="pointer-events-none absolute inset-0 bg-green-main/30" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-green-dark/40 via-green-main/22 to-green-main/5" />
 
         <div className="relative z-10 mx-auto flex min-h-[30rem] w-full max-w-[80rem] items-start px-5 pb-10 pt-16 sm:min-h-[32rem] sm:items-center sm:px-7 sm:py-14 lg:min-h-[34rem] lg:px-10 lg:py-20">
           <div className="max-w-[18rem] min-[420px]:max-w-[21rem] sm:max-w-[24rem] lg:max-w-[30rem]">
             <h1 className="text-balance type-page-title">
               <ServiceName
                 name={home.title}
-                leadingClassName="hero-service-gold"
-                trailingClassName="hero-service-green"
+                leadingClassName="hero-service-forest"
+                trailingClassName="hero-service-forest"
               />
             </h1>
             <p className="hero-overlay-text mt-5 type-lead">{home.intro}</p>
@@ -334,16 +346,18 @@ export default function ReniaHomeContent() {
         />
 
         <div className="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2 xl:grid-cols-4">
-          {home.services.map((item) => (
+          {home.services.map((item, index) => (
             <article key={item.title} className="flex h-full flex-col">
               <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-renia-mint">
-                <Image
+                <ServiceImage
                   src={item.image}
                   alt={getImageAlt(item.image, language)}
-                  fill
-                  quality={90}
+                  title={item.title}
+                  index={index}
+                  onOpen={setOpenImage}
                   sizes="(min-width: 1280px) 22vw, (min-width: 640px) 45vw, 100vw"
-                  className="object-cover"
+                  className="absolute inset-0 h-full w-full"
+                  imageClassName="object-cover"
                 />
               </div>
               <div className="relative flex flex-1 flex-col px-5 pb-5 pt-9">
@@ -443,6 +457,13 @@ export default function ReniaHomeContent() {
         text={home.ctaText}
         primaryLabel={home.cta}
         primaryHref="/contact?for=home#quote"
+      />
+
+      <ServiceImageLightbox
+        items={serviceItems}
+        index={openImage}
+        onClose={() => setOpenImage(null)}
+        onIndexChange={setOpenImage}
       />
     </main>
   );

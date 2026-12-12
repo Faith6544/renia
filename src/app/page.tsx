@@ -1,12 +1,15 @@
 ﻿"use client";
 
-import Image from "next/image";
 import Link from "next/link";
+import { useState } from "react";
 
 import PageHero from "@/components/ui/PageHero";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
+import ServiceImage from "@/components/ui/ServiceImage";
+import ServiceImageLightbox from "@/components/ui/ServiceImageLightbox";
 import ServiceName from "@/components/ui/ServiceName";
+import type { LightboxItem } from "@/components/ui/ImageLightbox";
 import { useLanguage } from "@/context/LanguageContext";
 import { getImageAlt } from "@/lib/imageAlts";
 
@@ -50,6 +53,7 @@ function BuildingIcon({ className }: { className?: string }) {
 
 export default function HomePage() {
   const { t, language } = useLanguage();
+  const [openImage, setOpenImage] = useState<number | null>(null);
 
   const areas = [
     {
@@ -77,6 +81,13 @@ export default function HomePage() {
       icon: <BuildingIcon className="h-6 w-6 sm:h-7 sm:w-7" />,
     },
   ];
+
+  const lightboxItems: LightboxItem[] = areas.map((area) => ({
+    src: area.image,
+    alt: getImageAlt(area.image, language),
+    title: area.title,
+    kind: "image",
+  }));
 
   return (
     <main>
@@ -106,7 +117,7 @@ export default function HomePage() {
         </div>
 
         <div className="mx-auto mt-10 grid max-w-7xl gap-14 lg:mt-12 xl:grid-cols-2 xl:gap-x-10 2xl:gap-x-14">
-          {areas.map((area) => {
+          {areas.map((area, index) => {
             return (
               <div
                 key={area.title}
@@ -158,13 +169,15 @@ export default function HomePage() {
                 </div>
 
                 <div className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[3/2] lg:aspect-[4/3] xl:min-h-[16rem]">
-                  <Image
+                  <ServiceImage
                     src={area.image}
                     alt={getImageAlt(area.image, language)}
-                    fill
-                    quality={92}
+                    title={area.title}
+                    index={index}
+                    onOpen={setOpenImage}
                     sizes="(min-width: 1280px) 27vw, (min-width: 640px) 55vw, 100vw"
-                    className="object-cover object-center"
+                    className="absolute inset-0 h-full w-full"
+                    imageClassName="object-cover object-center"
                   />
                   <div
                     aria-hidden="true"
@@ -287,6 +300,13 @@ export default function HomePage() {
           </Link>
         </div>
       </Section>
+
+      <ServiceImageLightbox
+        items={lightboxItems}
+        index={openImage}
+        onClose={() => setOpenImage(null)}
+        onIndexChange={setOpenImage}
+      />
     </main>
   );
 }

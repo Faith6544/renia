@@ -12,10 +12,10 @@ export function useGalleryMedia(limit = 24) {
     name: work.src,
     path: work.src,
     url: work.src,
-    kind: "image",
+    kind: work.kind === "video" ? "video" : "image",
     createdAt: null,
     size: null,
-    mimeType: null,
+    mimeType: work.kind === "video" ? "video/mp4" : null,
   }));
 
   return { media, loading: false, error: null };

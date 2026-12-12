@@ -12,6 +12,8 @@ Only real photos of work carried out by RENIA SERVICES belong in this folder.
    - `category: "home"` or `"pro"`
 4. If you also have a "before" photo, add it as `before` with its `beforeAlt`.
    The gallery will show the pair automatically.
+5. For a video, upload the clip to `public/videos/` and set
+   `kind: "video"` plus an optional `poster` image from this folder.
 
 The gallery shows a "photos on their way" panel while the list is empty, so
 no stock or generated image is ever presented as RENIA's work.

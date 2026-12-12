@@ -1,19 +1,30 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+import { useState } from "react";
 
 import AirbnbForm from "@/components/forms/AirbnbForm";
 import CtaBand from "@/components/ui/CtaBand";
+import type { LightboxItem } from "@/components/ui/ImageLightbox";
 import PageHero from "@/components/ui/PageHero";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
+import ServiceImage from "@/components/ui/ServiceImage";
+import ServiceImageLightbox from "@/components/ui/ServiceImageLightbox";
 import { useLanguage } from "@/context/LanguageContext";
 import { getImageAlt } from "@/lib/imageAlts";
 
 export default function AirbnbContent() {
   const { t, language } = useLanguage();
   const page = t.reniaPro.airbnbPage;
+  const [openImage, setOpenImage] = useState<number | null>(null);
+
+  const hostItems: LightboxItem[] = page.hostItems.map((item) => ({
+    src: item.image,
+    alt: getImageAlt(item.image, language),
+    title: item.title,
+    kind: "image",
+  }));
 
   return (
     <main>
@@ -35,19 +46,21 @@ export default function AirbnbContent() {
         <SectionHeading eyebrow={page.hostEyebrow} title={page.hostTitle} />
 
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {page.hostItems.map((item) => (
+          {page.hostItems.map((item, index) => (
             <article
               key={item.title}
               className="card-soft card-lift overflow-hidden"
             >
               <div className="relative aspect-[4/3] bg-renia-mint">
-                <Image
+                <ServiceImage
                   src={item.image}
                   alt={getImageAlt(item.image, language)}
-                  fill
-                  quality={90}
+                  title={item.title}
+                  index={index}
+                  onOpen={setOpenImage}
                   sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
-                  className="object-cover"
+                  className="absolute inset-0 h-full w-full"
+                  imageClassName="object-cover"
                 />
               </div>
               <div className="p-7">
@@ -128,6 +141,13 @@ export default function AirbnbContent() {
         primaryHref="#airbnb-quote"
         secondaryLabel={page.secondary}
         secondaryHref="/renia-pro"
+      />
+
+      <ServiceImageLightbox
+        items={hostItems}
+        index={openImage}
+        onClose={() => setOpenImage(null)}
+        onIndexChange={setOpenImage}
       />
     </main>
   );

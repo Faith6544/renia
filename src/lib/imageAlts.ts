@@ -239,6 +239,10 @@ export const IMAGE_ALTS: Record<string, BilingualAlt> = {
     en: "Messaging app on a smartphone",
     fr: "Application de messagerie sur un smartphone",
   },
+  "/images/gallery.jpeg": {
+    en: "RENIA SERVICES gallery - photos and videos of our cleaning work",
+    fr: "Galerie RENIA SERVICES – photos et vidéos de nos travaux de nettoyage",
+  },
   "/images/why-team.jpg": {
     en: "Cleaning team at work",
     fr: "Équipe de nettoyage au travail",
