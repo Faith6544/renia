@@ -89,8 +89,8 @@ export default function ReniaProContent() {
             <h1 className="text-balance type-page-title">
               <ServiceName
                 name={page.title}
-                leadingClassName="hero-service-forest"
-                trailingClassName="hero-service-forest"
+                leadingClassName="hero-service-light"
+                trailingClassName="hero-service-light"
               />
             </h1>
             <p className="hero-overlay-text mt-5 type-lead">{page.intro}</p>

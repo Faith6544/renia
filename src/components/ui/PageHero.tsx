@@ -28,6 +28,12 @@ type PageHeroProps = {
   secondary?: HeroLink;
   variant?: "inner" | "home";
   imageClassName?: string; // per-image focal point (object-position)
+  /**
+   * Optional green scrim over the copy side. Off by default so the standard
+   * heroes are unchanged; use it for unusually bright photos that still need
+   * white copy to read clearly.
+   */
+  copyScrim?: boolean;
 };
 
 export default function PageHero({
@@ -39,6 +45,7 @@ export default function PageHero({
   secondary,
   variant = "inner",
   imageClassName = "object-center",
+  copyScrim = false,
 }: PageHeroProps) {
   const isHome = variant === "home";
   const imageAlt = useImageAlt(image);
@@ -61,6 +68,9 @@ export default function PageHero({
       />
       <div className="pointer-events-none absolute inset-0 bg-green-main/30" />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-green-dark/40 via-green-main/22 to-green-main/5" />
+      {copyScrim ? (
+        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(6,77,53,0.32)_0%,rgba(6,77,53,0.38)_100%)] md:bg-[linear-gradient(90deg,rgba(6,77,53,0.42)_0%,rgba(6,77,53,0.24)_42%,rgba(6,77,53,0.08)_62%,rgba(6,77,53,0)_100%)]" />
+      ) : null}
 
       <Container
         className={isHome ? HERO_CONTENT_HOME_CLASSES : HERO_CONTENT_CLASSES}
