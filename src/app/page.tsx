@@ -105,34 +105,36 @@ export default function HomePage() {
           </p>
         </div>
 
-        <div className="mx-auto mt-8 grid max-w-6xl gap-6 lg:mt-10 lg:grid-cols-2 lg:items-stretch lg:gap-8">
-          {areas.map((area) => {
+        <div className="mx-auto mt-10 grid max-w-7xl gap-12 xl:mt-12 xl:grid-cols-2 xl:gap-0">
+          {areas.map((area, index) => {
             return (
               <div
                 key={area.title}
                 data-service-card={area.tone}
-                className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line/70 bg-white shadow-[0_28px_70px_-52px_rgba(14,59,34,0.6)]"
+                className={`grid items-start gap-7 sm:grid-cols-[minmax(0,0.95fr)_minmax(0,1.1fr)] sm:gap-4 lg:gap-5 ${
+                  index === 0 ? "xl:pr-5" : "xl:pl-5"
+                }`}
               >
-                <div className="relative z-10 flex flex-1 flex-col p-6 sm:p-8 lg:w-[60%] lg:pb-9 lg:pl-9 lg:pr-3 lg:pt-9">
-                  <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-2 border-gold bg-white text-gold shadow-[0_10px_30px_-22px_rgba(14,59,34,0.9)] sm:h-16 sm:w-16">
+                <div className="flex flex-col">
+                  <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-2 border-gold bg-cream text-gold sm:h-16 sm:w-16">
                     {area.icon}
                   </span>
 
                   <p className="mt-5 type-label text-green-700">
                     {area.audience} · {area.service}
                   </p>
-                  <h3 className="mt-2 font-heading text-[2rem] font-bold leading-[1.03] tracking-[-0.025em] sm:text-[2.35rem]">
+                  <h3 className="mt-3 font-heading text-[2rem] font-bold leading-[1.02] tracking-[-0.025em] sm:text-[2.35rem] lg:text-[2.5rem]">
                     <ServiceName
                       name={area.title}
                       leadingClassName="text-gold-600"
                       trailingClassName="text-renia-green"
                     />
                   </h3>
-                  <p className="mt-4 max-w-md type-lead text-muted">
+                  <p className="mt-4 max-w-[24rem] text-base leading-[1.75] text-muted sm:text-[1.0625rem]">
                     {area.text}
                   </p>
 
-                  <div className="mt-auto flex flex-wrap items-center gap-3 pt-7">
+                  <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
                     <Link href={area.quoteHref} className="btn btn-primary">
                       {t.QuoteCard}
                     </Link>
@@ -157,22 +159,22 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-renia-mint sm:aspect-[2/1] lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:h-full lg:w-[52%]">
+                <div className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[4/4.2] lg:aspect-[4/4.25] lg:min-h-[22rem]">
                   <Image
                     src={area.image}
                     alt={getImageAlt(area.image, language)}
                     fill
-                    quality={90}
-                    sizes="(min-width: 1024px) 26vw, (min-width: 640px) 60vw, 100vw"
-                    className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
+                    quality={92}
+                    sizes="(min-width: 1280px) 24vw, (min-width: 640px) 50vw, 100vw"
+                    className="object-cover object-[50%_45%]"
                   />
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-white to-transparent lg:hidden"
+                    className="pointer-events-none absolute inset-y-0 left-0 hidden w-[24%] bg-gradient-to-r from-cream via-cream/45 to-transparent sm:block"
                   />
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-y-0 left-0 hidden w-4/5 bg-gradient-to-r from-white via-white to-transparent lg:block"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-cream/35 to-transparent sm:hidden"
                   />
                 </div>
               </div>

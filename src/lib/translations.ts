@@ -562,7 +562,7 @@ const en = {
       "Let’s talk about your needs and receive a personalised quote.",
     cta: "Request a quote",
     airbnbPage: {
-      eyebrow: "Airbnb and short-term rentals",
+      eyebrow: "For hosts and guests",
       title:
         "Airbnb and short-term rentals: properties ready for your next guests.",
       intro:
@@ -590,7 +590,7 @@ const en = {
       ],
       servicesTitle: "Our services",
       services: [
-        "Preparing the property between stays.",
+        "Full preparation of the property between bookings.",
         "Restoring it before a first rental.",
         "Regular cleaning according to your booking rhythm.",
         "A tailor-made solution for your property.",
@@ -633,7 +633,7 @@ const en = {
       requestLabel: "Airbnb quote request",
       ctaEyebrow: "Your next arrival",
       ctaTitle: "Let’s prepare your property.",
-      ctaText: "Tell us about your property and your booking rhythm.",
+      ctaText: "A local team, ready to step in between bookings.",
       cta: "Request an Airbnb quote",
     },
   },
@@ -1240,7 +1240,7 @@ const fr: typeof en = {
       "Parlons de vos besoins et recevez un devis personnalisé.",
     cta: "Demander un devis",
     airbnbPage: {
-      eyebrow: "Airbnb et locations courte durée",
+      eyebrow: "Pour les hôtes et les voyageurs",
       title:
         "Airbnb et locations courte durée : des logements prêts pour vos prochains voyageurs.",
       intro:
@@ -1268,7 +1268,7 @@ const fr: typeof en = {
       ],
       servicesTitle: "Nos prestations",
       services: [
-        "Préparation du logement entre deux séjours.",
+        "Remise en état complète du logement entre deux réservations.",
         "Remise en état avant une première mise en location.",
         "Entretien régulier selon votre rythme de réservations.",
         "Solution sur mesure selon votre logement.",
@@ -1311,7 +1311,7 @@ const fr: typeof en = {
       requestLabel: "Demande de devis Airbnb",
       ctaEyebrow: "Votre prochaine arrivée",
       ctaTitle: "Préparons votre logement.",
-      ctaText: "Décrivez-nous votre logement et votre rythme de réservations.",
+      ctaText: "Une équipe locale, prête à intervenir entre deux séjours.",
       cta: "Demander un devis Airbnb",
     },
   },
