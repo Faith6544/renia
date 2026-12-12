@@ -105,15 +105,13 @@ export default function HomePage() {
           </p>
         </div>
 
-        <div className="mx-auto mt-10 grid max-w-7xl gap-12 xl:mt-12 xl:grid-cols-2 xl:gap-0">
-          {areas.map((area, index) => {
+        <div className="mx-auto mt-10 grid max-w-7xl gap-14 lg:mt-12 xl:grid-cols-2 xl:gap-x-10 2xl:gap-x-14">
+          {areas.map((area) => {
             return (
               <div
                 key={area.title}
                 data-service-card={area.tone}
-                className={`grid items-start gap-7 sm:grid-cols-[minmax(0,0.95fr)_minmax(0,1.1fr)] sm:gap-4 lg:gap-5 ${
-                  index === 0 ? "xl:pr-5" : "xl:pl-5"
-                }`}
+                className="grid items-center gap-7 sm:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] sm:gap-5 lg:gap-6 xl:grid-cols-[minmax(0,0.86fr)_minmax(0,1.14fr)] xl:gap-5 2xl:gap-6"
               >
                 <div className="flex flex-col">
                   <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-2 border-gold bg-cream text-gold sm:h-16 sm:w-16">
@@ -159,22 +157,22 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                <div className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[4/4.2] lg:aspect-[4/4.25] lg:min-h-[22rem]">
+                <div className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[3/2] lg:aspect-[4/3] xl:min-h-[16rem]">
                   <Image
                     src={area.image}
                     alt={getImageAlt(area.image, language)}
                     fill
                     quality={92}
-                    sizes="(min-width: 1280px) 24vw, (min-width: 640px) 50vw, 100vw"
-                    className="object-cover object-[50%_45%]"
+                    sizes="(min-width: 1280px) 27vw, (min-width: 640px) 55vw, 100vw"
+                    className="object-cover object-center"
                   />
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-y-0 left-0 hidden w-[24%] bg-gradient-to-r from-cream via-cream/45 to-transparent sm:block"
+                    className="pointer-events-none absolute inset-y-0 left-0 hidden w-[16%] bg-gradient-to-r from-cream/90 via-cream/35 to-transparent sm:block"
                   />
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-cream/35 to-transparent sm:hidden"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-cream/25 to-transparent sm:hidden"
                   />
                 </div>
               </div>
