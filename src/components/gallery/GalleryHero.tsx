@@ -11,49 +11,43 @@ const HERO_IMAGE = "/images/gallery.jpeg";
 /**
  * Gallery hero built around the supplied gallery.jpeg artwork.
  *
- * The artwork carries its own French headline on the left. A deep green wash
- * covers that side so the translated page heading stays readable in both
- * languages, while the right side of the collage remains visible.
+ * The photo fills the whole hero at full quality. The copy sits in a solid
+ * cream panel on top of the artwork's left-hand text area, so the original
+ * collage stays bright and unobscured on the right. No gradient or fade is
+ * applied to the image.
  */
 export default function GalleryHero() {
   const { t, language } = useLanguage();
   const gallery = t.gallery;
 
   return (
-    <section className="relative isolate overflow-hidden rounded-b-2xl bg-green-dark text-white">
+    <section className="relative isolate overflow-hidden rounded-b-2xl bg-cream">
       <div className="absolute inset-0">
         <Image
           src={HERO_IMAGE}
           alt={getImageAlt(HERO_IMAGE, language)}
           fill
           preload
-          quality={90}
-          sizes="100vw"
-          className="object-cover object-[64%_50%] md:object-center lg:object-[58%_50%]"
+          quality={100}
+          sizes="(min-width: 1024px) 100vw, (min-width: 640px) 180vw, 260vw"
+          className="object-cover object-[85%_50%] md:object-[50%_40%]"
         />
       </div>
 
-      {/* Readability wash: the artwork's left half is fully covered so its
-          baked-in French headline never competes with the translated copy.
-          The wash fades across the middle to keep the collage visible. */}
-      <div className="gallery-hero-wash pointer-events-none absolute inset-0" />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-green-dark/55 via-transparent to-green-dark/15" />
+      <div className="relative z-10 flex min-h-[35rem] w-full flex-col items-start justify-end px-5 pb-8 pt-24 sm:min-h-[37rem] sm:px-7 sm:pb-10 md:justify-center md:py-14 lg:min-h-[38rem] lg:px-10 lg:py-16">
+        <div className="w-full rounded-2xl bg-cream p-6 shadow-[0_30px_80px_-30px_rgba(8,42,23,0.55)] sm:w-[76%] sm:p-8 md:w-[54%] lg:w-1/2 lg:p-9">
+          <div className="mx-auto w-full max-w-[34rem]">
+            <p className="eyebrow">{gallery.heroEyebrow}</p>
+            <h1 className="mt-3 text-balance type-page-title text-green-dark">
+              {gallery.title}
+            </h1>
+            <p className="mt-4 max-w-xl type-lead text-muted">
+              {gallery.intro}
+            </p>
 
-      <div className="relative z-10 mx-auto flex min-h-[30rem] w-full max-w-[80rem] flex-col justify-end px-5 pb-12 pt-28 sm:min-h-[34rem] sm:px-7 sm:pb-14 sm:pt-32 lg:min-h-[38rem] lg:px-10 lg:pb-20">
-        <div className="max-w-[34rem]">
-          <p className="type-label text-gold">{gallery.heroEyebrow}</p>
-          <h1 className="mt-4 text-balance type-page-title">{gallery.title}</h1>
-          <p className="mt-5 max-w-xl type-lead text-white/90">
-            {gallery.intro}
-          </p>
-
-          <div className="hero-cta-row mt-7">
-            <Link href="/contact#quote" className="btn btn-gold">
+            <Link href="/contact#quote" className="btn btn-gold mt-6">
               {gallery.cta}
             </Link>
-            <a href="#collection" className="btn btn-outline">
-              {gallery.viewAll}
-            </a>
           </div>
         </div>
       </div>

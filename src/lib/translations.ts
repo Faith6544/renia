@@ -643,7 +643,7 @@ const en = {
     eyebrow: "Our work",
     title: "Gallery",
     intro:
-      "A selection of cleaning work carried out by RENIA SERVICES teams in homes and professional premises.",
+      "A look, in photos and video, at the cleaning work our teams carry out in homes and professional premises.",
     collectionEyebrow: "Photos & videos",
     collectionTitle: "Our work in pictures",
     collectionIntro:
@@ -675,9 +675,12 @@ const en = {
     next: "Next",
     videoLabel: "Video",
     imageLabel: "Photo",
-    filterAll: "All work",
-    filterHome: "Home",
-    filterPro: "Professional",
+    filterAll: "All",
+    filterHome: "Home cleaning",
+    filterPro: "Offices & Pro",
+    filterShops: "Retail",
+    filterWindows: "Windows",
+    filterVideos: "Videos (Jobs)",
     before: "Before",
     after: "After",
     ctaEyebrow: "Your space next",
@@ -685,6 +688,10 @@ const en = {
     ctaText:
       "Tell us about your space and we will suggest the right service, clearly and without obligation.",
     cta: "Request a quote",
+    bandTitle: "Convinced by the quality of our work?",
+    bandText: "Call on RENIA SERVICES for your spaces.",
+    bandPrimary: "Request a free quote",
+    bandSecondary: "Contact us",
     setup: "The gallery will appear once media is uploaded.",
   },
 };
@@ -1342,7 +1349,7 @@ const fr: typeof en = {
     eyebrow: "Nos réalisations",
     title: "Galerie",
     intro:
-      "Une sélection de travaux de nettoyage réalisés par les équipes RENIA SERVICES, à domicile et en locaux professionnels.",
+      "Un aperçu, en photos et en vidéos, des travaux de nettoyage réalisés par nos équipes à domicile et en locaux professionnels.",
     collectionEyebrow: "Photos & vidéos",
     collectionTitle: "Nos réalisations en images",
     collectionIntro:
@@ -1374,9 +1381,12 @@ const fr: typeof en = {
     next: "Suivant",
     videoLabel: "Vidéo",
     imageLabel: "Photo",
-    filterAll: "Toutes les réalisations",
-    filterHome: "Particuliers",
-    filterPro: "Professionnels",
+    filterAll: "Tout (All)",
+    filterHome: "Ménage à domicile",
+    filterPro: "Bureaux & Pro",
+    filterShops: "Commerces",
+    filterWindows: "Vitres",
+    filterVideos: "Vidéos (Interventions)",
     before: "Avant",
     after: "Après",
     ctaEyebrow: "Votre espace, ensuite",
@@ -1384,6 +1394,10 @@ const fr: typeof en = {
     ctaText:
       "Parlez-nous de votre espace et nous vous proposerons la prestation adaptée, clairement et sans engagement.",
     cta: "Demander un devis",
+    bandTitle: "Convaincu par la qualité de notre travail ?",
+    bandText: "Faites appel à RENIA SERVICES pour vos espaces.",
+    bandPrimary: "Demander un devis gratuit",
+    bandSecondary: "Nous contacter",
     setup: "La galerie apparaîtra dès que des médias seront ajoutés.",
   },
 };
