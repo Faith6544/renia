@@ -91,6 +91,10 @@ export const IMAGE_ALTS: Record<string, BilingualAlt> = {
     en: "Bright living room",
     fr: "Salon lumineux",
   },
+  "/images/living.jpeg": {
+    en: "Bright living room",
+    fr: "Salon lumineux",
+  },
   "/images/include-bedroom.webp": {
     en: "Neat bedroom",
     fr: "Chambre soignée",
@@ -104,6 +108,10 @@ export const IMAGE_ALTS: Record<string, BilingualAlt> = {
     fr: "Sols et couloir propres",
   },
   "/images/bin.jpg": {
+    en: "Emptying the bin",
+    fr: "Vidage de la poubelle",
+  },
+  "/images/bin.jpeg": {
     en: "Emptying the bin",
     fr: "Vidage de la poubelle",
   },
@@ -167,7 +175,15 @@ export const IMAGE_ALTS: Record<string, BilingualAlt> = {
     en: "Comfortable short-term rental interior",
     fr: "Intérieur de location courte durée confortable",
   },
+  "/images/airtop.jpeg": {
+    en: "Comfortable short-term rental interior",
+    fr: "Intérieur de location courte durée confortable",
+  },
   "/images/airbnb.jpg": {
+    en: "Short-term rental property prepared for guests",
+    fr: "Logement de location courte durée préparé pour les voyageurs",
+  },
+  "/images/air.jpeg": {
     en: "Short-term rental property prepared for guests",
     fr: "Logement de location courte durée préparé pour les voyageurs",
   },

@@ -29,7 +29,7 @@ export default function AirbnbContent() {
   return (
     <main>
       <PageHero
-        image="/images/rent.jpg"
+        image="/images/airtop.jpeg"
         imageClassName="object-[50%_25%]"
         eyebrow={page.eyebrow}
         title={page.title}

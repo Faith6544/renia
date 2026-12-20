@@ -204,8 +204,8 @@ const en = {
     statsTitle: "Our commitments in numbers",
     stats: [
       { value: 15, label: "Years of experience" },
-      { value: 250, label: "Happy clients" },
-      { value: 100, label: "Employees" },
+      { value: 60, label: "Happy clients" },
+      { value: 10, label: "Employees" },
     ],
     visionEyebrow: "Our vision",
     visionBody:
@@ -398,7 +398,7 @@ const en = {
       {
         title: "Living room and living areas",
         body: "Dusting, surfaces, accessible sofas and furniture, and floors.",
-        image: "/images/include-living.png",
+        image: "/images/living.jpeg",
         icon: "living" as const,
       },
       {
@@ -410,7 +410,7 @@ const en = {
       {
         title: "Bins",
         body: "Emptying the bins and putting in a clean bag.",
-        image: "/images/bin.jpg",
+        image: "/images/bin.jpeg",
         icon: "bins" as const,
       },
       {
@@ -530,7 +530,7 @@ const en = {
       {
         title: "Airbnb and short-term rentals",
         body: "Preparing properties between stays.",
-        image: "/images/airbnb.jpg",
+        image: "/images/air.jpeg",
         href: "/renia-pro/airbnb",
       },
       {
@@ -910,9 +910,9 @@ const fr: typeof en = {
     // Chiffres issus du site de référence : à confirmer avant publication.
     statsTitle: "Nos engagements en chiffres",
     stats: [
-      { value: 15, label: "Années d’expérience" },
-      { value: 250, label: "Clients satisfaits" },
-      { value: 100, label: "Collaborateurs" },
+      { value: 15, label: "Années d'expérience" },
+      { value: 60, label: "Clients satisfaits" },
+      { value: 10, label: "Collaborateurs" },
     ],
     visionEyebrow: "Notre vision",
     visionBody:
@@ -1113,7 +1113,7 @@ const fr: typeof en = {
       {
         title: "Séjour et pièces de vie",
         body: "Dépoussiérage, surfaces, canapés et meubles accessibles, et sols.",
-        image: "/images/include-living.png",
+        image: "/images/living.jpeg",
         icon: "living" as const,
       },
       {
@@ -1125,7 +1125,7 @@ const fr: typeof en = {
       {
         title: "Poubelles",
         body: "Vidage des poubelles et remise en place d’un sac propre.",
-        image: "/images/bin.jpg",
+        image: "/images/bin.jpeg",
         icon: "bins" as const,
       },
       {
@@ -1251,7 +1251,7 @@ const fr: typeof en = {
       {
         title: "Airbnb et locations courte durée",
         body: "Préparation des logements entre deux séjours.",
-        image: "/images/airbnb.jpg",
+        image: "/images/air.jpeg",
         href: "/renia-pro/airbnb",
       },
       {
