@@ -55,7 +55,7 @@ export const IMG = {
   aboutStory: "/images/about-story.jpg",
 
   // Contact
-  contactHero: "/images/contact-hero.jpg",
+  contactHero: "/images/contact.jpeg",
   contactWhatsapp: "/images/contact-whatsapp.jpg",
   qrcode: "/images/qrcode.png",
 } as const;

@@ -231,7 +231,7 @@ export const IMAGE_ALTS: Record<string, BilingualAlt> = {
     en: "Welcoming home interior",
     fr: "Intérieur accueillant",
   },
-  "/images/contact-hero.jpg": {
+  "/images/contact.jpeg": {
     en: "Welcoming interior",
     fr: "Intérieur accueillant",
   },

@@ -68,6 +68,6 @@ export const FALLBACK_MEDIA: MediaItem[] = [
   { name: "about-mission", path: "/images/about-mission.jpg", url: "/images/about-mission.jpg", kind: "image", createdAt: null, size: null, mimeType: "image/jpeg" },
   { name: "about-vision", path: "/images/about-vision.jpg", url: "/images/about-vision.jpg", kind: "image", createdAt: null, size: null, mimeType: "image/jpeg" },
   { name: "about-story", path: "/images/about-story.jpg", url: "/images/about-story.jpg", kind: "image", createdAt: null, size: null, mimeType: "image/jpeg" },
-  { name: "contact-hero", path: "/images/contact-hero.jpg", url: "/images/contact-hero.jpg", kind: "image", createdAt: null, size: null, mimeType: "image/jpeg" },
+  { name: "contact", path: "/images/contact.jpeg", url: "/images/contact.jpeg", kind: "image", createdAt: null, size: null, mimeType: "image/jpeg" },
   { name: "contact-whatsapp", path: "/images/contact-whatsapp.jpg", url: "/images/contact-whatsapp.jpg", kind: "image", createdAt: null, size: null, mimeType: "image/jpeg" },
 ];

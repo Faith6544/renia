@@ -81,7 +81,7 @@ export const siteImages = {
   aboutStory: { file: "/images/about-story.jpg", alt:{fr:"Histoire de Renia Services", en:"Renia Services story"}, aspect:{mobile:"4/3",desktop:"3/2"}, focal:{mobile:"50% 50%",desktop:"50% 50%"}, sizes:"(min-width: 1024px) 40vw, 100vw" },
 
   // Contact
-  contactHero: { file: "/images/contact-hero.jpg", alt:{fr:"Contactez Renia Services pour un devis", en:"Contact Renia Services for a quote"}, aspect:{mobile:"16/10",desktop:"16/9"}, focal:{mobile:"50% 45%",desktop:"50% 45%"}, sizes:"100vw", priority:true },
+  contactHero: { file: "/images/contact.jpeg", alt:{fr:"Contactez Renia Services pour un devis", en:"Contact Renia Services for a quote"}, aspect:{mobile:"16/10",desktop:"16/9"}, focal:{mobile:"50% 45%",desktop:"50% 45%"}, sizes:"100vw", priority:true },
   contactWhatsapp: { file: "/images/contact-whatsapp.jpg", alt:{fr:"Contacter Renia Services sur WhatsApp", en:"Contact Renia Services on WhatsApp"}, aspect:{mobile:"4/3",desktop:"4/3"}, focal:{mobile:"50% 50%",desktop:"50% 50%"}, sizes:"(min-width: 1024px) 35vw, 100vw" },
 } as const satisfies Record<string, ImageSlot>;
 
