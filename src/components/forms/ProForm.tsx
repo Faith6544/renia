@@ -523,13 +523,13 @@ export default function ProForm({
 
       <div className="mt-10 rounded-lg bg-green-light p-6">
         <h3 className="text-lg font-bold">{t.forms.ackTitle}</h3>
-        <label className="mt-4 flex cursor-pointer items-start gap-4">
+        <label className="mt-4 flex min-h-[2.75rem] cursor-pointer items-start gap-4 py-2">
           <input
             type="checkbox"
             name="consent"
             checked={form.consent}
             onChange={(event) => updateField("consent", event.target.checked)}
-            className="mt-1 h-5 w-5 shrink-0 accent-brand"
+            className="mt-0.5 h-5 w-5 shrink-0 accent-brand"
           />
           <span className="text-base font-semibold leading-relaxed text-ink">
             {t.forms.ackText}
