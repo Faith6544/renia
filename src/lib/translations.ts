@@ -103,11 +103,26 @@ const en = {
   testimonials: {
     eyebrow: "Customer feedback",
     title: "What our customers say",
-    note: "Verified customer reviews will be added here as they become available.",
+    note: "Sample testimonials shown for illustration until verified customer reviews are available.",
     items: [
-      { quote: "A reliable team and a home that feels genuinely cared for after every visit.", name: "Home client", context: "Yvelines (78)" },
-      { quote: "Clear communication, flexible scheduling and premises that are always ready to welcome people.", name: "Professional client", context: "Yvelines (78)" },
-      { quote: "Professional, discreet and easy to work with from the first request.", name: "Local client", context: "Yvelines (78)" },
+      {
+        quote:
+          "I booked a deep clean before moving in and the flat was spotless. The team was punctual and careful with every detail.",
+        name: "Claire",
+        context: "Versailles",
+      },
+      {
+        quote:
+          "RENIA cleans our office twice a week. They're reliable, discreet, and the workspace is always ready before we arrive.",
+        name: "Nadia",
+        context: "Saint-Germain-en-Laye",
+      },
+      {
+        quote:
+          "They handle my Airbnb changeovers between guests. The place is fresh, tidy, and guests often mention the cleanliness.",
+        name: "Julien",
+        context: "Houilles",
+      },
     ],
   },
   faqPage: {
@@ -795,11 +810,26 @@ const fr: typeof en = {
   testimonials: {
     eyebrow: "Avis clients",
     title: "Ce que disent nos clients",
-    note: "De vrais avis clients v\u00e9rifi\u00e9s seront ajout\u00e9s ici d\u00e8s qu\u2019ils seront disponibles.",
+    note: "Exemples de t\u00e9moignages pr\u00e9sent\u00e9s \u00e0 titre illustratif, en attendant de vrais avis clients v\u00e9rifi\u00e9s.",
     items: [
-      { quote: "Une \u00e9quipe fiable et un int\u00e9rieur vraiment agr\u00e9able \u00e0 retrouver apr\u00e8s chaque passage.", name: "Client particulier", context: "Yvelines (78)" },
-      { quote: "Une communication claire, des horaires adapt\u00e9s et des locaux toujours pr\u00eats \u00e0 accueillir.", name: "Client professionnel", context: "Yvelines (78)" },
-      { quote: "Un service professionnel, discret et simple \u00e0 organiser d\u00e8s la premi\u00e8re demande.", name: "Client local", context: "Yvelines (78)" },
+      {
+        quote:
+          "J'ai demand\u00e9 un grand nettoyage avant mon emm\u00e9nagement et l'appartement \u00e9tait impeccable. L'\u00e9quipe \u00e9tait ponctuelle et tr\u00e8s soigneuse.",
+        name: "Claire",
+        context: "Versailles",
+      },
+      {
+        quote:
+          "RENIA entretient nos bureaux deux fois par semaine. C'est toujours fiable, discret, et les locaux sont pr\u00eats avant notre arriv\u00e9e.",
+        name: "Nadia",
+        context: "Saint-Germain-en-Laye",
+      },
+      {
+        quote:
+          "Ils s'occupent des remises en \u00e9tat de mon Airbnb entre chaque s\u00e9jour. Le logement est propre, net, et les voyageurs le remarquent.",
+        name: "Julien",
+        context: "Houilles",
+      },
     ],
   },
   faqPage: {
